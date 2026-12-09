@@ -6,7 +6,6 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import type { GoalProfile, Plan } from "@/types";
 
-const BANKER_URL = "https://www.fnb-online.com/schedule-an-appointment";
 
 // Above the tabs: the plan headline and the user's rich life. The persona chip lives in the Overview's
 // first block (#71), and the numbers live in the Overview blocks instead of stat tiles.
@@ -36,13 +35,12 @@ export function BankerCta({ summary, title = "Talk it through with a person", ch
 
   function book() {
     const copied = navigator.clipboard?.writeText(summary);
-    window.open(BANKER_URL, "_blank", "noopener,noreferrer");
     Promise.resolve(copied)
       .then(() => {
         showCopied();
-        toast.success("Plan summary copied. Paste it into your appointment notes.");
+        toast.success("Plan summary copied. Paste it into any bank's appointment form or bring it with you.");
       })
-      .catch(() => toast.info("Appointment page opened. Copy your summary from this page if you need it."));
+      .catch(() => toast.info("Couldn't copy automatically. Save the PDF below instead."));
   }
 
   return (
@@ -55,7 +53,7 @@ export function BankerCta({ summary, title = "Talk it through with a person", ch
           {title}
         </h2>
         <p className="text-small text-muted-foreground">
-          We&apos;ll copy a summary of this plan so an FNB banker knows your goals before you meet.
+          Copy a summary of this plan so any banker knows your goals before you meet. Sprout doesn&apos;t send it anywhere.
         </p>
       </div>
       <div className="relative">
@@ -78,7 +76,7 @@ export function BankerCta({ summary, title = "Talk it through with a person", ch
           className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-body font-semibold text-primary-foreground shadow-card transition-[background-color,box-shadow,transform] duration-200 outline-none select-none hover:bg-primary-hover hover:shadow-raised focus-visible:ring-4 focus-visible:ring-ring/40 active:translate-y-px active:bg-primary-active disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none"
         >
           <CalendarCheck className="size-6" aria-hidden />
-          Book with an FNB banker
+          Copy my plan for a banker
         </button>
       </div>
       {children}

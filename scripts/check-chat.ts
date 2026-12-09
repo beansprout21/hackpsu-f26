@@ -48,7 +48,7 @@ async function mayaDemo() {
   const starters = starterChips(mayaPlan, mayaProfile, maya.snapshot);
   check(
     JSON.stringify(starters.map((c) => c.label)) ===
-      JSON.stringify(["Why is this my first move?", "How do I close the $129 gap for my travel fund?", "When can I get the SmartSecured card?"]),
+      JSON.stringify(["Why is this my first move?", "How do I close the $129 gap for my travel fund?", "When can I get the Capital One Platinum Secured?"]),
     `Starters: ${labels(starters)}`,
   );
 
@@ -101,14 +101,14 @@ function blocks() {
   const b = blockChips(mayaPlan, mayaProfile, maya.snapshot);
   check(b.nextMove[0]?.label === "Why this first?", "Your next move: Why this first?");
   check(b.fnbFit.map((c) => c.label).join("|") === "Why this account for me?|Any fees I should know?", `FNB fit: ${labels(b.fnbFit)}`);
-  check(b.fnbFit[0]?.intent.productId === "student-checking", `FNB fit product = Overview's fit: ${b.fnbFit[0]?.intent.productId}`);
-  check(b.path.now?.[0]?.label === "Why Student Checking?", `Path now: ${b.path.now?.[0]?.label}`);
+  check(b.fnbFit[0]?.intent.productId === "pnc-virtual-wallet-student", `FNB fit product = Overview's fit: ${b.fnbFit[0]?.intent.productId}`);
+  check(b.path.now?.[0]?.label === "Why PNC Virtual Wallet Student?", `Path now: ${b.path.now?.[0]?.label}`);
   check(b.month[0]?.label === "How did you split my money?", "Your month: How did you split my money?");
   check(b.cushion.map((c) => c.label).join("|") === "Why 3 months?|How can I fill it faster?", `Cushion: ${labels(b.cushion)}`);
   check(b.goals.travel?.[0]?.label === "What if I move $129 a month from guilt-free to my travel fund?", `P1 lever: ${b.goals.travel?.[0]?.label}`);
   check(b.goals.travel?.[0]?.intent.kind === "what_if" && b.goals.travel?.[0]?.intent.amount === 129, "P1 lever intent: what_if, amount 129");
   check(b.goals.first_home?.[0]?.label === "When does my home fund start growing?", `Other goal: ${b.goals.first_home?.[0]?.label}`);
-  check(b.path.later?.[0]?.label === "What unlocks the SmartSecured card?", `Path later: ${b.path.later?.[0]?.label}`);
+  check(b.path.later?.[0]?.label === "What unlocks the Capital One Platinum Secured?", `Path later: ${b.path.later?.[0]?.label}`);
   check(!!b.path.now?.[0] && !!b.path.next?.[0], `Path now/next: ${b.path.now?.[0]?.label} · ${b.path.next?.[0]?.label}`);
 }
 
@@ -208,7 +208,7 @@ function explainFacts() {
 async function boundary() {
   console.log("\n=== Advice boundary");
   const invest = await ask("Should I put money in index funds or a Roth IRA?", mayaPlan, mayaProfile, maya.snapshot);
-  check(invest.answer === "When you're ready for that, an FNB advisor can help." && invest.route === "boundary", `Investing: ${invest.answer}`);
+  check(invest.answer === "When you're ready for that, a financial advisor at your bank can help." && invest.route === "boundary", `Investing: ${invest.answer}`);
 }
 
 async function main() {

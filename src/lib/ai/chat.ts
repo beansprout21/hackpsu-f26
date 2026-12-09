@@ -8,6 +8,7 @@ import type { Allocation, ChatIntent, ChatTurn, FinancialSnapshot, GoalId, GoalP
 import { fnbFitMatch, fundName, p1GoalId, productShortName } from "@/lib/client/chatCopy";
 import { statedGap } from "@/lib/client/overview";
 import { aboutTime, timeSpan } from "@/lib/client/time";
+import { providerName } from "@/data/providers";
 import { getProduct, isCatalogId } from "@/lib/server/catalog";
 import { GOAL_LABELS } from "@/lib/server/engine/defaults";
 import { monthsToTarget } from "@/lib/server/engine/math";
@@ -16,7 +17,7 @@ import { VOICE_RULES } from "./plan";
 import { gapClaimsConsistent, goalWord, voiceNormalize, voiceSafe } from "./voice";
 
 const CHAT_TIMEOUT_MS = 15_000;
-const ADVISOR_LINE = "When you're ready for that, an FNB advisor can help.";
+const ADVISOR_LINE = "When you're ready for that, a financial advisor at your bank can help.";
 const MAX_SENTENCES = 4;
 const MAX_WORDS = 70;
 
@@ -39,17 +40,18 @@ export interface ChatContext {
 }
 
 const CHAT_SYSTEM = [
-  "You are Sprout, a warm, optimistic money coach for college students and young families, built as a prototype for FNB. Follow the voice rules.",
+  "You are Sprout, a warm, optimistic money coach for college students and young families. Sprout is independent and bank-neutral: it compares accounts from many banks and credit unions, and no bank pays for placement. Follow the voice rules.",
   `Answer the user's question about THEIR plan in 1 to ${MAX_SENTENCES} short sentences, at most ${MAX_WORDS} words in total.`,
   "Use only the facts and numbers in the JSON. If `explain` is given, the user tapped a question about that part of their plan: explain it from those facts. If `whatIf` is given, use exactly those numbers and never do your own arithmetic.",
   "`history` is the conversation so far (oldest first). Refer back to it naturally when it helps, for example \"Like we said about Japan...\".",
   "Do not ask the user a question; suggested next questions are shown separately.",
-  "Never invent rates, fees, or products. If a rate isn't published, say to check the current rate with FNB.",
+  "Never invent rates, fees, or products. If a rate isn't published, say to check the current rate with that bank.",
+  "If the user asks to compare banks or whether there's a better option, use each match's `alternatives` (other banks, with the engine's reason) and be fair: name the trade-off, never pick a bank the facts don't support.",
   'Call the emergency savings the "safety cushion", never "emergency fund".',
-  'You are a prototype built for FNB, not FNB itself: say "FNB\'s" or the product name, never "our" products.',
+  'Name the bank with a product ("Ally\'s Online Savings"); never say "our" products.',
   'Say "a month away" ONLY for a goal whose gapMonthly is a number, with that gapMonthly or its turn_up_dial amount; an on-track goal is "on track", never "away". When gapMonthly is null, never state a gap: say what goes in each month and when it gets there.',
   "Durations: under 24 months say months; from 24 months say whole years, written the way the JSON's *Time fields are (\"about 4 years\"). Never write 24 or more months.",
-  `Stay within budgeting, saving, credit building, and FNB products; for investing or taxes say "${ADVISOR_LINE}" and stop.`,
+  `Stay within budgeting, saving, credit building, and the catalog's bank and credit union products; for investing or taxes say "${ADVISOR_LINE}" and stop.`,
   "List every productId you mention in citedProductIds. Output JSON only.",
   "",
   VOICE_RULES,
@@ -77,7 +79,11 @@ const firstSentence = (s: string) => s.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? s;
 const bucket = (plan: Plan, id: SpendingBucketId) => plan.spendingPlan.find((b) => b.bucket === id)?.monthlyAmount ?? 0;
 
 function planProducts(plan: Plan): Product[] {
-  const ids = new Set([...plan.matches.map((m) => m.productId), ...(plan.stepOne.productId ? [plan.stepOne.productId] : [])]);
+  const ids = new Set([
+    ...plan.matches.map((m) => m.productId),
+    ...plan.matches.flatMap((m) => (m.alternatives ?? []).map((a) => a.productId)),
+    ...(plan.stepOne.productId ? [plan.stepOne.productId] : []),
+  ]);
   return [...ids].map((id) => getProduct(id)).filter((p): p is Product => !!p);
 }
 
@@ -85,7 +91,7 @@ function planProducts(plan: Plan): Product[] {
 function mentionedProducts(question: string, plan: Plan): Product[] {
   const q = question.toLowerCase();
   return planProducts(plan).filter((p) => {
-    const name = p.name.toLowerCase().replace(/^fnb\s+/, "").replace(/\s*\(.*\)$/, "");
+    const name = p.name.toLowerCase().replace(/^(fnb|pnc|chase|capital one|ally|citizens|psecu)\s+/, "").replace(/\s*\(.*\)$/, "");
     const firstWord = name.split(" ")[0];
     return q.includes(name) || q.includes(p.id.replace(/-/g, " ")) || q.includes(p.id) || (firstWord.length >= 6 && q.includes(firstWord));
   });
@@ -226,10 +232,10 @@ function whatIfTemplate(w: WhatIf): string {
 function rateAnswer(products: Product[]): ChatAnswer {
   const lines = products.map((p) =>
     /^check current rate/i.test(p.rateNote)
-      ? `FNB doesn't publish the ${p.name} rate online, so check the current rate with FNB.`
+      ? `${providerName(p.provider)} doesn't publish the ${p.name} rate online, so check the current rate with ${providerName(p.provider)}.`
       : `${p.name}: ${p.rateNote}.`,
   );
-  return { answer: `${lines.join(" ")} Rates change, so confirm the current rate with FNB before you open anything.`, citedProductIds: products.map((p) => p.id) };
+  return { answer: `${lines.join(" ")} Rates change, so confirm the current rate with the bank before you open anything.`, citedProductIds: products.map((p) => p.id) };
 }
 
 // ---------- explain facts (docs/ASK_SPROUT.md): deterministic, with a template answer ----------
@@ -406,7 +412,8 @@ function explainProduct(kind: "why_product" | "product_fees", plan: Plan, profil
   const product = getProduct(match.productId);
   const name = product?.name ?? productShortName(match.productId);
   const fee = feeLine(product);
-  const rate = product && !/^check current rate/i.test(product.rateNote) ? `Rate: ${product.rateNote}.` : "Check the current rate with FNB.";
+  const bank = product ? providerName(product.provider) : "the bank";
+  const rate = product && !/^check current rate/i.test(product.rateNote) ? `Rate: ${product.rateNote}.` : `Check the current rate with ${bank}.`;
   const facts = {
     productId: match.productId,
     product: name,
@@ -421,7 +428,7 @@ function explainProduct(kind: "why_product" | "product_fees", plan: Plan, profil
   };
   const template =
     kind === "product_fees"
-      ? `${fee ? `${name}: ${fee.replace(/\.$/, "")}.` : `FNB doesn't list a fee for ${name} online, so confirm it with a banker.`} ${rate}`
+      ? `${fee ? `${name}: ${fee.replace(/\.$/, "")}.` : `${bank} doesn't list a fee for ${name} online, so confirm it with a banker.`} ${rate}`
       : [
           match.explanation.trim()
             ? firstSentence(match.explanation.trim())
@@ -638,6 +645,11 @@ function chatFacts(question: string, profile: GoalProfile, plan: Plan, extra: { 
         explanation: m.explanation,
         termsToKnow: m.termsToKnow,
         rateNote: p?.rateNote ?? null,
+        bank: p ? providerName(p.provider) : null,
+        alternatives: (m.alternatives ?? []).map((a) => {
+          const alt = getProduct(a.productId);
+          return { productId: a.productId, product: alt?.name ?? a.productId, bank: alt ? providerName(alt.provider) : null, reason: a.reason, rateNote: alt?.rateNote ?? null };
+        }),
       };
     }),
     notYet: plan.notYet.map((n) => ({ reason: n.reason, revisitWhen: n.revisitWhen })),

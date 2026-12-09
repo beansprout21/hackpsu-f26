@@ -1,5 +1,6 @@
 // Overview view model (docs/DASHBOARD.md v2): a pure function from the engine's plan to what the Overview
 // tab shows, in block order. Every string comes from planCopy.ts; every number from the plan/snapshot.
+import { PROVIDERS } from "@/data/providers";
 import catalog from "@/data/catalog.json";
 import { PERSONA_BY_VALUE } from "@/data/personaTaxonomy";
 import type { Allocation, FinancialSnapshot, GapLever, GoalId, GoalProfile, Match, Plan, Product, Stage } from "@/types";
@@ -141,7 +142,8 @@ const isAccount = (m: Match) => ACCOUNT_CATEGORIES.includes(products.get(m.produ
 function pickFit(plan: Plan, snapshot: FinancialSnapshot, p1?: GoalId): Match | undefined {
   const now = plan.matches.filter((m) => m.stage === "now");
   if (snapshot.isFnbCustomer && p1) return now.find((m) => m.goalId === p1) ?? now[0];
-  return now.find(isAccount) ?? now[0];
+  // v4: someone without a checking account they like opens the best-fit checking account first.
+  return now.find((m) => products.get(m.productId)?.category === "checking") ?? now.find(isAccount) ?? now[0];
 }
 
 function fitLine(m: Match, snapshot: FinancialSnapshot): string {
@@ -149,7 +151,8 @@ function fitLine(m: Match, snapshot: FinancialSnapshot): string {
   const fee = m.termsToKnow[0];
   if (snapshot.isFnbCustomer || !p || !fee || !isAccount(m)) return firstSentence(m.explanation);
   const line = copy.fnbFitLine(p.name, p.category, fee);
-  return m.productId === "student-checking" ? `${line} ${copy.HUB_BRANCH}` : line;
+  const campus = PROVIDERS[p.provider].nearCampus;
+  return campus ? `${line} ${copy.campusBranch(PROVIDERS[p.provider].name, campus)}` : line;
 }
 
 // A product step: name, one-sentence why, fee line, catalog link, and its Ask Sprout question.

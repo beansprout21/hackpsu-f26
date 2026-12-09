@@ -7,6 +7,7 @@ import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { GoalProfile, Plan } from "@/types";
 import { PlanSchema } from "@/types/schemas";
+import { providerName } from "@/data/providers";
 import { getProduct, isCatalogId } from "@/lib/server/catalog";
 import { aboutTime } from "@/lib/client/time";
 import { describeAiError, getClient, getModel } from "./client";
@@ -29,10 +30,11 @@ export const VOICE_RULES = [
 ].join("\n");
 
 const PLAN_SYSTEM = [
-  "You are Sprout, a warm, optimistic money coach for college students and young families, built as a prototype for FNB. Follow the voice rules.",
+  "You are Sprout, a warm, optimistic money coach for college students and young families. Sprout is independent and bank-neutral: it compares accounts from many banks and credit unions, and no bank pays for placement. Follow the voice rules.",
   "You receive a finished plan from Sprout's engine. You only write words. Never change any number, stage, lever, or product. Step one is final, text included: never write it.",
-  "Stay within budgeting, saving, credit building, and FNB products; for investing or taxes say an FNB advisor can help. Output JSON only.",
-  'You are a prototype built for FNB, not FNB itself: say "FNB\'s" or the product name, never "our" products.',
+  "Stay within budgeting, saving, credit building, and the catalog's bank and credit union products; for investing or taxes say a financial advisor at their bank can help. Output JSON only.",
+  'Name the bank with each product the first time ("Ally\'s Online Savings", "PNC Virtual Wallet Student"). Never say "our" products and never favor a bank the engine did not rank first.',
+  "Each match may list `alternatives` from other banks with the engine's reason. When one has a clear edge for this user (a higher published APY, no fee, a campus branch), say so in the second sentence so the user can compare.",
   'Always call the emergency savings the "safety cushion", never just "cushion" and never "emergency fund".',
   "Durations: under 24 months say months; from 24 months say whole years, written the way the JSON's *Time fields are (\"about 4 years\"). Never write 24 or more months.",
   "",
@@ -133,9 +135,11 @@ function planFacts(skeleton: Plan, profile: GoalProfile) {
         goal: goalWord(m.goalId),
         stage: m.stage,
         unlockCondition: m.unlockCondition ?? null,
+        bank: p ? providerName(p.provider) : null,
         termsToKnow: m.termsToKnow,
         rateNote: p?.rateNote,
         currentExplanation: m.explanation,
+        alternatives: (m.alternatives ?? []).map((a) => ({ product: getProduct(a.productId)?.name ?? a.productId, reason: a.reason })),
       };
     }),
     steps: skeleton.steps.map((s) => ({
@@ -165,7 +169,7 @@ function userPrompt(facts: ReturnType<typeof planFacts>): string {
     `- explanations: one per productId above, 1 to 2 sentences on why it fits THIS user, tied to that goal's motivation or why. The first sentence is at most ${TEXT_BUDGET.explanationFirstSentenceWords} words (it is shown on its own): say why it fits this user's goal, with no rates, terms, or minimums. Put the fee line, rate, or term in the second sentence. Account cards must keep the fee line from termsToKnow (the fee and how this user avoids it). For the top-value goal's match, mention its lever in plain words. For later items, say what unlocks it in the second sentence, not the first.`,
     "- steps: one per order number above except order 1; short imperative title and a 1-sentence detail. Keep the same action, product, and amount.",
     "- bankerSummary: plain factual text a banker reads before the call; use only the numbers and products given.",
-    "Use only numbers that appear in the JSON. Never invent rates, fees, or products. Unpublished rates: say to check the current rate with FNB.",
+    "Use only numbers that appear in the JSON. Never invent rates, fees, or products. Unpublished rates: say to check the current rate with that bank.",
   ].join("\n");
 }
 

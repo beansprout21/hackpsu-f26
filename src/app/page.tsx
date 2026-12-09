@@ -19,7 +19,7 @@ const BENEFITS = [
   {
     icon: Landmark,
     title: "Walk in feeling prepared",
-    body: "Bring your plan to an FNB banker who can help you get there.",
+    body: "Compare real accounts from 7 banks and credit unions, then take your plan to whichever fits you.",
   },
 ] as const;
 

@@ -61,7 +61,7 @@ export function PrintPlan({ plan, profile }: { plan: Plan; profile: GoalProfile 
         </div>
         <div className="shrink-0 text-right">
           <p>{today}</p>
-          <p>Prototype built for FNB</p>
+          <p>Independent, bank-neutral prototype</p>
         </div>
       </header>
 
@@ -120,7 +120,7 @@ export function PrintPlan({ plan, profile }: { plan: Plan; profile: GoalProfile 
         </Section>
       )}
 
-      <Section title="Timeline and matched FNB products">
+      <Section title="Timeline and matched accounts">
         {STAGES.map((s) => {
           const stageSteps = steps.filter((x) => x.stage === s.id);
           const stageMatches = plan.matches.filter((m) => m.stage === s.id);
@@ -167,7 +167,7 @@ export function PrintPlan({ plan, profile }: { plan: Plan; profile: GoalProfile 
         </Section>
       )}
 
-      <Section title="For your FNB banker">
+      <Section title="For your banker">
         <p>{plan.bankerSummary}</p>
       </Section>
 

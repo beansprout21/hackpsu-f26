@@ -1,12 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { useUser } from "@auth0/nextjs-auth0/client";
 import { Tabs } from "@base-ui/react/tabs";
 import { LayoutDashboard, Map, Printer, Target, Wallet } from "lucide-react";
 import { AskSproutMobile, AskSproutProvider, SproutCopilot } from "@/components/chat/AskSprout";
-import { hasSession, SharePlanCard, signInReturningTo } from "@/components/share/SharePlanCard";
+import { hasSession, signInReturningTo } from "@/components/share/SharePlanCard";
 import { buildOverview } from "@/lib/client/overview";
 import { useAppState } from "@/lib/client/state";
 import type { FinancialSnapshot, GoalProfile, Plan } from "@/types";
@@ -186,15 +185,8 @@ export function PlanView({ plan, profile }: { plan: Plan; profile: GoalProfile }
                     >
                       <Printer className="size-5" aria-hidden /> Save for my banker (PDF)
                     </button>
-                    <Link
-                      href="/banker"
-                      className="inline-flex min-h-6 items-center self-center text-caption text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
-                    >
-                      Banker view (demo)
-                    </Link>
                   </>
                 }
-                share={<SharePlanCard plan={plan} profile={profile} />}
               />
             </Tabs.Panel>
             <Tabs.Panel value="money" className="outline-none">

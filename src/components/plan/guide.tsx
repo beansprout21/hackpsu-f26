@@ -3,6 +3,8 @@
 // The numbered step-by-step guide (docs/DASHBOARD.md v2), shared by the Overview (first 4 steps) and the
 // Roadmap tab (full list), plus the stage look both use.
 import type { ReactNode } from "react";
+import { PROVIDERS } from "@/data/providers";
+import { productById } from "./format";
 import { ExternalLink, ReceiptText, Shrub, Sprout, TreeDeciduous, type LucideIcon } from "lucide-react";
 import { AskChip } from "@/components/chat/AskSprout";
 import type { BlockChips, Chip } from "@/lib/client/chatCopy";
@@ -10,6 +12,11 @@ import type { OverviewStep } from "@/lib/client/overview";
 import * as copy from "@/lib/client/planCopy";
 import { cn } from "@/lib/utils";
 import type { Stage } from "@/types";
+
+const bankOf = (id: string) => {
+  const p = productById(id);
+  return p ? PROVIDERS[p.provider].name : "the bank";
+};
 
 // Stage headings for the guide (#95). Not in planCopy.ts yet; move there if Ben edits them.
 export const STAGE_HEADINGS: Record<Stage, string> = { now: "Start now", next: "Next", later: "Unlocks later" };
@@ -151,7 +158,7 @@ export function GuideStepRow({
               </span>
             )}
             {children}
-            {step.url && <StepLink url={step.url} label={step.productId ? copy.SEE_AT_FNB_LABEL : copy.CREDIT_REPORT_LINK_LABEL} />}
+            {step.url && <StepLink url={step.url} label={step.productId ? copy.seeAtLabel(bankOf(step.productId)) : copy.CREDIT_REPORT_LINK_LABEL} />}
             {chip && <AskChip chip={chip} />}
           </div>
         )}

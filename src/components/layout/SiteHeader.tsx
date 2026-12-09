@@ -14,7 +14,7 @@ export function SiteHeader() {
           </span>
           <span className="text-lead font-semibold tracking-tight">Sprout</span>
           <span className="hidden rounded-full border border-border px-2 py-1 text-caption text-muted-foreground md:inline">
-            Prototype built for FNB
+            Independent and bank-neutral
           </span>
         </Link>
         <div className="col-start-2">
