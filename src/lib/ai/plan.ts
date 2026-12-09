@@ -3,6 +3,7 @@
 // Amounts, buckets, stages, triggers, levers, product ids, and Step one (choice AND text) stay
 // exactly as the engine produced them. AI text falls back to the template when it cites a number
 // the engine didn't produce, breaks a voice rule, or exceeds the docs/DASHBOARD.md text budget.
+import { recordAiUsage } from "@/lib/server/aiGuard";
 import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { GoalProfile, Plan } from "@/types";
@@ -190,6 +191,7 @@ async function aiPlanText(facts: ReturnType<typeof planFacts>): Promise<AiPlanTe
     },
     { timeout: PLAN_TIMEOUT_MS, maxRetries: 0, signal: AbortSignal.timeout(PLAN_TIMEOUT_MS) },
   );
+  await recordAiUsage(response.model, response.usage);
   if (response.stop_reason !== "end_turn") throw new Error(`stop_reason=${response.stop_reason}`);
   if (!response.parsed_output) throw new Error("no parsed output");
   return response.parsed_output;

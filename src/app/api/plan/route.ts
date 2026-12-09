@@ -6,6 +6,7 @@ import type { ApiResponse, Plan } from "@/types";
 import { PlanRequestSchema } from "@/types/schemas";
 import { buildPlanSkeleton } from "@/lib/server/engine/plan";
 import { generatePlan } from "@/lib/ai/plan";
+import { withAiGuard } from "@/lib/server/aiGuard";
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
     return NextResponse.json<ApiResponse<Plan>>({ ok: false, error: "Could not build a plan" }, { status: 500 });
   }
   const engineMs = Date.now() - started;
-  const result = await generatePlan(skeleton, profile);
+  const result = await withAiGuard(request, "plan", () => generatePlan(skeleton, profile));
   console.log(
     `[api/plan] aiUsed=${result.aiUsed} engineMs=${engineMs} totalMs=${Date.now() - started}${result.fallbackReason ? ` fallback=${result.fallbackReason}` : ""}`,
   );

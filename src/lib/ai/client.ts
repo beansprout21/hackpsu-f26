@@ -1,6 +1,7 @@
 // Server-only Anthropic client. Every AI call has a hard 15s budget and no retries;
 // callers fall back to deterministic output on any failure (spec P0: AI fallback).
 import Anthropic from "@anthropic-ai/sdk";
+import { aiGuardDenied } from "@/lib/server/aiGuard";
 
 export const AI_TIMEOUT_MS = 15_000;
 
@@ -19,6 +20,8 @@ export function getClient(): Anthropic | null {
     }
     return null;
   }
+  // Rate limit or daily spend guard tripped for this request: use the template fallback.
+  if (aiGuardDenied()) return null;
   if (client === undefined) {
     const apiKey = process.env.ANTHROPIC_API_KEY;
     client = apiKey ? new Anthropic({ apiKey, maxRetries: 0, timeout: AI_TIMEOUT_MS }) : null;

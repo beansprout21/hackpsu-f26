@@ -6,12 +6,14 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { ApiResponse, ExtractedSnapshot } from "@/types";
 import { getClient } from "@/lib/ai/client";
 import { EXTRACT_MEDIA_TYPES, extractSnapshot, type ExtractMediaType } from "@/lib/ai/extract";
+import { withAiGuard } from "@/lib/server/aiGuard";
 
 export const maxDuration = 30;
 
 const MAX_BYTES = 4 * 1024 * 1024;
 const FALLBACK_ERROR = "Couldn't read that file. You can type your numbers instead.";
 const UNAVAILABLE_ERROR = "Upload is unavailable right now";
+const LIMITED_ERROR = "Upload is busy right now. You can type your numbers instead.";
 
 const sizeBucket = (bytes: number) => (bytes < 1024 * 1024 ? "<1MB" : bytes < 2 * 1024 * 1024 ? "1-2MB" : bytes <= MAX_BYTES ? "2-4MB" : ">4MB");
 const isMediaType = (t: string): t is ExtractMediaType => (EXTRACT_MEDIA_TYPES as readonly string[]).includes(t);
@@ -29,10 +31,18 @@ function failureLabel(error: unknown): string {
 const fail = (error: string, status: number) => NextResponse.json<ApiResponse<ExtractedSnapshot>>({ ok: false, error }, { status });
 
 export async function POST(request: Request) {
+  return withAiGuard(request, "extract", (decision) => handle(request, decision.allowed));
+}
+
+async function handle(request: Request, allowed: boolean) {
 
   const started = Date.now();
   const log = (ok: boolean, detail: string) => console.log(`[api/extract] ok=${ok} ms=${Date.now() - started} ${detail}`);
 
+  if (!allowed) {
+    log(false, "reason=guard");
+    return fail(LIMITED_ERROR, 429);
+  }
   if (!getClient()) {
     log(false, "reason=ai unavailable");
     return fail(UNAVAILABLE_ERROR, 503);

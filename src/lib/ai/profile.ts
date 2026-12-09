@@ -1,6 +1,7 @@
 // Intake -> GoalProfile. The AI writes words only (persona description, rich life statement,
 // motivations, estimates, notes); persona id/label, goals, priorities, and horizons come from
 // the intake and the taxonomy, so the AI can't rename a persona or add a goal.
+import { recordAiUsage } from "@/lib/server/aiGuard";
 import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { GoalAnswer, GoalId, GoalProfile, IntakeAnswers, ProfiledGoal } from "@/types";
@@ -141,6 +142,7 @@ async function aiProfile(intake: IntakeAnswers): Promise<AiProfile> {
     },
     requestOptions(),
   );
+  await recordAiUsage(response.model, response.usage);
   if (response.stop_reason !== "end_turn") throw new Error(`stop_reason=${response.stop_reason}`);
   if (!response.parsed_output) throw new Error("no parsed output");
   return response.parsed_output;

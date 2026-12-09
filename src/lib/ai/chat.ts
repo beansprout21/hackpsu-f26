@@ -2,6 +2,7 @@
 // Numbers come from engine math (what-if), deterministic explain facts (chips, docs/ASK_SPROUT.md), or the
 // plan itself; the AI only phrases them. Rate and advice-boundary questions are answered deterministically
 // so Sprout never invents a rate or gives investing advice. Question and history text are never logged.
+import { recordAiUsage } from "@/lib/server/aiGuard";
 import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { Allocation, ChatIntent, ChatTurn, FinancialSnapshot, GoalId, GoalProfile, IncomeKind, Match, Plan, Product, SpendingBucketId, ValueTag } from "@/types";
@@ -696,6 +697,7 @@ async function aiAnswer(facts: ReturnType<typeof chatFacts>, history: ChatTurn[]
     },
     { timeout: CHAT_TIMEOUT_MS, maxRetries: 0, signal: AbortSignal.timeout(CHAT_TIMEOUT_MS) },
   );
+  await recordAiUsage(response.model, response.usage);
   if (response.stop_reason !== "end_turn") throw new Error(`stop_reason=${response.stop_reason}`);
   if (!response.parsed_output) throw new Error("no parsed output");
   return response.parsed_output;
