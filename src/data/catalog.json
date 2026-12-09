@@ -37,7 +37,7 @@
   {
     "id": "estyle-checking",
     "provider": "fnb",
-    "name": "eStyle Account (checkless checking)",
+    "name": "FNB eStyle Account (checkless checking)",
     "category": "checking",
     "forWho": "Anyone with a non-expired ID; Bank On certified for people new to banking",
     "goalTags": [
@@ -71,7 +71,7 @@
   {
     "id": "freestyle-checking",
     "provider": "fnb",
-    "name": "Freestyle Checking",
+    "name": "FNB Freestyle Checking",
     "category": "checking",
     "forWho": "Anyone with a non-expired ID who wants paper checks and no monthly fee",
     "goalTags": [
@@ -105,7 +105,7 @@
   {
     "id": "lifestyle-checking",
     "provider": "fnb",
-    "name": "Lifestyle Checking",
+    "name": "FNB Lifestyle Checking",
     "category": "checking",
     "forWho": "Customers with higher balances who want interest and perks",
     "goalTags": [
@@ -139,7 +139,7 @@
   {
     "id": "premierstyle-checking",
     "provider": "fnb",
-    "name": "Premierstyle Checking",
+    "name": "FNB Premierstyle Checking",
     "category": "checking",
     "forWho": "Customers with large balances or a deep FNB relationship",
     "goalTags": [
@@ -172,7 +172,7 @@
   {
     "id": "workplace-first-checking",
     "provider": "fnb",
-    "name": "Workplace First Checking",
+    "name": "FNB Workplace First Checking",
     "category": "checking",
     "forWho": "Employees of employers enrolled in FNB Workplace Banking (Penn State has a Workplace Banking page)",
     "goalTags": [
@@ -206,7 +206,7 @@
   {
     "id": "firstrate-savings",
     "provider": "fnb",
-    "name": "FirstRate Savings",
+    "name": "FNB FirstRate Savings",
     "category": "savings",
     "forWho": "Anyone with a non-expired ID; FNB pairs it with Student Checking",
     "goalTags": [
@@ -243,7 +243,7 @@
   {
     "id": "firstrate-money-market",
     "provider": "fnb",
-    "name": "FirstRate Money Market",
+    "name": "FNB FirstRate Money Market",
     "category": "savings",
     "forWho": "Savers with larger balances who want check writing",
     "goalTags": [
@@ -276,7 +276,7 @@
   {
     "id": "health-savings-account",
     "provider": "fnb",
-    "name": "Health Savings Account (HSA)",
+    "name": "FNB Health Savings Account (HSA)",
     "category": "savings",
     "forWho": "People saving for medical expenses (HDHP eligibility rules not stated on the page)",
     "goalTags": [
@@ -309,7 +309,7 @@
   {
     "id": "ira-savings",
     "provider": "fnb",
-    "name": "IRA Savings",
+    "name": "FNB IRA Savings",
     "category": "savings",
     "forWho": "Anyone saving for retirement in a tax-deferred savings account",
     "goalTags": [],
@@ -339,7 +339,7 @@
   {
     "id": "certificates-of-deposit",
     "provider": "fnb",
-    "name": "Certificates of Deposit (standard)",
+    "name": "FNB Certificates of Deposit (standard)",
     "category": "cd",
     "forWho": "Anyone with a non-expired ID who can lock away $500+",
     "goalTags": [
@@ -372,7 +372,7 @@
   {
     "id": "cd-special",
     "provider": "fnb",
-    "name": "Certificate of Deposit Specials",
+    "name": "FNB Certificate of Deposit Specials",
     "category": "cd",
     "forWho": "Consumers and businesses in PA, OH, WV, NC, SC, VA, MD and DC with new money and an FNB checking account",
     "goalTags": [
@@ -406,7 +406,7 @@
   {
     "id": "savers-goal-cd",
     "provider": "fnb",
-    "name": "Savers Goal CD",
+    "name": "FNB Savers Goal CD",
     "category": "cd",
     "forWho": "Anyone building a savings habit with automatic monthly deposits",
     "goalTags": [
@@ -443,7 +443,7 @@
   {
     "id": "flex-cd",
     "provider": "fnb",
-    "name": "Flex CD",
+    "name": "FNB Flex CD",
     "category": "cd",
     "forWho": "Personal savers with $500+ who want a CD rate but still need access to the money",
     "goalTags": [
@@ -479,7 +479,7 @@
   {
     "id": "ira-cd",
     "provider": "fnb",
-    "name": "IRA Certificates of Deposit",
+    "name": "FNB IRA Certificates of Deposit",
     "category": "cd",
     "forWho": "Retirement savers who want a fixed rate",
     "goalTags": [],
@@ -734,7 +734,7 @@
   {
     "id": "community-uplift-program",
     "provider": "fnb",
-    "name": "Homeownership Plus + Community Uplift Program",
+    "name": "FNB Homeownership Plus + Community Uplift Program",
     "category": "mortgage",
     "forWho": "Home Ownership Plus borrowers in select markets who need down payment help",
     "goalTags": [
@@ -801,7 +801,7 @@
   {
     "id": "homeone-mortgage",
     "provider": "fnb",
-    "name": "HomeOne Mortgage (Freddie Mac)",
+    "name": "FNB HomeOne Mortgage (Freddie Mac)",
     "category": "mortgage",
     "forWho": "First-time homebuyers, with no income or geographic limits",
     "goalTags": [
@@ -837,7 +837,7 @@
   {
     "id": "homeready-mortgage",
     "provider": "fnb",
-    "name": "HomeReady Mortgage (Fannie Mae)",
+    "name": "FNB HomeReady Mortgage (Fannie Mae)",
     "category": "mortgage",
     "forWho": "Low-income first-time or repeat buyers with limited cash for a down payment",
     "goalTags": [
@@ -874,7 +874,7 @@
   {
     "id": "home-possible-mortgage",
     "provider": "fnb",
-    "name": "Home Possible Mortgage (Freddie Mac)",
+    "name": "FNB Home Possible Mortgage (Freddie Mac)",
     "category": "mortgage",
     "forWho": "Low- to moderate-income borrowers; first-time buyer status not required",
     "goalTags": [
@@ -911,7 +911,7 @@
   {
     "id": "fannie-mae-97-mortgage",
     "provider": "fnb",
-    "name": "Fannie Mae 97% Fixed Rate Mortgage",
+    "name": "FNB Fannie Mae 97% Fixed Rate Mortgage",
     "category": "mortgage",
     "forWho": "First-time and experienced buyers who want a low down payment",
     "goalTags": [
@@ -942,7 +942,7 @@
   {
     "id": "fha-mortgage",
     "provider": "fnb",
-    "name": "FHA Fixed Rate Mortgage",
+    "name": "FNB FHA Fixed Rate Mortgage",
     "category": "mortgage",
     "forWho": "First-time and experienced buyers who need a lower down payment",
     "goalTags": [
@@ -974,7 +974,7 @@
   {
     "id": "va-home-loan",
     "provider": "fnb",
-    "name": "VA Home Loan",
+    "name": "FNB VA Home Loan",
     "category": "mortgage",
     "forWho": "Active-duty military, veterans, reservists, National Guard members and some surviving spouses",
     "goalTags": [
@@ -1006,7 +1006,7 @@
   {
     "id": "usda-home-loan",
     "provider": "fnb",
-    "name": "USDA Home Loan",
+    "name": "FNB USDA Home Loan",
     "category": "mortgage",
     "forWho": "Low- to average-income buyers in eligible rural and suburban areas",
     "goalTags": [
@@ -1038,7 +1038,7 @@
   {
     "id": "fixed-rate-mortgage",
     "provider": "fnb",
-    "name": "Fixed Rate Mortgage (conventional)",
+    "name": "FNB Fixed Rate Mortgage (conventional)",
     "category": "mortgage",
     "forWho": "Buyers who want a stable payment",
     "goalTags": [
@@ -1073,7 +1073,7 @@
   {
     "id": "adjustable-rate-mortgage",
     "provider": "fnb",
-    "name": "Adjustable Rate Mortgage (ARM)",
+    "name": "FNB Adjustable Rate Mortgage (ARM)",
     "category": "mortgage",
     "forWho": "Buyers who expect to move or see their income rise before the fixed period ends",
     "goalTags": [
@@ -1107,7 +1107,7 @@
   {
     "id": "construction-renovation-mortgage",
     "provider": "fnb",
-    "name": "New Construction / Renovation Mortgage",
+    "name": "FNB New Construction / Renovation Mortgage",
     "category": "mortgage",
     "forWho": "Buyers of fixer-uppers or owners doing major renovations",
     "goalTags": [
@@ -1143,7 +1143,7 @@
   {
     "id": "home-equity-installment-loan",
     "provider": "fnb",
-    "name": "Home Equity Installment Loan",
+    "name": "FNB Home Equity Installment Loan",
     "category": "home_equity",
     "forWho": "Homeowners with equity in PA, OH, MD, WV, NC, SC, VA or DC",
     "goalTags": [
@@ -1179,7 +1179,7 @@
   {
     "id": "heloc",
     "provider": "fnb",
-    "name": "Home Equity Line of Credit (HELOC)",
+    "name": "FNB Home Equity Line of Credit (HELOC)",
     "category": "home_equity",
     "forWho": "Homeowners with equity who want a reusable credit line",
     "goalTags": [
@@ -1251,7 +1251,7 @@
   {
     "id": "auto-loan",
     "provider": "fnb",
-    "name": "Automobile Loan",
+    "name": "FNB Automobile Loan",
     "category": "auto_loan",
     "forWho": "Buyers of new or used vehicles (used back to model year 2017 in the rate table)",
     "goalTags": [
@@ -1320,7 +1320,7 @@
   {
     "id": "unsecured-installment-loan",
     "provider": "fnb",
-    "name": "Unsecured Installment Loan",
+    "name": "FNB Unsecured Installment Loan",
     "category": "personal_loan",
     "forWho": "Approved borrowers for large purchases or debt consolidation",
     "goalTags": [
@@ -1357,7 +1357,7 @@
   {
     "id": "unsecured-line-of-credit",
     "provider": "fnb",
-    "name": "Unsecured Line of Credit",
+    "name": "FNB Unsecured Line of Credit",
     "category": "personal_loan",
     "forWho": "Approved borrowers who want a cushion or overdraft protection",
     "goalTags": [
@@ -1392,7 +1392,7 @@
   {
     "id": "secured-installment-loan",
     "provider": "fnb",
-    "name": "Secured Installment Loan",
+    "name": "FNB Secured Installment Loan",
     "category": "personal_loan",
     "forWho": "Borrowers who pledge an FNB savings account or CD; a credit-builder option",
     "goalTags": [
@@ -1422,7 +1422,7 @@
   {
     "id": "secured-line-of-credit",
     "provider": "fnb",
-    "name": "Secured Line of Credit",
+    "name": "FNB Secured Line of Credit",
     "category": "personal_loan",
     "forWho": "Borrowers who pledge an FNB savings account or CD",
     "goalTags": [
@@ -1452,7 +1452,7 @@
   {
     "id": "pa-forward-student-loans",
     "provider": "fnb",
-    "name": "PA Forward Student Loans (PHEAA)",
+    "name": "FNB PA Forward Student Loans (PHEAA)",
     "category": "student_loan",
     "forWho": "PA residents at approved schools anywhere, and residents of DE, MD, NJ, NY, OH, VA or WV at approved PA schools; parent loans also offered",
     "goalTags": [
@@ -1484,7 +1484,7 @@
   {
     "id": "keystone-student-loans",
     "provider": "fnb",
-    "name": "Keystone Student Loans (PHEAA)",
+    "name": "FNB Keystone Student Loans (PHEAA)",
     "category": "student_loan",
     "forWho": "Residents of DE, MD, NJ, NY, OH, VA or WV attending approved schools outside PA",
     "goalTags": [
@@ -1514,7 +1514,7 @@
   {
     "id": "sallie-mae-smart-option",
     "provider": "fnb",
-    "name": "Sallie Mae Smart Option Student Loan (partner)",
+    "name": "FNB Sallie Mae Smart Option Student Loan (partner)",
     "category": "student_loan",
     "forWho": "Undergraduate and graduate students (applied through Sallie Mae)",
     "goalTags": [
@@ -1543,7 +1543,7 @@
   {
     "id": "pa-forward-refinance-loan",
     "provider": "fnb",
-    "name": "PA Forward Refinance Loan (PHEAA)",
+    "name": "FNB PA Forward Refinance Loan (PHEAA)",
     "category": "student_loan",
     "forWho": "Borrowers in repayment who live in PA, DE, MD, NJ, NY, OH, VA or WV",
     "goalTags": [
@@ -1572,7 +1572,7 @@
   {
     "id": "physicians-education-refinance-loan",
     "provider": "fnb",
-    "name": "Physicians Education Refinance Loan",
+    "name": "FNB Physicians Education Refinance Loan",
     "category": "student_loan",
     "forWho": "Graduates with MD, DO, DMD, DDS, DVM, DPM or CRNA degrees (not students or interns)",
     "goalTags": [
@@ -1602,7 +1602,7 @@
   {
     "id": "free-small-business-checking",
     "provider": "fnb",
-    "name": "Free Small Business Checking",
+    "name": "FNB Free Small Business Checking",
     "category": "small_business",
     "forWho": "New and small businesses, including student-run LLCs or sole proprietors with formation documents",
     "goalTags": [
@@ -1635,7 +1635,7 @@
   {
     "id": "small-business-financial-solutions",
     "provider": "fnb",
-    "name": "Small Business Financial Solutions Checking",
+    "name": "FNB Small Business Financial Solutions Checking",
     "category": "small_business",
     "forWho": "Growing small businesses that want loan and merchant discounts",
     "goalTags": [
@@ -1667,7 +1667,7 @@
   {
     "id": "business-first-checking",
     "provider": "fnb",
-    "name": "Business First Checking (bundle)",
+    "name": "FNB Business First Checking (bundle)",
     "category": "small_business",
     "forWho": "Established small businesses with $50,000+ in balances",
     "goalTags": [
@@ -1697,7 +1697,7 @@
   {
     "id": "firstrate-business-savings",
     "provider": "fnb",
-    "name": "FirstRate Business Savings",
+    "name": "FNB FirstRate Business Savings",
     "category": "small_business",
     "forWho": "Businesses setting aside reserves",
     "goalTags": [
@@ -1726,7 +1726,7 @@
   {
     "id": "sba-7a-loan",
     "provider": "fnb",
-    "name": "SBA 7(a) Loan",
+    "name": "FNB SBA 7(a) Loan",
     "category": "small_business",
     "forWho": "For-profit businesses under SBA size limits; FNB typically considers $350,000 to $5,000,000 requests",
     "goalTags": [
@@ -1756,7 +1756,7 @@
   {
     "id": "sba-504-loan",
     "provider": "fnb",
-    "name": "SBA 504 Loan",
+    "name": "FNB SBA 504 Loan",
     "category": "small_business",
     "forWho": "Existing for-profit businesses buying real estate or equipment",
     "goalTags": [
@@ -1785,7 +1785,7 @@
   {
     "id": "sba-express-loan",
     "provider": "fnb",
-    "name": "SBA Express Line of Credit",
+    "name": "FNB SBA Express Line of Credit",
     "category": "small_business",
     "forWho": "SBA 7(a) or 504 borrowers who need a working-capital line",
     "goalTags": [
@@ -1813,7 +1813,7 @@
   {
     "id": "business-unsecured-line-of-credit",
     "provider": "fnb",
-    "name": "Business Unsecured Line of Credit",
+    "name": "FNB Business Unsecured Line of Credit",
     "category": "small_business",
     "forWho": "Businesses that need on-demand working capital without collateral",
     "goalTags": [
@@ -1842,7 +1842,7 @@
   {
     "id": "solutions-business-credit-card",
     "provider": "fnb",
-    "name": "Solutions Business Credit Card",
+    "name": "FNB Solutions Business Credit Card",
     "category": "small_business",
     "forWho": "Businesses that want employee cards and expense control",
     "goalTags": [
@@ -1872,7 +1872,7 @@
   {
     "id": "learning-center",
     "provider": "fnb",
-    "name": "Financial Insights Learning Center",
+    "name": "FNB Financial Insights Learning Center",
     "category": "education_tool",
     "forWho": "Anyone; separate tracks for personal, college and high school learners",
     "goalTags": [
@@ -1907,7 +1907,7 @@
   {
     "id": "knowledge-center",
     "provider": "fnb",
-    "name": "Knowledge Center articles",
+    "name": "FNB Knowledge Center",
     "category": "education_tool",
     "forWho": "Anyone researching a money goal",
     "goalTags": [
@@ -1942,7 +1942,7 @@
   {
     "id": "credit-center",
     "provider": "fnb",
-    "name": "Credit Center (credit score and report)",
+    "name": "FNB Credit Center (credit score and report)",
     "category": "education_tool",
     "forWho": "FNB online and mobile banking users",
     "goalTags": [
@@ -1973,7 +1973,7 @@
   {
     "id": "cardguard",
     "provider": "fnb",
-    "name": "CardGuard debit card controls and Spend Insights",
+    "name": "FNB CardGuard debit card controls and Spend Insights",
     "category": "education_tool",
     "forWho": "FNB debit card holders using online or mobile banking",
     "goalTags": [
@@ -2007,7 +2007,7 @@
   {
     "id": "mortgage-calculators",
     "provider": "fnb",
-    "name": "Mortgage calculators",
+    "name": "FNB Mortgage Calculators",
     "category": "education_tool",
     "forWho": "Future homebuyers planning a budget",
     "goalTags": [

@@ -568,7 +568,7 @@ check(
 );
 const jordanHome =
   explain({ kind: "when_unlock", productId: "fnb-home-ownership-program" }, "When can I get the Home Ownership Program?", jordanProfile, j, jordan.snapshot)?.template ?? "";
-check(/Meanwhile, Mortgage calculators can get you ready\./.test(jordanHome), 'Jordan when-unlock: "Meanwhile, Mortgage calculators can get you ready." (got: ' + jordanHome.slice(-60) + ")");
+check(/Meanwhile, FNB Mortgage Calculators can get you ready\./.test(jordanHome), 'Jordan when-unlock: "Meanwhile, FNB Mortgage Calculators can get you ready." (got: ' + jordanHome.slice(-60) + ")");
 
 // #105 (SPROUT.md v3.3): duplicate goal ids keep the first occurrence (highest priority); the rest are dropped.
 console.log("\n=== Duplicate goal ids (#105): Maya with travel twice");

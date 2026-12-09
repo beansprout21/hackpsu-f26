@@ -529,10 +529,7 @@ async function checkApis(sample: { user: User; plan: Plan; profile: GoalProfile 
   const { POST: profilePOST } = await import("../src/app/api/profile/route");
   const { POST: planPOST } = await import("../src/app/api/plan/route");
   const { POST: chatPOST } = await import("../src/app/api/chat/route");
-  const share = await import("../src/app/api/share/route");
   const { POST: extractPOST } = await import("../src/app/api/extract/route");
-  const bankerList = await import("../src/app/api/banker/plans/route");
-  const bankerOne = await import("../src/app/api/banker/plans/[id]/route");
 
   const { user, plan, profile } = sample;
   const intake = user.intake;
@@ -555,7 +552,6 @@ async function checkApis(sample: { user: User; plan: Plan; profile: GoalProfile 
     await call("POST /api/profile", label, () => profilePOST(post("/api/profile", body)), profileIgnores.has(label) ? [200] : [400]);
     await call("POST /api/plan", label, () => planPOST(post("/api/plan", body)), [400]);
     await call("POST /api/chat", label, () => chatPOST(post("/api/chat", body)), [400]);
-    await call("POST /api/share", label, () => share.POST(post("/api/share", body)), [400, 503]);
   }
   await call("POST /api/chat", "7 history turns", () => chatPOST(post("/api/chat", JSON.stringify({ question: "Why?", profile, plan, history: Array(7).fill({ role: "user", text: "hi" }) }))), [400]);
   await call("POST /api/chat", "question 501 chars", () => chatPOST(post("/api/chat", JSON.stringify({ question: "q".repeat(501), profile, plan }))), [400]);
@@ -564,11 +560,6 @@ async function checkApis(sample: { user: User; plan: Plan; profile: GoalProfile 
   await call("POST /api/profile", "valid", () => profilePOST(post("/api/profile", JSON.stringify({ intake }))), [200]);
   await call("POST /api/plan", "valid", () => planPOST(post("/api/plan", JSON.stringify({ intake, profile, snapshot: user.snapshot }))), [200]);
   await call("POST /api/chat", "valid", () => chatPOST(post("/api/chat", JSON.stringify({ question: "Why this first?", profile, plan, snapshot: user.snapshot }))), [200]);
-  // Sharing without Upstash: the documented 503 envelope.
-  await call("GET /api/share", "no storage configured", () => share.GET(new Request("http://localhost/api/share")), [200, 503]);
-  await call("DELETE /api/share", "no storage configured", () => share.DELETE(new Request("http://localhost/api/share", { method: "DELETE" })), [200, 503]);
-  await call("GET /api/banker/plans", "no storage configured", () => bankerList.GET(), [200, 503]);
-  await call("GET /api/banker/plans/[id]", "unknown id", () => bankerOne.GET(new Request("http://localhost/api/banker/plans/x"), { params: Promise.resolve({ id: "nope" }) }), [404, 503]);
   // Upload: wrong shapes must be 4xx envelopes; a real image with AI off is the documented fallback.
   const form = (blob?: Blob, name = "file", filename = "a.png") => {
     const f = new FormData();

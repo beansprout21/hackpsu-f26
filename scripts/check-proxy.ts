@@ -2,7 +2,7 @@
 // 1. Crash test (#97): with DEMO_AUTH_BYPASS=1 and no Auth0 config (a local clone, a preview without env),
 //    the proxy must still serve pages instead of throwing DomainResolutionError on every request.
 // 2. Sign-in at the end (#157, Contracts v2.5), signed out with the bypass off: /snapshot and /plan are public,
-//    /banker redirects to login. Runs in a child process with placeholder Auth0 settings (no network, no secrets).
+//    no page redirects to login (the banker pages and Share with FNB were removed: Sprout needs no account). Runs in a child process with placeholder Auth0 settings (no network, no secrets).
 // 3. Signed-out API checks over HTTP (route handlers need a real request scope), only when CHECK_PROXY_URL is set,
 //    e.g. CHECK_PROXY_URL=http://localhost:3000 (a dev server without DEMO_AUTH_BYPASS) or the production URL.
 import { spawnSync } from "node:child_process";
@@ -46,14 +46,9 @@ async function signedOutProxy() {
   const { NextRequest } = await import("next/server");
   const { proxy } = await import("../src/proxy");
   console.log("=== Signed out, bypass off (#157)");
-  for (const path of ["/", "/intake", "/snapshot", "/plan"]) {
+  for (const path of ["/", "/intake", "/snapshot", "/plan", "/compare", "/banker"]) {
     const res = await proxy(new NextRequest(`http://localhost:3000${path}`));
-    check(res.status === 200 && !res.headers.get("location"), `${path}: public (status ${res.status})`);
-  }
-  for (const path of ["/banker", "/banker/some-id"]) {
-    const res = await proxy(new NextRequest(`http://localhost:3000${path}`));
-    const location = res.headers.get("location") ?? "";
-    check(res.status === 307 && location.includes("/auth/login?returnTo=%2Fbanker"), `${path}: redirects to login (${res.status} ${location.replace("http://localhost:3000", "")})`);
+    check(res.status === 200 && !res.headers.get("location"), `${path}: public, no login redirect (status ${res.status})`);
   }
 }
 
@@ -72,9 +67,10 @@ async function signedOutApis(base: string) {
   check(plan.status === 200 && plan.json?.ok === true, `POST /api/plan with a valid body: ${plan.status} ok=${plan.json?.ok}`);
   const badPlan = await call("POST", "/api/plan", {});
   check(badPlan.status === 400, `POST /api/plan with an empty body: ${badPlan.status} (input validation kept)`);
-  for (const [method, path] of [["GET", "/api/share"], ["POST", "/api/share"], ["DELETE", "/api/share"], ["GET", "/api/banker/plans"]] as const) {
+  // Removed with Share with FNB: these must be gone, not just gated.
+  for (const [method, path] of [["GET", "/api/share"], ["POST", "/api/share"], ["GET", "/api/banker/plans"]] as const) {
     const res = await call(method, path, method === "POST" ? {} : undefined);
-    check(res.status === 401 && res.json?.ok === false, `${method} ${path}: ${res.status} ${res.json?.error ?? ""}`);
+    check(res.status === 404 || res.status === 405, `${method} ${path}: removed (${res.status})`);
   }
 }
 

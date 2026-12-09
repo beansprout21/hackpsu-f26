@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Sprout } from "lucide-react";
 import { StepIndicator } from "./StepIndicator";
-import { UserMenu } from "@/components/auth/UserMenu";
 
 export function SiteHeader() {
   return (
@@ -20,10 +19,14 @@ export function SiteHeader() {
         <div className="col-start-2">
           <StepIndicator />
         </div>
-        {/* Auth0 user menu mounts here (#7). */}
-        <div data-slot="user-menu" className="col-start-3 flex min-w-8 justify-end">
-          <UserMenu />
-        </div>
+        <nav aria-label="Site" className="col-start-3 flex min-w-8 justify-end">
+          <Link
+            href="/compare"
+            className="rounded-lg px-3 py-2 text-small font-semibold text-foreground outline-none transition-colors hover:bg-brand-50 focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            Compare accounts
+          </Link>
+        </nav>
       </div>
     </header>
   );
