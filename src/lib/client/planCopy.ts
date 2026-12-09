@@ -24,11 +24,11 @@ export const BLOCK_TITLES = {
   cushion: "Your safety cushion",
   goals: "Your goals",
   path: "Your path",
-  fnb: "Take it to FNB",
+  fnb: "Take it to any bank",
 } as const;
 export const DONE_LABEL = "Done";
 export const DONE_MESSAGE = "Nice start";
-export const FNB_FIT_LABEL = "Your FNB fit";
+export const FNB_FIT_LABEL = "Your best fit";
 export const DETAILS_LABEL = "Details";
 export const OPEN_ROADMAP_LABEL = "Open roadmap";
 export const MILESTONE_LABEL = "1 month covered";
@@ -54,10 +54,10 @@ export const fund = (id: GoalId) => FUND_NAME[id].charAt(0).toUpperCase() + FUND
 const ACCOUNT_NOUN: Record<string, string> = { checking: "checking account", savings: "savings account", cd: "CD", credit_card: "credit card" };
 export const fnbFitLine = (name: string, category: string, feeLine: string) =>
   `No ${ACCOUNT_NOUN[category] ?? "account"} yet? ${name} opens online in minutes, ${lowerFirst(feeLine)}.`;
-export const HUB_BRANCH = "At Penn State? The FNB branch in the HUB is at 288 Pollock Road.";
+export const campusBranch = (bank: string, where: string) => `At Penn State? ${bank} has a branch at ${where}.`;
 
 // 1. Your step-by-step plan (v2): Step one, the FNB account that holds it, the next product, what unlocks later.
-export const SEE_AT_FNB_LABEL = "See it at FNB";
+export const seeAtLabel = (bank: string) => `See it at ${bank}`;
 export const stepOpenToHold = (name: string) => `Open ${name} to hold it`;
 export const stepUseFor = (name: string, id: GoalId) => `Use ${name} for your ${FUND_NAME[id]}`;
 export const stepOpenFor = (name: string, id: GoalId) => `Open ${name} for your ${FUND_NAME[id]}`;

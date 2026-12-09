@@ -38,7 +38,7 @@ import type { ChatIntent, ChatTurn, FinancialSnapshot, GoalProfile, Plan } from 
 const MAX_QUESTION_CHARS = 500; // same limit as /api/chat
 const MAX_TURN_CHARS = 600; // ChatTurn.text limit
 const MEMORY_TURNS = 6; // AppState.chat keeps the last 6 turns
-const DISCLAIMER = "Educational prototype. Not financial advice. Nothing is stored unless you choose to share it with FNB.";
+const DISCLAIMER = "Educational prototype. Not financial advice. Sprout is independent: no bank pays for placement. Nothing is stored unless you choose to save it.";
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
 type Turn = { id: number; question: string; intent: ChatIntent } & (

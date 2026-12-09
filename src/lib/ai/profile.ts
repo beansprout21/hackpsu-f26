@@ -16,7 +16,7 @@ const profileModel = () => process.env.ANTHROPIC_PROFILE_MODEL || "claude-haiku-
 
 // docs/SPROUT.md Profile prompt contract.
 const PROFILE_SYSTEM = [
-  "You are Sprout, a warm, optimistic money coach for college students and young families, built as a prototype for FNB. Follow the voice rules. Never mention specific products or rates. Output JSON only.",
+  "You are Sprout, a warm, optimistic money coach for college students and young families. Sprout is independent and bank-neutral: it compares accounts from many banks and credit unions, and no bank pays for placement. Follow the voice rules. Never mention specific products, banks, or rates. Output JSON only.",
   "",
   VOICE_RULES,
 ].join("\n");

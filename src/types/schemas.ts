@@ -2,6 +2,7 @@
 // Each schema is type-checked against its interface in ./index.ts at the
 // bottom of this file, so drift between the two fails `npm run build`.
 import { z } from "zod";
+import { PROVIDER_IDS, type ProviderId } from "@/data/providers";
 import type {
   Allocation,
   ChatIntent,
@@ -157,8 +158,11 @@ export const GoalProfileSchema = z.object({
 });
 
 // ---------- catalog ----------
+export const ProviderIdSchema = z.enum(PROVIDER_IDS as [ProviderId, ...ProviderId[]]);
+
 export const ProductSchema = z.object({
   id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "id must be kebab-case"),
+  provider: ProviderIdSchema,
   name: z.string(),
   category: z.enum([
     "checking",
@@ -183,6 +187,8 @@ export const ProductSchema = z.object({
   minOpeningDeposit: usd.nullable(),
   keyTerms: z.array(z.string()).max(5),
   rateNote: z.string(),
+  monthlyFee: z.number().min(0).nullable(),
+  apy: z.number().min(0).nullable(),
   sourceUrls: z.array(z.string()),
   verified: z.iso.date(),
 });
@@ -201,6 +207,8 @@ export const UnlockTriggerSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("life_event"), event: LifeEventSchema }),
 ]);
 
+export const AlternativeSchema = z.object({ productId: z.string(), reason: z.string() });
+
 export const MatchSchema = z
   .object({
     productId: z.string(),
@@ -214,6 +222,7 @@ export const MatchSchema = z
     termsToKnow: z.array(z.string()).max(3),
     confidence: ConfidenceSchema,
     sourceUrl: z.string(),
+    alternatives: z.array(AlternativeSchema).max(2).optional(),
   })
   .superRefine((m, ctx) => {
     if (m.stage === "later" && !m.unlockCondition?.trim()) {

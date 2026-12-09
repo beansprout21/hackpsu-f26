@@ -65,19 +65,19 @@ const four = overviewSteps(m);
 check(four.length === 4 && four.map((s) => s.n).join() === "1,2,3,4", "Overview shows 4 numbered steps");
 check(four[0].kind === "move" && four[0].title === m.nextMove.title && four[0].askSprout === "Why this first?", `Step 1: move "${four[0].title}"`);
 check(
-  four[1].kind === "product" && four[1].productId === "student-checking" && four[1].title === "Open FNB Student Checking to hold it" &&
-    four[1].feeLine === "No monthly fee on Student Checking" && four[1].url === "https://www.fnb-online.com/personal/checking-savings/checking/student-checking",
+  four[1].kind === "product" && four[1].productId === "pnc-virtual-wallet-student" && four[1].title === "Open PNC Virtual Wallet Student to hold it" &&
+    /No monthly service fee/.test(four[1].feeLine ?? "") && four[1].url === "https://pnc.com/vwstudentsummary",
   `Step 2: "${four[1].title}" (fee line + URL)`,
 );
 check(four[2].kind === "product" && four[2].productId === "savers-goal-cd" && four[2].stage === "next" && !!four[2].feeLine && !!four[2].url, `Step 3: "${four[2].title}"`);
 check(
-  four[3].kind === "product" && four[3].productId === "smartsecured-card" && four[3].stage === "later" &&
-    /^Unlocks when your savings reach \$1,150/.test(four[3].unlock ?? "") && /first paycheck/.test(four[3].unlock ?? ""),
+  four[3].kind === "product" && four[3].productId === "capital-one-platinum-secured" && four[3].stage === "later" &&
+    /^Unlocks when your savings reach \$699/.test(four[3].unlock ?? "") && /first paycheck/.test(four[3].unlock ?? ""),
   `Step 4: "${four[3].title}" (${four[3].unlock})`,
 );
 check(m.steps.some((s) => s.kind === "habit" && s.title === "Check your free credit report" && s.url === "https://www.annualcreditreport.com"), "Credit habit step follows in the full list (Roadmap)");
 check(m.steps.filter((s) => s.kind === "product").every((s) => words(s.detail) <= 20 && !!s.url), "Product steps: one sentence <= 20 words, catalog URL");
-check(m.fnbFit?.productId === m.steps[1].productId && m.path.map((p) => p.productId).join() === "student-checking,savers-goal-cd,smartsecured-card", "Deprecated fnbFit/path mirror steps 2-4");
+check(m.fnbFit?.productId === m.steps[1].productId && m.path.map((p) => p.productId).join() === "pnc-virtual-wallet-student,savers-goal-cd,capital-one-platinum-secured", "Deprecated fnbFit/path mirror steps 2-4");
 check(JSON.stringify(ASK_SPROUT_STARTERS) === JSON.stringify(["Why this first?", "What if I save $50 more a month?", "When can I get a credit card?"]), "Ask Sprout starter questions");
 
 console.log("\n=== Time formatter (DASHBOARD.md v2)");
@@ -111,7 +111,7 @@ check(new Set(dup.goals.map((g) => g.goalId)).size === dup.goals.length, "Duplic
 const j = run(jordan.snapshot, jordanProfile, jordan.intake);
 print("Jordan", j);
 check(j.goals.every((g) => g.goalId !== "emergency_fund"), "Jordan: emergency_fund goal is the safety cushion block, not a goal line");
-check(j.steps[1]?.productId === "freestyle-checking" && j.steps[1].title === "Open Freestyle Checking to hold it", `Jordan: step 2 is the top now account, not a tool (${j.steps[1]?.title})`);
+check(j.steps[1]?.productId === "capital-one-360-checking" && j.steps[1].title === "Open Capital One 360 Checking to hold it", `Jordan: step 2 is the top now account, not a tool (${j.steps[1]?.title})`);
 check(j.month.sentence === "Your $2,400 a month: $1,650 for fixed costs, $750 to work with.", `Jordan month: "${j.month.sentence}"`);
 
 console.log("\n=== Wording rules (all runs)");

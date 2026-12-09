@@ -1,6 +1,7 @@
 "use client";
 
-// Money snapshot form (#10): steady income or lump sums, costs, savings, credit range, FNB customer.
+// Money snapshot form (#10): steady income or lump sums, costs, savings, credit range, has a checking account.
+// v4: `isFnbCustomer` (contract name kept for stored data) now means "already has a checking account they like".
 import { useId } from "react";
 import { FileText, Link2, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -23,7 +24,7 @@ import {
 } from "./draft";
 import { SurplusReadout } from "./SurplusReadout";
 
-export const DISCLAIMER = "Educational prototype. Not financial advice. Nothing is stored unless you choose to share it with FNB.";
+export const DISCLAIMER = "Educational prototype. Not financial advice. Sprout is independent: no bank pays for placement. Nothing is stored unless you choose to save it.";
 
 function Choice({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -265,7 +266,7 @@ export function SnapshotForm({
       </fieldset>
 
       <fieldset className="flex flex-col gap-3 lg:col-start-1 lg:row-start-5">
-        <legend className="mb-3 text-lg font-semibold">Already bank with FNB?</legend>
+        <legend className="mb-3 text-lg font-semibold">Already have a checking account you like?</legend>
         <div className="flex flex-wrap gap-2">
           <Choice on={draft.isFnbCustomer} onClick={() => set({ isFnbCustomer: true })}>
             Yes

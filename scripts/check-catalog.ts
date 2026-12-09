@@ -9,6 +9,9 @@ const REQUIRED_IDS = [
   "savers-goal-cd",
   "firstrate-savings",
   "fnb-home-ownership-program",
+  "pnc-virtual-wallet-student",
+  "ally-online-savings",
+  "capital-one-platinum-secured",
   "homeone-mortgage",
   "fha-mortgage",
   "cd-special",
@@ -25,7 +28,7 @@ for (const goal of GoalIdSchema.options) {
   const matches = catalog.filter((p) => p.goalTags.includes(goal)).map((p) => p.id);
   console.log(`  ${goal.padEnd(16)} ${String(matches.length).padStart(2)}  ${matches.join(", ")}`);
 }
-const published = catalog.filter((p) => p.rateNote !== "Check current rate with FNB" && p.rateNote !== "Free");
+const published = catalog.filter((p) => !/^Check current rate with /.test(p.rateNote) && p.rateNote !== "Free");
 console.log(`published rates: ${published.map((p) => `${p.id} (${p.rateNote})`).join("; ")}`);
 
 if (catalog.length < 15 || catalog.length > 100) {

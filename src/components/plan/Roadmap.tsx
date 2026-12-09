@@ -229,7 +229,7 @@ export function Roadmap({
 
               {others.length > 0 && (
                 <Fold
-                  label={`Other FNB options for this stage (${others.length})`}
+                  label={`Other options for this stage (${others.length})`}
                   open={!!otherOpen[s.id] || citedHere}
                   onToggle={(open) => {
                     setOtherOpen((o) => ({ ...o, [s.id]: open }));

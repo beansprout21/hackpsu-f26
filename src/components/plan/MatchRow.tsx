@@ -1,6 +1,7 @@
 "use client";
 
-import { BadgeCheck, ChevronDown, Link2, TreeDeciduous } from "lucide-react";
+import { BadgeCheck, ChevronDown, Landmark, Link2, Scale, TreeDeciduous } from "lucide-react";
+import { PROVIDERS } from "@/data/providers";
 import { AskChip } from "@/components/chat/AskSprout";
 import { goalMeta } from "@/components/intake/copy";
 import { cn } from "@/lib/utils";
@@ -42,6 +43,7 @@ export function TrustLayer({ match, className }: { match: Match; className?: str
         </div>
       )}
       {product?.rateNote && <p className="text-caption text-muted-foreground">{product.rateNote}</p>}
+      <Alternatives match={match} />
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-caption text-info">
         <a
@@ -66,11 +68,44 @@ export function TrustLayer({ match, className }: { match: Match; className?: str
   );
 }
 
+// Same job at other banks (engine-ranked, facts from each bank's page), so the user can compare.
+function Alternatives({ match }: { match: Match }) {
+  const alts = (match.alternatives ?? []).map((a) => ({ ...a, product: productById(a.productId) })).filter((a) => a.product);
+  if (alts.length === 0) return null;
+  return (
+    <div className="flex flex-col gap-2 rounded-xl bg-muted/60 px-4 py-3">
+      <span className="inline-flex items-center gap-1 text-caption font-semibold tracking-wide text-muted-foreground uppercase">
+        <Scale className="size-4" aria-hidden />
+        Compare at other banks
+      </span>
+      <ul className="flex flex-col gap-2">
+        {alts.map((a) => (
+          <li key={a.productId} className="flex flex-col">
+            <a
+              href={a.product!.sourceUrls[0]}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-small font-semibold text-info underline-offset-2 hover:underline focus-visible:ring-4 focus-visible:ring-info/30 focus-visible:outline-none"
+            >
+              {a.product!.name}
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+            <span className="text-caption text-muted-foreground">{a.reason}. {a.product!.rateNote}.</span>
+          </li>
+        ))}
+      </ul>
+      <AskChip question={`How does ${productName(match.productId)} compare to other banks?`} />
+    </div>
+  );
+}
+
 // One product as a collapsed row; the trust layer opens on click.
 export function MatchRow({ match, open, onToggle }: { match: Match; open: boolean; onToggle: (open: boolean) => void }) {
   const goal = goalMeta(match.goalId);
   const conf = CONFIDENCE[match.confidence];
   const name = productName(match.productId);
+  const product = productById(match.productId);
+  const bank = product ? PROVIDERS[product.provider].name : null;
 
   return (
     <li id={`product-${matchKey(match)}`} className="scroll-mt-24">
@@ -85,7 +120,15 @@ export function MatchRow({ match, open, onToggle }: { match: Match; open: boolea
           <goal.icon className="size-5 shrink-0 text-brand-600" aria-hidden />
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="text-body font-semibold">{name}</span>
-            <span className="text-caption text-muted-foreground">{goal.label}</span>
+            <span className="inline-flex items-center gap-1 text-caption text-muted-foreground">
+              {bank && (
+                <>
+                  <Landmark className="size-3.5" aria-hidden />
+                  {bank} ·{" "}
+                </>
+              )}
+              {goal.label}
+            </span>
           </span>
           <span className={cn("hidden shrink-0 rounded-full px-2 py-1 text-caption font-semibold sm:inline", conf.className)}>
             {conf.label}

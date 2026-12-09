@@ -42,7 +42,7 @@
   "cushionFillsInMonths": 14,
   "futureYou": {
     "earmarkMonthly": null,
-    "handoff": "An FNB advisor can help you start.",
+    "handoff": "A financial advisor at your bank can help you start.",
     "unlockCondition": "Unlocks when fixed costs drop below 60% of income"
   },
   "emergencyFundTarget": 4950,
@@ -84,6 +84,35 @@
   ],
   "matches": [
     {
+      "productId": "capital-one-360-checking",
+      "goalId": "everyday_banking",
+      "stage": "now",
+      "score": 100,
+      "breakdown": {
+        "goalFit": 40,
+        "eligibility": 25,
+        "affordability": 20,
+        "priority": 15
+      },
+      "explanation": "Capital One 360 Checking is your everyday home base, and you can start right away. No monthly fee and no minimum balance.",
+      "termsToKnow": [
+        "No monthly fee and no minimum balance",
+        "Online and app first; no State College branch"
+      ],
+      "confidence": "high",
+      "sourceUrl": "https://www.capitalone.com/bank/checking-accounts/online-checking-account/",
+      "alternatives": [
+        {
+          "productId": "ally-spending-account",
+          "reason": "Ally: no monthly maintenance fee and no minimum opening deposit"
+        },
+        {
+          "productId": "chase-secure-banking",
+          "reason": "Chase: $4.95 monthly service fee, $0 if you're 17 to 24 or get $250+ in electronic deposits"
+        }
+      ]
+    },
+    {
       "productId": "mortgage-calculators",
       "goalId": "first_home",
       "stage": "now",
@@ -104,44 +133,34 @@
       "sourceUrl": "https://www.fnb-online.com/personal/loans-mortgages/mortgages/calculators"
     },
     {
-      "productId": "freestyle-checking",
-      "goalId": "everyday_banking",
-      "stage": "now",
-      "score": 90,
-      "breakdown": {
-        "goalFit": 40,
-        "eligibility": 25,
-        "affordability": 10,
-        "priority": 15
-      },
-      "explanation": "Freestyle Checking is your everyday home base, and you can start right away. No monthly fee when you choose free online statements.",
-      "termsToKnow": [
-        "No monthly fee when you choose free online statements",
-        "Paper statements $3.95 plus check images $3.00 per cycle",
-        "Unlimited check writing; about 1,800 FNB ATMs"
-      ],
-      "confidence": "high",
-      "sourceUrl": "https://www.fnb-online.com/personal/checking-savings/checking/freestyle-checking"
-    },
-    {
-      "productId": "firstrate-savings",
+      "productId": "ally-online-savings",
       "goalId": "emergency_fund",
       "stage": "now",
-      "score": 87,
+      "score": 97,
       "breakdown": {
         "goalFit": 40,
         "eligibility": 25,
-        "affordability": 10,
+        "affordability": 20,
         "priority": 12
       },
-      "explanation": "FirstRate Savings fits your safety cushion goal, and it's ready today. $5 monthly fee, already waived by your $500+ balance.",
+      "explanation": "Ally Online Savings fits your safety cushion goal, and it's ready today. No monthly fee and no minimum balance.",
       "termsToKnow": [
-        "$5 monthly fee, already waived by your $500+ balance",
-        "$50 to open online, $0 in a branch",
-        "6 transfers or withdrawals per month; $15 for each extra"
+        "No monthly fee and no minimum balance",
+        "Savings buckets: split one account into separate goals",
+        "Up to 10 withdrawals or transfers per statement cycle"
       ],
       "confidence": "high",
-      "sourceUrl": "https://www.fnb-online.com/personal/checking-savings/savings/firstrate-savings"
+      "sourceUrl": "https://www.ally.com/bank/online-savings-account/",
+      "alternatives": [
+        {
+          "productId": "capital-one-360-performance-savings",
+          "reason": "Capital One: no monthly fee and no minimum balance to open or keep"
+        },
+        {
+          "productId": "psecu-savings",
+          "reason": "PSECU: no monthly or annual fees"
+        }
+      ]
     },
     {
       "productId": "flex-cd",
@@ -161,7 +180,13 @@
         "$500 minimum deposit"
       ],
       "confidence": "high",
-      "sourceUrl": "https://www.fnb-online.com/personal/checking-savings/savings/flex-cd"
+      "sourceUrl": "https://www.fnb-online.com/personal/checking-savings/savings/flex-cd",
+      "alternatives": [
+        {
+          "productId": "ally-no-penalty-cd",
+          "reason": "Ally: $0 to open"
+        }
+      ]
     },
     {
       "productId": "fnb-home-ownership-program",
@@ -205,7 +230,7 @@
       "title": "Automate it on payday",
       "detail": "Move $450 to savings first: $270 to your safety cushion, $180 to your goals.",
       "startMonth": 0,
-      "productId": "firstrate-savings",
+      "productId": "ally-online-savings",
       "monthlyAmount": 450
     },
     {
@@ -227,20 +252,20 @@
     {
       "order": 5,
       "stage": "now",
+      "kind": "open",
+      "title": "Open Capital One 360 Checking",
+      "detail": "No monthly fee and no minimum balance",
+      "startMonth": 0,
+      "productId": "capital-one-360-checking"
+    },
+    {
+      "order": 6,
+      "stage": "now",
       "kind": "learn",
       "title": "Explore Mortgage calculators",
       "detail": "Affordability, down payment comparison, fixed vs adjustable",
       "startMonth": 0,
       "productId": "mortgage-calculators"
-    },
-    {
-      "order": 6,
-      "stage": "now",
-      "kind": "open",
-      "title": "Open Freestyle Checking",
-      "detail": "No monthly fee when you choose free online statements",
-      "startMonth": 0,
-      "productId": "freestyle-checking"
     },
     {
       "order": 7,
@@ -256,7 +281,7 @@
       "order": 8,
       "stage": "later",
       "kind": "talk_to_banker",
-      "title": "Talk to an FNB banker about FNB Home Ownership Program",
+      "title": "Talk to a FNB banker about FNB Home Ownership Program",
       "detail": "When your $4,950 safety cushion is full",
       "startMonth": 14,
       "productId": "fnb-home-ownership-program"
@@ -270,7 +295,7 @@
       "revisitWhen": "after your $4,950 safety cushion is full"
     }
   ],
-  "bankerSummary": "Young family, not yet an FNB customer, steady income. Income: $2,400/mo job = about $2,400/mo effective. Fixed costs $1,500, debt payments $150 (69% of income), surplus $750/mo, savings $1,200, credit range: fair. Spending plan: $450/mo savings, $300/mo guilt-free. Goals: first home ($15,000 in 5 years, P1, $180/mo of $250/mo needed); safety cushion ($5,000 est. in 12 months, P2, $270/mo of $413/mo needed). Plan: now Mortgage calculators, Freestyle Checking, FirstRate Savings; next Flex CD; later FNB Home Ownership Program.",
+  "bankerSummary": "Young family, looking for a checking account, steady income. Income: $2,400/mo job = about $2,400/mo effective. Fixed costs $1,500, debt payments $150 (69% of income), surplus $750/mo, savings $1,200, credit range: fair. Spending plan: $450/mo savings, $300/mo guilt-free. Goals: first home ($15,000 in 5 years, P1, $180/mo of $250/mo needed); safety cushion ($5,000 est. in 12 months, P2, $270/mo of $413/mo needed). Plan: now Capital One 360 Checking, Mortgage calculators, Ally Online Savings; next Flex CD; later FNB Home Ownership Program.",
   "aiUsed": false,
-  "disclaimer": "Educational prototype. Not financial advice. Nothing is stored unless you choose to share it with FNB."
+  "disclaimer": "Educational prototype. Not financial advice. Sprout is independent: no bank pays for placement. Rates change, so confirm with the bank. Nothing is stored unless you choose to share it."
 }
