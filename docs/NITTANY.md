@@ -12,6 +12,10 @@ Status: draft for Ben and Ethan to edit. Matches branch `nittany-multibank` (PR 
   - technology (350 words max)
 
   The video must cover the problem and why it matters, the solution, what makes it unique compared with competitors, the intent, goals, and impact, and a demo of working functionality.
+- **What the video must show** (portal rules, last updated Nov 19, 2026): the problem and who it affects, how the solution uses AI, its benefits and potential impact, and "a working prototype with the AI in action".
+- **Portal entry fields (this cycle, checked Dec 9):** entry title, focus area (set under Edit team), one-line summary (65 characters), demo video (YouTube link), repository link, one-page summary (link to a PDF), live site link, and four write-ups: Inspiration, What it does, How we built it, What's next. A logo and accepting the Terms are required.
+- **Portal draft status (Dec 9):** title, one-line summary, repository, live site, and the four write-ups are filled in and saved as a draft. The portal says only a logo and a demo video are still needed to submit. Also open: one-page summary PDF (optional field), Terms, focus area (currently "Other"; "Education" fits). Not submitted.
+- **MVP phase (starts Jan 6, 2027):** only teams that submit a prototype by Dec 11 qualify. MVP submissions need a video, a one-page doc, and code in the Nittany GitHub repo.
 - **Eligibility:** current Penn State students only, and every member joins the project in the portal. Work must be "original or properly credited". External libraries, datasets, and APIs must be documented; see Credits below.
 
 ---
@@ -96,7 +100,7 @@ Maya is a Penn State sophomore who wants to study abroad in Japan next year. She
 - **Budgeting apps** assume a paycheck. Sprout plans around per-semester and one-time money.
 
 ## Credits
-- Sprout began at HackPSU Fall 2026, where it won the FNB challenge. For this challenge we rebuilt it to compare accounts across multiple banks, with no bank favored.
+- Sprout won HackPSU Fall 2026, where we built it in 24 hours for the FNB challenge. For this challenge we rebuilt it to compare accounts across multiple banks, with no bank favored.
 - Budgeting method adapted from Ramit Sethi, *I Will Teach You to Be Rich* (2nd ed., 2019).
 - Product facts come from each bank's public pages. Source links are stored per product in `src/data/catalog.json`.
 - Open-source libraries: Next.js, React, Tailwind CSS, shadcn/ui, Zod, lucide-react, the Auth0 Next.js SDK, and the Anthropic SDK.
