@@ -7,7 +7,7 @@
   h1 { font-size: 22pt; margin: 0; color: #2c5e3c; letter-spacing: -0.5px; }
   .tag { font-size: 11pt; color: #466060; margin-top: 2px; }
   .meta { text-align: right; font-size: 9pt; color: #466060; }
-  .badge { display: inline-block; background: #e3f1e6; color: #2c5e3c; font-weight: 600; padding: 3px 9px; border-radius: 10px; font-size: 9pt; margin-bottom: 3px; }
+  .badge { display: inline-block; background: #e3f1e6; color: #2c5e3c; font-weight: 600; padding: 3px 9px; border-radius: 10px; font-size: 8.5pt; margin-bottom: 3px; white-space: nowrap; }
   h2 { font-size: 11pt; color: #2c5e3c; margin: 9px 0 3px; text-transform: uppercase; letter-spacing: 0.4px; }
   p { margin: 0 0 4px; }
   ul, ol { margin: 0 0 4px; padding-left: 18px; }
@@ -50,7 +50,8 @@
   <li>A deterministic engine does all money math, eligibility and ranking. The AI only writes words.</li>
   <li>A server-side guard rejects any AI sentence with a number the engine didn't produce.</li>
   <li>Products outside the verified catalog are dropped. If the AI fails, the plan still renders.</li>
-  <li>No bank pays for placement. User data stays in the browser session.</li>
+  <li>No bank pays for placement. No sign-in; user data stays in the browser session.</li>
+  <li>Rate limits and a daily AI spending cap fall back to template text, so the app never breaks.</li>
 </ul>
 </div>
 <div>
@@ -59,11 +60,11 @@
 <ol>
   <li>Her money works out to $1,133 a month, split into fixed costs, a safety cushion, goals and guilt-free spending, with the math shown.</li>
   <li>Japan is $129 a month away. Sprout offers ways to close the gap instead of shaming her.</li>
-  <li>Her roadmap uses real accounts from different banks: PNC student checking, a high-yield savings account for her cushion, a no-penalty CD for Japan, and later a secured card that builds credit.</li>
-  <li>Every account shows its fee, source page, verification date, and the same option at other banks.</li>
+  <li>Her roadmap uses real accounts from different banks: PNC Virtual Wallet Student for everyday money, PSECU Certificates for Japan, and later Capital One's secured card once her savings reach $699.</li>
+  <li>Every account shows its fee, source page, verification date, and the same option at other banks. A Compare accounts page turns each published APY into dollars a year for her balance.</li>
 </ol>
 <h2>Data</h2>
-<p>A hand-verified catalog of 75 accounts and tools from FNB, PNC, Chase, Capital One, Ally, Citizens and PSECU, each with its source link and date. Unpublished rates say "check current rate" instead of estimating. Stress-tested on 3,000 generated users.</p>
+<p>A hand-verified catalog of 95 accounts and tools from FNB, PNC, Chase, Capital One, Ally, Citizens and PSECU, each with its source link and date. Unpublished rates say "check current rate" instead of estimating. Stress-tested on 3,000 generated users.</p>
 </div>
 </div>
 
@@ -86,5 +87,5 @@
 </div>
 </div>
 
-<footer>Origin: built in 24 hours at HackPSU Fall 2026 for the FNB Challenge, which it won; rebuilt to be bank-neutral for this challenge. Stack: Next.js, TypeScript, Anthropic Claude, Zod, Vercel. Budgeting method adapted from Ramit Sethi's <i>I Will Teach You to Be Rich</i>. Educational prototype, not financial advice. Code: github.com/beansprout21/hackpsu-f26</footer>
+<footer>Origin: built in 24 hours at HackPSU Fall 2026 for the FNB Challenge, which it won; rebuilt to be bank-neutral for this challenge. Stack: Next.js, TypeScript, Anthropic Claude, Zod, Vercel. Budgeting method adapted from Ramit Sethi's <i>I Will Teach You to Be Rich</i>. Educational prototype, not financial advice. Try it: getsprout.tech. Code: github.com/beansprout21/hackpsu-f26</footer>
 </body></html>
