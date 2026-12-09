@@ -48,7 +48,7 @@ export function BankerCta({ summary, title = "Talk it through with a person", ch
       aria-labelledby="banker"
       className="flex flex-col gap-4 rounded-2xl bg-card p-6 shadow-card"
     >
-      <div className="flex flex-col gap-1">
+      <div className="flex max-w-prose flex-col gap-1">
         <h2 id="banker" className="text-lead font-semibold">
           {title}
         </h2>
@@ -56,6 +56,7 @@ export function BankerCta({ summary, title = "Talk it through with a person", ch
           Copy a summary of this plan so any banker knows your goals before you meet. Sprout doesn&apos;t send it anywhere.
         </p>
       </div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
       <div className="relative">
         {chip !== "hidden" && (
           <span
@@ -73,13 +74,14 @@ export function BankerCta({ summary, title = "Talk it through with a person", ch
         <button
           type="button"
           onClick={book}
-          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-body font-semibold text-primary-foreground shadow-card transition-[background-color,box-shadow,transform] duration-200 outline-none select-none hover:bg-primary-hover hover:shadow-raised focus-visible:ring-4 focus-visible:ring-ring/40 active:translate-y-px active:bg-primary-active disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none"
+          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 whitespace-nowrap sm:w-auto text-body font-semibold text-primary-foreground shadow-card transition-[background-color,box-shadow,transform] duration-200 outline-none select-none hover:bg-primary-hover hover:shadow-raised focus-visible:ring-4 focus-visible:ring-ring/40 active:translate-y-px active:bg-primary-active disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none"
         >
-          <CalendarCheck className="size-6" aria-hidden />
+          <CalendarCheck className="size-5" aria-hidden />
           Copy my plan for a banker
         </button>
       </div>
       {children}
+      </div>
     </section>
   );
 }

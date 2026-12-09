@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { BadgeCheck, Building2, Link2, MapPin, Scale, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types";
@@ -121,6 +121,8 @@ export function CompareView({ catalog }: { catalog: Product[] }) {
   const rows = useMemo(() => compareRows(catalog, kind, amount, filters), [catalog, kind, amount, filters]);
   const tab = COMPARE_TABS.find((t) => t.id === kind)!;
   const banks = new Set(rows.map((r) => r.bank)).size;
+  // Deposit tabs: a quiet divider where published rates end, so "no rate" cards don't read as ranked last on merit.
+  const firstUnknown = deposit ? rows.findIndex((r) => r.yearlyInterest === null) : -1;
   const flip = (k: keyof CompareFilters) => setFilters((f) => ({ ...f, [k]: !f[k] }));
 
   return (
@@ -182,8 +184,18 @@ export function CompareView({ catalog }: { catalog: Product[] }) {
       </p>
 
       <ol className="flex flex-col gap-4">
-        {rows.map((r) => (
-          <Row key={r.product.id} row={r} amount={amount} deposit={deposit} gap={deposit ? gapToBest(rows, r) : null} />
+        {rows.map((r, i) => (
+          <Fragment key={r.product.id}>
+            {i === firstUnknown && (
+              <li role="presentation" className="flex flex-col gap-1 border-t border-border pt-6">
+                <span className="text-body font-semibold">No rate published online</span>
+                <span className="text-small text-muted-foreground">
+                  Sprout couldn&apos;t find a rate on these banks&apos; own pages, so it won&apos;t guess. They&apos;re listed by fees, then opening amount. Check the rate with the bank.
+                </span>
+              </li>
+            )}
+            <Row row={r} amount={amount} deposit={deposit} gap={deposit ? gapToBest(rows, r) : null} />
+          </Fragment>
         ))}
       </ol>
     </div>

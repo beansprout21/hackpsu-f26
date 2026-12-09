@@ -315,7 +315,7 @@ export function Overview({
         <Cushion model={model} chips={chips} onTab={onTab} />
         <Goals model={model} chips={chips} onTab={onTab} />
       </div>
-      <section aria-label={copy.BLOCK_TITLES.fnb} className="grid items-start gap-6 md:grid-cols-2">
+      <section aria-label={copy.BLOCK_TITLES.fnb} className="flex flex-col gap-6">
         <BankerCta summary={bankerSummary} title={copy.BLOCK_TITLES.fnb}>
           {actions}
         </BankerCta>

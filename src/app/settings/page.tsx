@@ -36,10 +36,9 @@ export default function SettingsPage() {
   return (
     <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-10 sm:px-6">
       <header className="flex flex-col gap-2">
-        <p className="flex items-center gap-2 text-small font-semibold tracking-wide text-brand-700 uppercase">
-          <FlaskConical className="size-4" aria-hidden /> Settings
-        </p>
-        <h1 className="text-title font-semibold tracking-tight">Try new features</h1>
+        <h1 className="flex items-center gap-3 text-title font-semibold tracking-tight">
+          <FlaskConical className="size-7 text-brand-600" aria-hidden /> Try new features
+        </h1>
         <p className="text-body text-muted-foreground">New tools start switched off. Turn one on to try it; the choice is saved in this browser only.</p>
       </header>
       {hydrated && (
