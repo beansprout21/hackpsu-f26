@@ -68,7 +68,7 @@ const firstSentence = (s: string) => s.trim().split(/(?<=[.!?])\s+/)[0] ?? "";
 const bucket = (plan: Plan, id: string) => plan.spendingPlan.find((b) => b.bucket === id)?.monthlyAmount ?? 0;
 // "FNB SmartSecured Credit Card" -> "SmartSecured card" (same rule as chatCopy's productShortName).
 const shortName = (id: string) =>
-  productName(id).replace(/^FNB\s+/, "").replace(/\s*\(.*\)\s*$/, "").replace(/\bCredit Card$/, "card");
+  productName(id).replace(/\s*\(.*\)\s*$/, "").replace(/\bCredit Card$/, "card");
 
 // ceil((target - saved) / monthly); null when already reached or nothing is going in.
 function monthsUntil(target: number, saved: number, monthly: number): number | null {

@@ -30,11 +30,10 @@ const catalog = new Map((rawCatalog as unknown as Product[]).map((p) => [p.id, p
 
 export const fundName = (goalId: GoalId) => FUND_NAME[goalId];
 
-// "FNB SmartSecured Credit Card" -> "SmartSecured card", "Credit Center (credit score and report)" -> "Credit Center".
+// "FNB SmartSecured Credit Card" -> "FNB SmartSecured card" (v4 keeps the bank name), "Credit Center (credit score and report)" -> "Credit Center".
 export function productShortName(productId: string) {
   const name = catalog.get(productId)?.name ?? productId.replace(/-/g, " ");
   return name
-    .replace(/^FNB\s+/, "")
     .replace(/\s*\(.*\)\s*$/, "")
     .replace(/\bCredit Card$/, "card");
 }

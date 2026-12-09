@@ -1,69 +1,126 @@
-# Sprout: Nittany AI Challenge submission draft
+# Sprout: Nittany AI Challenge prototype submission
 
-Status: draft for Ben and Ethan to edit. Everything below matches the code on branch `nittany-multibank` (PR #184). Stats come from `knowledge/claude/impact-stats.md`; each was checked on its source page on Oct 24, 2026.
+Status: draft for Ben and Ethan to edit. Matches branch `nittany-multibank` (PR #184).
 
-## One-liner
-Sprout is an AI money coach for college students. It starts with the life you want, then builds a plan with real accounts from 7 banks and credit unions, ranked for you and not for any bank.
+## What the challenge asks for (checked Dec 9, 2026)
+- **Deadline: Friday, Dec 11, 2026, 5:00 PM ET.** Winners are announced Jan 6, 2027. Source: the official [Phase 2 page](https://nittanyai.psu.edu/programs/challenge/challenge-phases/phase-2-prototype-design-and-presentation).
+- **Deliverables:** a video of up to 5 minutes showing the prototype in action, plus supporting documentation. No code is required. Same source.
+- **Documentation fields and video content** come from the previous cycle's portal ([Devpost, 2026](https://nittany-ai-challenge-2026.devpost.com/)); confirm them in this cycle's portal. The fields are team name and members, plus four write-ups:
+  - problem or opportunity (300 words max)
+  - MVP use case (300 words max)
+  - data availability (300 words max)
+  - technology (350 words max)
 
-## Problem
-- Young adults are falling behind. 63% of adults aged 18 to 29 say they are doing at least okay financially, down 4 points since 2019. The figure for all adults is 73% (Federal Reserve SHED 2025).
-- They get money advice from the wrong places. 61% of investors aged 18 to 34 have acted on a social media personality's tip. Social media users scored 42% on a knowledge quiz, but 63% rated their own knowledge highly (FINRA Foundation, 2026).
-- They already ask AI about money but don't trust it. About 1 in 4 Gen Z and millennial advice-seekers have used AI, and only about 3 in 10 adults have confidence in AI on money (Gallup and Edward Jones, 2026).
-- Bank websites start with credit scores and product lists. A Penn State student with no steady income, just summer savings, an aid refund, and family help, doesn't know which account fits or whether they're being sold to.
-
-## Solution
-1. **Dreams first.** Swipe value cards, place 1 to 3 goals on a timeline (for example "study abroad in Japan"), and say why each one matters.
-2. **Money snapshot.** Enter income as it really arrives (per semester, one-time, monthly), or upload a bank statement or pay stub. The AI reads the document and pre-fills the form, the user reviews every field, and nothing is stored.
-3. **The plan.** A spending plan with the math shown, a safety cushion, a monthly amount and date for each goal, and one step to do this week. It ends with a Now, Next, and Unlocks-later roadmap of real accounts.
-4. **Bank-neutral matching.** 75 products from FNB, PNC, Chase, Capital One, Ally, Citizens, and PSECU. Every account card shows its fee, how this user avoids it, the source page, and the date it was verified. A "Compare at other banks" list sits next to each card, for example "Ally: 3.20% APY vs 0.01%".
-5. **Ask Sprout.** The user can ask "Is there a better bank for my savings?" or "What if I put $50 more toward Japan?" and get an answer from their own numbers.
-
-## Why AI is core (and why it is fenced)
-The AI does work no form or rule table can do:
-- It turns swipes and free-text reasons into a goal profile and a "rich life" statement in the user's own words.
-- It reads uploaded statements, pay stubs, and credit reports into structured numbers.
-- It explains every recommendation against this user's motivation ("Japan is $129 a month away"), and it compares banks in plain words.
-- It holds a conversation with memory, answering why and what-if questions grounded in the plan.
-
-A deterministic engine fences the AI where trust matters. Money math, eligibility, ranking, and the product list are computed. The AI cannot change a number, invent a product, or quote an unpublished rate, and a server-side guard rejects any AI sentence with a number that isn't in the facts. That design is our answer to the trust gap in the Gallup data: the AI is useful because users can check it.
-
-## How we keep it fair
-- No bank pays for placement. Accounts rank by fit, then lower fee, then student fit (a student account, a branch near campus), then higher published APY. Catalog order never favors a bank.
-- Each goal's second pick prefers a different bank.
-- Unpublished rates say "Check current rate with <bank>" and are never guessed.
-- Example: for Maya, a Penn State student, the plan picks PNC Virtual Wallet Student for checking (no fee for 6 years, HUB branch), Ally Online Savings (3.20% APY) for her safety cushion, Ally's No Penalty CD (2.90%) for her Japan fund, and Capital One Platinum Secured (a $49 deposit) to start building credit once she has 1 month of costs saved.
-
-## Tech
-Next.js 16 and TypeScript on Vercel, with the Anthropic API (Claude Sonnet for plans and chat, Claude Haiku for the profile). Data is validated with Zod at every boundary. Sign-in uses Auth0. No database: the plan lives in the browser session. Automated checks run 3,000 simulated users through the engine, along with golden tests for two personas.
-
-## What's next
-- Customer discovery with 15 to 20 Penn State students. Questions: which banks they use, what made them choose, and whether the cross-bank comparison changes their pick.
-- A script that re-verifies the catalog: it re-fetches each source page and flags changed rates for a human to approve.
-- More credit unions and local banks near other Commonwealth Campuses.
-- A partnership path with Penn State student services, to be explored.
-
-## Team
-Ben (logic, AI, and backend) and Ethan (frontend and design). Sprout started at HackPSU Fall 2026, where it won the FNB challenge. For Nittany AI we rebuilt it to be bank-neutral.
+  The video must cover the problem and why it matters, the solution, what makes it unique compared with competitors, the intent, goals, and impact, and a demo of working functionality.
+- **Eligibility:** current Penn State students only, and every member joins the project in the portal. Work must be "original or properly credited". External libraries, datasets, and APIs must be documented; see Credits below.
 
 ---
 
-## Video script (target 3:00)
+## Team name
+Sprout
 
-| Time | On screen | Voiceover |
-|---|---|---|
-| 0:00 | Landing page | "63% of people our age say they're doing okay with money. For everyone else it's 73%. And most of us learn about money from TikTok." |
-| 0:15 | Swipe cards, persona reveal | "Sprout starts with your life, not your credit score. Maya swipes, and Sprout sees an Experience Collector who wants to study abroad in Japan." |
-| 0:35 | Snapshot with per-semester income, document upload | "Maya has no paycheck. She has summer savings, an aid refund, and help from family. Sprout handles money the way students actually get it, and it can read her bank statement for her." |
-| 1:00 | Plan overview | "Here's her plan: $1,133 a month, every dollar given a job, and Japan is $129 a month away. Step one takes two minutes." |
-| 1:25 | Steps 2 to 4: PNC, FNB, Capital One | "These are real accounts from real banks. PNC for checking, because it's free for students and has a branch in the HUB. A secured card from Capital One, because its deposit is $49, not $500." |
-| 1:50 | Roadmap, a card's "Compare at other banks" list | "Every card shows its fee, its source page, and the date we checked it. Next to each one: the same job at other banks. No bank pays to be here." |
-| 2:15 | Ask Sprout: "Is there a better bank for my savings?" | "Ask Sprout anything. It answers from Maya's own numbers, and it can't invent a rate." |
-| 2:35 | Re-run with opposite swipes | "Same money, different values: a different plan. That's the AI doing the personal part, and the engine keeping it honest." |
-| 2:50 | Logo | "Sprout. Your life first, then your money." |
+## Team members
+Ben (AI, logic, and backend) and Ethan (frontend and design). Both are current Penn State students.
+
+## Problem / opportunity (about 230 words)
+College students are making their first real money decisions with the least support. The Federal Reserve's 2025 survey found that 63% of adults aged 18 to 29 say they are doing at least okay financially. That share is down 4 points since 2019, while the rate for all adults held at 73%. Students fill the gap with social media: 61% of investors aged 18 to 34 have acted on a social media personality's tip (FINRA Foundation, 2026). Many now ask AI chatbots about money, but only about 3 in 10 adults trust AI on money (Gallup and Edward Jones, 2026).
+
+The tools built for this don't fit students. A Penn State student's money arrives as summer savings, an aid refund each semester, and help from family, not a paycheck. Bank websites start with product lists and credit scores, and each one shows only its own accounts. Comparison sites are often paid by the banks they list. A general chatbot can make up a rate or a fee.
+
+The opportunity is a money coach that does four things:
+- starts with the student's own goals
+- handles irregular income correctly
+- recommends real accounts from many banks
+- stays fair about which bank it picks and honest about what it doesn't know
+
+## MVP use case (about 250 words)
+Maya is a Penn State sophomore who wants to study abroad in Japan next year. She has $3,000 in summer savings, a $2,000 aid refund each semester, $300 a month from family, and no credit history.
+
+1. Maya swipes value cards and adds 3 goals to a timeline: Japan, building credit, and a home someday. Sprout's AI turns her answers into a profile ("Experience Collector") and a one-line "rich life" statement in her own words.
+2. She enters her income as it actually arrives, or uploads a bank statement. The AI reads the statement and fills in the form for her to check.
+3. Sprout builds her plan. Her money works out to $1,133 a month. It splits into fixed costs, a safety cushion, goals, and guilt-free spending, with the math shown. Japan is $129 a month away, and moving that from guilt-free money closes the gap.
+4. Her roadmap uses real accounts from different banks:
+   - PNC Virtual Wallet Student for checking. It has no monthly fee for 6 years and a branch in the HUB.
+   - Ally Online Savings at 3.20% APY for her safety cushion.
+   - A no-penalty CD for Japan.
+   - Later, Capital One's secured card, which needs a $49 deposit.
+
+   Each account shows its fee, its source page, the date it was verified, and the same option at other banks.
+5. Maya asks Sprout, "Is there a better bank for my savings?" and "What if I add $50 to Japan?" It answers from her numbers.
+
+## Data availability (about 230 words)
+**Prototype data (in use now):**
+- **Product catalog:** 75 accounts and tools from FNB, PNC, Chase, Capital One, Ally, Citizens, and PSECU. We compiled each one by hand from the bank's own public product and rate pages. Each product stores its source URL and the date we verified it. If a bank doesn't publish a rate, the app says "Check current rate with <bank>" and never estimates.
+- **User data:** entered by the student or read from a document they upload. It is processed in memory, kept only in their browser session, and never stored on our servers.
+- **Method reference:** budgeting ranges adapted from Ramit Sethi's *I Will Teach You to Be Rich* (2nd ed.), with credit. No book text appears in the app.
+- **Test data:** two personas, plus 3,000 generated users in automated tests.
+
+**MVP data (planned):**
+- A refresh pipeline that re-fetches each source page, flags rate and fee changes, and has a person approve updates before they go live.
+- More credit unions and banks near Commonwealth Campuses.
+- Optional account linking through an aggregator such as Plaid, with the student's consent, in place of manual entry.
+
+**Risk:** bank pages change, and some block automated reading. That's why every fact keeps its source link and date, and a person reviews each update.
+
+## Technology (about 300 words)
+**AI components in the prototype:**
+- **Anthropic Claude Sonnet** writes the plan. It explains each recommendation against the student's own goals and compares banks in plain language. It also runs Ask Sprout, a chat with 6-turn memory that answers "why" and "what if" from the student's numbers.
+- **Anthropic Claude Haiku** builds the goal profile and the rich-life statement from swipes and free text.
+- **Claude document reading** turns an uploaded bank statement, pay stub, or credit report into structured numbers that pre-fill the form.
+
+**Guardrails (what makes the AI trustworthy):**
+- A deterministic TypeScript engine computes all money math, eligibility, staging, and ranking across banks. The AI only writes words.
+- A server-side guard rejects any AI sentence containing a number the engine didn't produce.
+- Any product outside the verified catalog is dropped.
+- If the AI fails or times out, the plan still renders with template text.
+
+**Bank-neutral ranking:** accounts are ranked by fit to the goal first. Ties go to the lower fee, then to student fit (a student account, a branch near campus), then to the higher published APY. No bank pays for placement, and every recommendation lists up to 2 options at other banks.
+
+**Other services:**
+- Next.js 16 and TypeScript
+- Tailwind and shadcn/ui
+- Zod validation at every boundary
+- Auth0 sign-in, optional, for saving a PDF
+- Vercel hosting
+
+**Planned for the MVP:**
+- An AI-assisted catalog refresh agent, with a person approving each change
+- An evaluation suite that scores AI answers for accuracy and for fairness across banks
+- Rate limiting on the AI routes
+- Optional Plaid account linking
+
+## What makes it unique compared with competitors
+- **Bank apps and websites** show only their own products. Sprout compares 7 banks and credit unions and recommends whichever fits.
+- **Comparison sites** rank by rate and are often paid per referral. Sprout ranks by fit to the student's own goals and income, and no bank pays for placement.
+- **General chatbots** can invent rates and fees. Sprout's AI can only cite numbers from its engine and from verified products.
+- **Budgeting apps** assume a paycheck. Sprout plans around per-semester and one-time money.
+
+## Credits
+- Sprout began at HackPSU Fall 2026, where it won the FNB challenge. For this challenge we rebuilt it to compare accounts across multiple banks, with no bank favored.
+- Budgeting method adapted from Ramit Sethi, *I Will Teach You to Be Rich* (2nd ed., 2019).
+- Product facts come from each bank's public pages. Source links are stored per product in `src/data/catalog.json`.
+- Open-source libraries: Next.js, React, Tailwind CSS, shadcn/ui, Zod, lucide-react, the Auth0 Next.js SDK, and the Anthropic SDK.
+- Built with Claude Code as a coding assistant.
+
+---
+
+## Video script (target 4:00, limit 5:00)
+
+| Time | Covers | On screen | Voiceover |
+|---|---|---|---|
+| 0:00 | Problem | Landing page | "63% of people our age say they're doing okay with money. For everyone else it's 73%. And a lot of us learn about money from TikTok." |
+| 0:20 | Why it matters | Stats on screen | "Students are already asking AI about money, but most people don't trust it, and they're right: a chatbot can invent a rate." |
+| 0:40 | Solution | Swipe cards, persona reveal | "Sprout starts with your life, not your credit score. Maya swipes, and Sprout sees an Experience Collector who wants to study in Japan." |
+| 1:00 | Demo: AI input | Snapshot with per-semester income, then a document upload | "Maya doesn't get a paycheck. Sprout handles money the way students actually get it, and its AI can read her bank statement for her." |
+| 1:30 | Demo: plan | Plan overview | "Her plan: $1,133 a month, every dollar given a job. Japan is $129 a month away, and her first step takes two minutes." |
+| 2:00 | Demo: bank-neutral | Steps from PNC, FNB, and Capital One; the "Compare at other banks" list | "These are real accounts from different banks. PNC, because it's free for students and has a branch in the HUB. Capital One's secured card, because the deposit is $49. And next to every pick, the same thing at other banks." |
+| 2:40 | Demo: Ask Sprout | "Is there a better bank for my savings?" | "Ask anything. Sprout answers from Maya's own numbers, and it can't make up a rate." |
+| 3:05 | Unique | Re-run with opposite swipes | "Same money, different values, different plan. Bank apps show their own products, comparison sites get paid per click, and chatbots guess. Sprout does none of that." |
+| 3:30 | Intent, goals, impact | Roadmap | "Our goal is that every Penn State student leaves with a plan they understand and an account that fits. Next, we're interviewing students and building an AI agent that keeps every rate current." |
+| 3:55 | Close | Logo | "Sprout. Your life first, then your money." |
 
 ## Submission checklist
-- [ ] Confirm the 2026-27 prototype requirements and deadline on nittanyai.psu.edu (we could only find the 2025-26 page).
-- [ ] Merge PR #184 after checking the Vercel preview. Test the live AI: generate a plan, then ask a bank-comparison question.
-- [ ] Record the video (about 3 minutes) from the production URL.
-- [ ] Paste this write-up into the submission form. Add the repo and live links.
-- [ ] Both team members listed, and both are current Penn State students.
+- [ ] Ben and Ethan both join the project in the portal. Team name: Sprout.
+- [ ] Paste the four documentation sections above. Each is within its word limit.
+- [ ] Merge PR #184, then record the video on the production URL. Keep it under 5 minutes.
+- [ ] Upload the video and submit by **Fri Dec 11, 5:00 PM ET**.
