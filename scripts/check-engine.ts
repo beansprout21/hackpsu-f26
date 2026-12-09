@@ -227,7 +227,7 @@ check(
   m.matches.filter((x) => ["checking", "savings"].includes(getProduct(x.productId)?.category ?? "")).every((x) => (x.alternatives?.length ?? 0) >= 1),
   "every checking and savings match shows at least 1 alternative from another bank",
 );
-check(m.matches.some((x) => x.productId === "savers-goal-cd" && x.stage === "next" && x.goalId === "travel"), "Next: Savers Goal CD for the Japan fund");
+check(m.matches.some((x) => x.productId === "psecu-certificates" && x.stage === "next" && x.goalId === "travel"), "Next: PSECU Certificates (3.55% APY) for the Japan fund, not a 0.05% CD");
 check(
   m.matches.some(
     (x) =>
@@ -566,9 +566,11 @@ check(
   meanwhileLines + ' when-unlock answers: no singular "gets you ready" after a product name' +
     (meanwhileProblems.length ? " (" + meanwhileProblems.length + ", e.g. " + meanwhileProblems.slice(0, 2).join("; ") + ")" : ""),
 );
+// The homebuyer program is whichever bank's ranks first; the when-unlock answer points at the ready-now home tool.
+const jordanHomeId = j.matches.find((m) => m.goalId === "first_home" && m.stage === "later")?.productId ?? "";
 const jordanHome =
-  explain({ kind: "when_unlock", productId: "fnb-home-ownership-program" }, "When can I get the Home Ownership Program?", jordanProfile, j, jordan.snapshot)?.template ?? "";
-check(/Meanwhile, FNB Mortgage Calculators can get you ready\./.test(jordanHome), 'Jordan when-unlock: "Meanwhile, FNB Mortgage Calculators can get you ready." (got: ' + jordanHome.slice(-60) + ")");
+  explain({ kind: "when_unlock", productId: jordanHomeId }, "When can I get the homebuyer program?", jordanProfile, j, jordan.snapshot)?.template ?? "";
+check(!!jordanHomeId && /Meanwhile, FNB Mortgage Calculators can get you ready\./.test(jordanHome), 'Jordan when-unlock (' + jordanHomeId + '): "Meanwhile, FNB Mortgage Calculators can get you ready." (got: ' + jordanHome.slice(-60) + ")");
 
 // #105 (SPROUT.md v3.3): duplicate goal ids keep the first occurrence (highest priority); the rest are dropped.
 console.log("\n=== Duplicate goal ids (#105): Maya with travel twice");
@@ -633,12 +635,13 @@ console.log("\n=== No surplus (#109): only products that cost nothing new are no
   // Issue reproduction: Maya's intake, no income, $400 fixed, $100 saved.
   const broke: FinancialSnapshot = { ...maya.snapshot, hasSteadyIncome: false, incomeSources: [], monthlyFixedCosts: 400, monthlyDebtPayments: 0, savingsBalance: 100 };
   const brokePlan = buildPlanSkeleton(mayaProfile, broke, maya.intake);
-  const cd = brokePlan.matches.find((m) => m.productId === "savers-goal-cd");
+  // A CD that needs an opening deposit waits; a $0 CD (e.g. Ally No Penalty) may start now.
+  const cd = brokePlan.matches.find((m) => /-cd$/.test(m.productId) && !costsNothing(m.productId, 0));
   check(
     brokePlan.monthlySurplus <= 0 && brokePlan.matches.every((m) => m.stage === "later" || costsNothing(m.productId, broke.savingsBalance)),
     "Maya, no income: every now/next match costs nothing new (" + brokePlan.matches.filter((m) => m.stage !== "later").map((m) => m.productId).join(", ") + ")",
   );
-  check(!!cd && (cd.stage === "later" && cd.unlockCondition === "When money is coming in each month"), "Maya, no income: Savers Goal CD waits until money is coming in each month" + (cd ? " (" + cd.stage + ")" : ""));
+  check(!!cd && (cd.stage === "later" && cd.unlockCondition === "When money is coming in each month"), "Maya, no income: the CD waits until money is coming in each month" + (cd ? " (" + cd.productId + ", " + cd.stage + ")" : ""));
 
   const noSurplus: string[] = [];
   let noSurplusUsers = 0;

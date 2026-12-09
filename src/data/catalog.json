@@ -2100,6 +2100,73 @@
     "verified": "2026-12-08"
   },
   {
+    "id": "pnc-standard-savings",
+    "provider": "pnc",
+    "name": "PNC Standard Savings",
+    "category": "savings",
+    "forWho": "Anyone; the monthly fee is waived for owners under 25",
+    "goalTags": [
+      "emergency_fund",
+      "travel",
+      "family",
+      "first_home",
+      "education"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": 0,
+    "keyTerms": [
+      "$5 monthly service charge, $0 if an owner is under 25",
+      "Also waived with a $300 average balance, $25+ monthly auto savings from PNC checking, or a linked PNC checking account",
+      "$0 to open online ($25 in a branch)",
+      "Branches in the HUB-Robeson Center and on E. College Ave"
+    ],
+    "rateNote": "Check current rate with PNC",
+    "monthlyFee": 5,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.pnc.com/en/personal-banking/banking/savings/standard-savings.html"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "pnc-fixed-rate-cd",
+    "provider": "pnc",
+    "name": "PNC Fixed Rate CD",
+    "category": "cd",
+    "forWho": "Savers with $1,000 to set aside",
+    "goalTags": [
+      "first_home",
+      "family",
+      "education"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": 1000,
+    "keyTerms": [
+      "$1,000 to open",
+      "Terms from 7 days to 10 years",
+      "Early withdrawal penalty applies; amount not published"
+    ],
+    "rateNote": "Check current rate with PNC",
+    "monthlyFee": 0,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.pnc.com/en/personal-banking/banking/savings/certificate-of-deposits.html"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
     "id": "chase-secure-banking",
     "provider": "chase",
     "name": "Chase Secure Banking",
@@ -2165,6 +2232,136 @@
       "https://www.chase.com/personal/credit-cards/freedom/rise"
     ],
     "verified": "2026-12-07"
+  },
+  {
+    "id": "chase-credit-journey",
+    "provider": "chase",
+    "name": "Chase Credit Journey",
+    "category": "education_tool",
+    "forWho": "Anyone, with or without a Chase account",
+    "goalTags": [
+      "credit_building"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": 0,
+    "keyTerms": [
+      "Free for anyone, Chase customer or not",
+      "VantageScore 3.0 score and Experian credit report",
+      "Alerts for new, positive or negative activity on your report",
+      "Opt-in identity monitoring: dark web, data breach and SSN alerts",
+      "Free improvement plan: set a score goal and a timeframe"
+    ],
+    "rateNote": "Free (Chase Credit Journey page, as of Dec 9, 2026)",
+    "monthlyFee": 0,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.chase.com/personal/credit-cards/education/credit-score/what-is-chase-credit-journey"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "chase-savings",
+    "provider": "chase",
+    "name": "Chase Savings",
+    "category": "savings",
+    "forWho": "Anyone; the monthly fee is waived for account owners under 25",
+    "goalTags": [
+      "emergency_fund",
+      "travel",
+      "family",
+      "first_home",
+      "education"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": 0,
+    "keyTerms": [
+      "$5 monthly fee, $0 if you're under 25",
+      "Also waived with a $300 daily balance or $25+ in automatic transfers from Chase checking",
+      "No minimum deposit to open",
+      "Rate is variable and set daily by Chase"
+    ],
+    "rateNote": "Check current rate with Chase",
+    "monthlyFee": 5,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.chase.com/savings/savings-account"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "chase-homebuyer-grant",
+    "provider": "chase",
+    "name": "Chase Homebuyer Grant",
+    "category": "mortgage",
+    "forWho": "Buyers of a primary home in an eligible census tract; often first-time buyers",
+    "goalTags": [
+      "first_home",
+      "family"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": null,
+    "keyTerms": [
+      "Up to $5,000 ($2,500 or $5,000 depending on area), no repayment",
+      "Use it toward closing costs, points, a lower rate, or a down payment (not FHA)",
+      "Home must be your primary residence in an eligible census tract",
+      "Works with Chase DreaMaker, standard agency, FHA and VA loans"
+    ],
+    "rateNote": "Check current rate with Chase",
+    "monthlyFee": null,
+    "apy": null,
+    "sourceUrls": [
+      "https://chase.com/personal/mortgage/education/financing-a-home/chase-homebuyer-grant"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "chase-business-complete-banking",
+    "provider": "chase",
+    "name": "Chase Business Complete Banking",
+    "category": "small_business",
+    "forWho": "New and small businesses, including sole proprietors",
+    "goalTags": [
+      "small_business"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": 0,
+    "keyTerms": [
+      "$15 monthly fee, $0 with a $2,000 daily ending balance (other waivers too)",
+      "No minimum deposit; new customers add funds within 90 days",
+      "Accept card payments with Chase QuickAccept, same-day deposits, no extra fee",
+      "Up to 20 checks and deposits and $5,000 in-branch cash deposits free each cycle",
+      "Send digital invoices from the Chase app"
+    ],
+    "rateNote": "Non-interest-bearing business checking (Chase page, as of Dec 9, 2026)",
+    "monthlyFee": 15,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.chase.com/business/banking/checking/business-complete-banking"
+    ],
+    "verified": "2026-12-09"
   },
   {
     "id": "capital-one-360-checking",
@@ -2267,6 +2464,108 @@
     "verified": "2026-12-08"
   },
   {
+    "id": "capital-one-creditwise",
+    "provider": "capital-one",
+    "name": "Capital One CreditWise",
+    "category": "education_tool",
+    "forWho": "Anyone 18+ with a Social Security number, Capital One customer or not",
+    "goalTags": [
+      "credit_building"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": 0,
+    "keyTerms": [
+      "Free for anyone 18+, Capital One customer or not",
+      "FICO Score 8 from TransUnion data, plus your TransUnion report",
+      "Credit Simulator to see how a move could change your score",
+      "Alerts on TransUnion and Experian report changes; dark web alerts",
+      "Using it never hurts your credit score"
+    ],
+    "rateNote": "Free (CreditWise page, as of Dec 9, 2026)",
+    "monthlyFee": 0,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.capitalone.com/creditwise"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "capital-one-360-cd",
+    "provider": "capital-one",
+    "name": "Capital One 360 CD",
+    "category": "cd",
+    "forWho": "Anyone who can lock money away for 6 months or more",
+    "goalTags": [
+      "travel",
+      "first_home",
+      "education",
+      "family"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": 0,
+    "keyTerms": [
+      "No minimum deposit and no monthly fee",
+      "Terms from 6 to 60 months; rate fixed when you open it",
+      "Early withdrawal: 3 months of interest (12 months or less), 6 months (longer terms)",
+      "No partial withdrawals during the term"
+    ],
+    "rateNote": "Check current rate with Capital One",
+    "monthlyFee": 0,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.capitalone.com/bank/cds/online-cds/"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "capital-one-quicksilver-secured",
+    "provider": "capital-one",
+    "name": "Capital One Quicksilver Secured",
+    "category": "credit_card",
+    "forWho": "People building credit who want cash back",
+    "goalTags": [
+      "credit_building"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ],
+      "creditBands": [
+        "building",
+        "unsure"
+      ]
+    },
+    "minOpeningDeposit": 200,
+    "keyTerms": [
+      "$0 annual fee",
+      "$200 minimum refundable deposit opens a line of at least $200",
+      "Unlimited 1.5% cash back on every purchase",
+      "Reports to all 3 credit bureaus",
+      "Can earn back the deposit and upgrade to unsecured Quicksilver"
+    ],
+    "rateNote": "29.24% variable purchase APR (Capital One product page, as of Dec 9, 2026)",
+    "monthlyFee": 0,
+    "apy": null,
+    "sourceUrls": [
+      "https://capitalone.com/credit-cards/quicksilver-secured/"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
     "id": "ally-online-savings",
     "provider": "ally",
     "name": "Ally Online Savings",
@@ -2366,6 +2665,41 @@
     "verified": "2026-12-08"
   },
   {
+    "id": "ally-high-yield-cd",
+    "provider": "ally",
+    "name": "Ally High Yield CD",
+    "category": "cd",
+    "forWho": "Savers who won't need the money until the term ends",
+    "goalTags": [
+      "travel",
+      "first_home",
+      "education",
+      "family"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": 0,
+    "keyTerms": [
+      "No minimum deposit and no maintenance fees",
+      "Terms from 3 to 60 months; rate fixed for the term",
+      "Early withdrawal: 60 days of interest for 3 to 24 month terms",
+      "No partial withdrawals",
+      "Online only; no branches"
+    ],
+    "rateNote": "Check current rate with Ally",
+    "monthlyFee": 0,
+    "apy": null,
+    "sourceUrls": [
+      "https://ally.com/bank/high-yield-cd"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
     "id": "citizens-student-checking",
     "provider": "citizens",
     "name": "Citizens Student Checking",
@@ -2393,6 +2727,108 @@
       "https://www.citizensbank.com/checking/student-checking.aspx"
     ],
     "verified": "2026-12-08"
+  },
+  {
+    "id": "citizens-one-deposit-savings",
+    "provider": "citizens",
+    "name": "Citizens One Deposit Savings",
+    "category": "savings",
+    "forWho": "Anyone who can make one deposit a month",
+    "goalTags": [
+      "emergency_fund",
+      "travel",
+      "family",
+      "first_home",
+      "education"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": 0,
+    "keyTerms": [
+      "$4.99 monthly fee, $0 with one deposit of any amount each statement period",
+      "Also waived with a $200 minimum daily balance",
+      "First 4 monthly fees waived on new accounts",
+      "No minimum deposit to open"
+    ],
+    "rateNote": "Check current rate with Citizens",
+    "monthlyFee": 4.99,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.citizensbank.com/savings-and-cds/savings.aspx"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "citizens-amp-mastercard",
+    "provider": "citizens",
+    "name": "Citizens Amp Mastercard",
+    "category": "credit_card",
+    "forWho": "People building credit; subject to credit approval",
+    "goalTags": [
+      "credit_building"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ],
+      "creditBands": [
+        "building",
+        "unsure",
+        "fair"
+      ]
+    },
+    "minOpeningDeposit": null,
+    "keyTerms": [
+      "No annual fee",
+      "No security deposit (unsecured card)",
+      "$2.50 statement credit when you spend $10+ a month on transit at participating places",
+      "Upgrade path to other Citizens cards later"
+    ],
+    "rateNote": "Check current rate with Citizens",
+    "monthlyFee": 0,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.citizensbank.com/credit-cards/amp.aspx",
+      "https://www.citizensbank.com/student/building-credit.aspx"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "citizens-undergraduate-student-loan",
+    "provider": "citizens",
+    "name": "Citizens Undergraduate Student Loan",
+    "category": "student_loan",
+    "forWho": "Undergraduates who need more than federal aid covers; international students are not eligible",
+    "goalTags": [
+      "education"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student"
+      ]
+    },
+    "minOpeningDeposit": null,
+    "keyTerms": [
+      "No origination, application or disbursement fees; no prepayment penalty",
+      "Co-signer optional; can apply for co-signer release once in full repayment",
+      "Choose immediate, interest-only or deferred repayment",
+      "Multi-year approval: later years need only a soft credit check",
+      "Loyalty and autopay discounts"
+    ],
+    "rateNote": "Check current rate with Citizens",
+    "monthlyFee": null,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.citizensbank.com/student-loans/private-student-loans"
+    ],
+    "verified": "2026-12-09"
   },
   {
     "id": "psecu-checking",
@@ -2493,6 +2929,110 @@
     "apy": null,
     "sourceUrls": [
       "https://www.psecu.com/students"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "psecu-certificates",
+    "provider": "psecu",
+    "name": "PSECU Certificates",
+    "category": "cd",
+    "forWho": "PSECU members (you can join and open a certificate in one application)",
+    "goalTags": [
+      "travel",
+      "first_home",
+      "emergency_fund",
+      "education",
+      "family"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": 500,
+    "keyTerms": [
+      "$500 to open; keep $500 to earn the stated APY",
+      "Terms from 3 to 60 months",
+      "Rate is fixed for the term",
+      "Early withdrawal penalty applies; amount not published",
+      "Membership required"
+    ],
+    "rateNote": "12-month 3.55% APY, 18-month 3.65%, 6-month 3.35% (PSECU rates, as of Dec 9, 2026)",
+    "monthlyFee": 0,
+    "apy": 3.55,
+    "sourceUrls": [
+      "https://psecu.com/banking/certificates"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "psecu-first-time-homebuyer",
+    "provider": "psecu",
+    "name": "PSECU First-Time Homebuyer Mortgage",
+    "category": "mortgage",
+    "forWho": "First-time buyers who are PSECU members",
+    "goalTags": [
+      "first_home",
+      "family"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": null,
+    "keyTerms": [
+      "Finance up to 100% of the price: no minimum down payment",
+      "No private mortgage insurance (PMI)",
+      "Up to 3% seller assistance allowed; low PSECU closing costs",
+      "May pair with a First Front Door grant (FHLBank Pittsburgh, limited)",
+      "Membership required"
+    ],
+    "rateNote": "Check current rate with PSECU",
+    "monthlyFee": null,
+    "apy": null,
+    "sourceUrls": [
+      "https://psecu.com/firsthome"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "psecu-auto-loan",
+    "provider": "psecu",
+    "name": "PSECU Auto Loan",
+    "category": "auto_loan",
+    "forWho": "PSECU members buying a new or used car",
+    "goalTags": [
+      "family",
+      "everyday_banking"
+    ],
+    "eligibility": {
+      "creditBands": [
+        "fair",
+        "good",
+        "excellent"
+      ],
+      "lifeStages": [
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": null,
+    "keyTerms": [
+      "Terms up to 96 months; most decisions the same day",
+      "Best rates need excellent credit and a vehicle 0 to 3 years old",
+      "Rate goes up 0.25% if you pay by coupon instead of automatically",
+      "Membership required before you apply"
+    ],
+    "rateNote": "As low as 5.69% APR for 2023 and newer vehicles (PSECU rates, as of Dec 6, 2026)",
+    "monthlyFee": null,
+    "apy": null,
+    "sourceUrls": [
+      "https://psecu.com/loans/auto-loans/new-used-cars"
     ],
     "verified": "2026-12-09"
   }
