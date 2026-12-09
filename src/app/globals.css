@@ -63,7 +63,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-geist-sans);
+  --font-heading: var(--font-display), var(--font-geist-sans);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
   --color-stage-now: var(--stage-now);
@@ -167,5 +167,14 @@
   }
   html {
     @apply font-sans;
+  }
+}
+/* Display face: page titles and the two largest type sizes. Body, labels and UI controls stay Geist. */
+@layer base {
+  h1,
+  .text-title,
+  .text-display {
+    font-family: var(--font-heading);
+    font-optical-sizing: auto;
   }
 }
