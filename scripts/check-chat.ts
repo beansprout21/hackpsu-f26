@@ -53,6 +53,10 @@ async function mayaDemo() {
   );
 
   check(mayaPlan.stepOne.title === "Move $20 into your travel fund right now.", `Engine Step one is rule D5: ${mayaPlan.stepOne.title}`);
+  const generic = await ask("Which bank has the best savings rate for my cushion?", mayaPlan, mayaProfile, maya.snapshot);
+  check(generic.route !== "rate", `A generic "savings" question is not read as a PSECU Savings mention (route=${generic.route})`);
+  const namedRate = await ask("What's the rate on Ally Online Savings?", mayaPlan, mayaProfile, maya.snapshot);
+  check(namedRate.route === "rate" && namedRate.citedProductIds.includes("ally-online-savings"), `A named product still gets the rate template (route=${namedRate.route})`);
   const first = await askChip(starters[0], mayaPlan, mayaProfile, maya.snapshot);
   check(first.route === "explain" && first.answer.includes("$80") && /top goal/.test(first.answer), `Tap 1 (D5): ${first.answer}`);
   let history: ChatTurn[] = [

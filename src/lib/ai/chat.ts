@@ -46,7 +46,7 @@ const CHAT_SYSTEM = [
   "`history` is the conversation so far (oldest first). Refer back to it naturally when it helps, for example \"Like we said about Japan...\".",
   "Do not ask the user a question; suggested next questions are shown separately.",
   "Never invent rates, fees, or products. If a rate isn't published, say to check the current rate with that bank.",
-  "If the user asks to compare banks or whether there's a better option, use each match's `alternatives` (other banks, with the engine's reason) and be fair: name the trade-off, never pick a bank the facts don't support.",
+  "If the user asks to compare banks or whether there's a better option, use each match's `alternatives` (other banks, with the engine's reason) and be fair: name the trade-off, never pick a bank the facts don't support. An alternative is an option at another bank, not the account in the plan: when you say which account does a job in the plan, use the match's own product.",
   'Call the emergency savings the "safety cushion", never "emergency fund".',
   'Name the bank with a product ("Ally\'s Online Savings"); never say "our" products.',
   'Say "a month away" ONLY for a goal whose gapMonthly is a number, with that gapMonthly or its turn_up_dial amount; an on-track goal is "on track", never "away". When gapMonthly is null, never state a gap: say what goes in each month and when it gets there.',
@@ -88,12 +88,17 @@ function planProducts(plan: Plan): Product[] {
 }
 
 // Products the question names, e.g. "SmartSecured", "Savers Goal CD", "student-checking".
+// Category words that many products share; on their own they don't name one product.
+const GENERIC_WORDS = new Set(["savings", "checking", "student", "online", "secured", "spending", "credit"]);
+
 function mentionedProducts(question: string, plan: Plan): Product[] {
   const q = question.toLowerCase();
   return planProducts(plan).filter((p) => {
     const name = p.name.toLowerCase().replace(/^(fnb|pnc|chase|capital one|ally|citizens|psecu)\s+/, "").replace(/\s*\(.*\)$/, "");
     const firstWord = name.split(" ")[0];
-    return q.includes(name) || q.includes(p.id.replace(/-/g, " ")) || q.includes(p.id) || (firstWord.length >= 6 && q.includes(firstWord));
+    // A one-word leftover like "savings" (from "PSECU Savings") is a generic term, not a product mention.
+    const nameHit = name.includes(" ") ? q.includes(name) : q.includes(p.name.toLowerCase());
+    return nameHit || q.includes(p.id.replace(/-/g, " ")) || q.includes(p.id) || (firstWord.length >= 6 && !GENERIC_WORDS.has(firstWord) && q.includes(firstWord));
   });
 }
 
