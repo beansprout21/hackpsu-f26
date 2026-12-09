@@ -69,7 +69,7 @@ check(
     /No monthly service fee/.test(four[1].feeLine ?? "") && four[1].url === "https://pnc.com/vwstudentsummary",
   `Step 2: "${four[1].title}" (fee line + URL)`,
 );
-check(four[2].kind === "product" && four[2].productId === "savers-goal-cd" && four[2].stage === "next" && !!four[2].feeLine && !!four[2].url, `Step 3: "${four[2].title}"`);
+check(four[2].kind === "product" && four[2].productId === "psecu-certificates" && four[2].stage === "next" && !!four[2].feeLine && !!four[2].url, `Step 3: "${four[2].title}"`);
 check(
   four[3].kind === "product" && four[3].productId === "capital-one-platinum-secured" && four[3].stage === "later" &&
     /^Unlocks when your savings reach \$699/.test(four[3].unlock ?? "") && /first paycheck/.test(four[3].unlock ?? ""),
@@ -77,7 +77,7 @@ check(
 );
 check(m.steps.some((s) => s.kind === "habit" && s.title === "Check your free credit report" && s.url === "https://www.annualcreditreport.com"), "Credit habit step follows in the full list (Roadmap)");
 check(m.steps.filter((s) => s.kind === "product").every((s) => words(s.detail) <= 20 && !!s.url), "Product steps: one sentence <= 20 words, catalog URL");
-check(m.fnbFit?.productId === m.steps[1].productId && m.path.map((p) => p.productId).join() === "pnc-virtual-wallet-student,savers-goal-cd,capital-one-platinum-secured", "Deprecated fnbFit/path mirror steps 2-4");
+check(m.fnbFit?.productId === m.steps[1].productId && m.path.map((p) => p.productId).join() === "pnc-virtual-wallet-student,psecu-certificates,capital-one-platinum-secured", "Deprecated fnbFit/path mirror steps 2-4");
 check(JSON.stringify(ASK_SPROUT_STARTERS) === JSON.stringify(["Why this first?", "What if I save $50 more a month?", "When can I get a credit card?"]), "Ask Sprout starter questions");
 
 console.log("\n=== Time formatter (DASHBOARD.md v2)");

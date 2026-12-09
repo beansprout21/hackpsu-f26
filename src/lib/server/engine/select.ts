@@ -45,8 +45,12 @@ const feeKey = (p: Product) => (p.monthlyFee === null ? 1e6 : p.monthlyFee);
 const apyKey = (p: Product) => p.apy ?? 0;
 
 // Students: an account built for students, then a bank they can walk into on campus, ranks first.
+// Only for accounts you visit a branch for; a free online tool gains nothing from a campus branch.
+const BRANCH_MATTERS: Product["category"][] = ["checking", "savings", "cd"];
 const studentFitKey = (p: Product, ctx: EngineContext) =>
-  !ctx.isStudent ? 0 : (p.eligibility.studentOnly ? 2 : 0) + (PROVIDERS[p.provider].nearCampus ? 1 : 0);
+  !ctx.isStudent || !BRANCH_MATTERS.includes(p.category)
+    ? 0
+    : (p.eligibility.studentOnly ? 2 : 0) + (PROVIDERS[p.provider].nearCampus ? 1 : 0);
 
 // Total order: score, then lower fee, then student fit, then higher APY, then curated rank, then name. Neutral across banks:
 // no bank is preferred by catalog order, and the name is only the last, arbitrary tie-break.
@@ -77,7 +81,19 @@ const curatedRank = (p: Product) => RANK_IN_PROVIDER.get(p.id) ?? 0;
 
 export const byRank = (ctx: EngineContext) => (a: Candidate, b: Candidate) => compareCandidates(a, b, ctx);
 
-function pickSecond(rest: Candidate[], first: Candidate): Candidate | undefined {
+const DEPOSIT: Product["category"][] = ["savings", "cd"];
+
+// A second savings account or CD for the same goal must pay at least what the first one does: never
+// steer someone from a published 2.90% APY to a 0.05% one just to show a different stage.
+const worseDeposit = (c: Candidate, first: Candidate) =>
+  DEPOSIT.includes(c.product.category) &&
+  DEPOSIT.includes(first.product.category) &&
+  c.product.apy !== null &&
+  first.product.apy !== null &&
+  c.product.apy < first.product.apy;
+
+function pickSecond(all: Candidate[], first: Candidate): Candidate | undefined {
+  const rest = all.filter((c) => !worseDeposit(c, first));
   const preferred: Stage = first.staging.stage === "now" ? "later" : "now";
   // The stage path comes first (every goal shows a path); within it, a different bank is preferred.
   const otherBank = (c: Candidate) => c.product.provider !== first.product.provider;

@@ -1,11 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useUser } from "@auth0/nextjs-auth0/client";
 import { Tabs } from "@base-ui/react/tabs";
 import { LayoutDashboard, Map, Printer, Target, Wallet } from "lucide-react";
 import { AskSproutMobile, AskSproutProvider, SproutCopilot } from "@/components/chat/AskSprout";
-import { hasSession, signInReturningTo } from "@/components/share/SharePlanCard";
 import { buildOverview } from "@/lib/client/overview";
 import { useAppState } from "@/lib/client/state";
 import type { FinancialSnapshot, GoalProfile, Plan } from "@/types";
@@ -16,6 +14,9 @@ import { PrintPlan } from "./PrintPlan";
 import { Roadmap, stepKey } from "./Roadmap";
 import { SummaryHeader } from "./sections";
 import { SpendingPlan } from "./SpendingPlan";
+import { DebtSimulator } from "./DebtSimulator";
+import { useFlag } from "@/lib/client/flags";
+import { afterLayout, HEADER_PX, revealTop } from "@/lib/client/scroll";
 
 // /plan?mock= demo plans arrive without a snapshot; rebuild the fields the Overview reads from the plan.
 function snapshotFromPlan(plan: Plan): FinancialSnapshot {
@@ -67,36 +68,9 @@ export function PlanView({ plan, profile }: { plan: Plan; profile: GoalProfile }
     if (!plan.aiUsed) console.info("[plan] Rendering engine fallback text (aiUsed=false).");
   }, [plan.aiUsed]);
 
-  // Contracts v2.5 (#157): sign-in at the end. The PDF asks for sign-in and comes back to /plan?export=1;
-  // Share comes back to /plan?share=1. The plan itself stays in sessionStorage across the round trip (same tab).
-  const { user, isLoading } = useUser();
-  const pdfButton = useRef<HTMLButtonElement>(null);
-  const [pdfSignedIn, setPdfSignedIn] = useState(false);
-
-  const savePdf = async () => {
-    if (user || (await hasSession())) window.print();
-    else signInReturningTo("/plan?export=1");
-  };
-
-  useEffect(() => {
-    if (isLoading) return;
-    const params = new URLSearchParams(window.location.search);
-    const fromExport = params.get("export") === "1";
-    const fromShare = params.get("share") === "1";
-    if (!fromExport && !fromShare) return;
-    params.delete("export");
-    params.delete("share");
-    const query = params.toString();
-    window.history.replaceState(window.history.state, "", `${window.location.pathname}${query ? `?${query}` : ""}${window.location.hash}`);
-    void (async () => {
-      const signedIn = !!user || (await hasSession());
-      if (fromExport && signedIn) {
-        setPdfSignedIn(true);
-        requestAnimationFrame(() => pdfButton.current?.focus());
-      }
-      if (fromShare) requestAnimationFrame(() => document.getElementById("share-fnb")?.scrollIntoView({ block: "start" }));
-    })();
-  }, [isLoading, user]);
+  // Save as PDF is the browser's print dialog over PrintPlan. No sign-in: the plan is the user's own.
+  const savePdf = () => window.print();
+  const [debtSim] = useFlag("debtSimulator");
 
   useEffect(() => {
     const onPop = () => setTabState(readHash());
@@ -104,9 +78,13 @@ export function PlanView({ plan, profile }: { plan: Plan; profile: GoalProfile }
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const panelsRef = useRef<HTMLDivElement>(null);
   const setTab = useCallback((next: TabId) => {
     setTabState(next);
     if (window.location.hash !== `#${next}`) window.history.pushState(null, "", `#${next}`);
+    // Switching tabs from deep in the old one: start the new tab at its top, just under the sticky tab bar.
+    afterLayout(() => revealTop(panelsRef.current, HEADER_PX + (tabsRef.current?.offsetHeight ?? 48) + 16));
   }, []);
 
   // A product cited in Ask Sprout (or tapped in the guide): open Roadmap and its trust layer, then scroll to it.
@@ -146,6 +124,7 @@ export function PlanView({ plan, profile }: { plan: Plan; profile: GoalProfile }
 
           <Tabs.Root value={tab} onValueChange={(v) => setTab(v as TabId)} className="flex flex-col gap-6">
             <Tabs.List
+              ref={tabsRef}
               aria-label="Plan sections"
               className="sticky top-[4.5rem] z-30 flex gap-1 rounded-2xl bg-card p-1 shadow-card"
             >
@@ -161,6 +140,7 @@ export function PlanView({ plan, profile }: { plan: Plan; profile: GoalProfile }
               ))}
             </Tabs.List>
 
+            <div ref={panelsRef}>
             <Tabs.Panel value="overview" className="outline-none">
               <Overview
                 model={overview}
@@ -172,25 +152,22 @@ export function PlanView({ plan, profile }: { plan: Plan; profile: GoalProfile }
                 onProduct={cite}
                 actions={
                   <>
-                    {pdfSignedIn && (
-                      <p role="status" className="w-full text-small">
-                        You&apos;re signed in. Save your plan as a PDF for your banker.
-                      </p>
-                    )}
                     <button
-                      ref={pdfButton}
                       type="button"
-                      onClick={() => void savePdf()}
+                      onClick={savePdf}
                       className="inline-flex h-11 items-center justify-center gap-2 rounded-xl px-4 text-small font-semibold ring-1 ring-border outline-none transition-colors ring-inset hover:bg-brand-50 focus-visible:ring-4 focus-visible:ring-ring/30"
                     >
-                      <Printer className="size-5" aria-hidden /> Save for my banker (PDF)
+                      <Printer className="size-5" aria-hidden /> Save my plan (PDF)
                     </button>
                   </>
                 }
               />
             </Tabs.Panel>
             <Tabs.Panel value="money" className="outline-none">
-              <SpendingPlan plan={plan} snapshot={snapshot} />
+              <div className="flex flex-col gap-6">
+                <SpendingPlan plan={plan} snapshot={snapshot} />
+                {debtSim && <DebtSimulator monthlyDebtPayments={snapshot.monthlyDebtPayments} />}
+              </div>
             </Tabs.Panel>
             <Tabs.Panel value="goals" className="outline-none">
               <GoalsProgress allocation={plan.allocation} />
@@ -206,6 +183,7 @@ export function PlanView({ plan, profile }: { plan: Plan; profile: GoalProfile }
                 onProduct={cite}
               />
             </Tabs.Panel>
+            </div>
           </Tabs.Root>
 
           <p className="text-caption text-muted-foreground">{plan.disclaimer}</p>

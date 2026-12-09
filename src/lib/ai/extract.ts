@@ -1,5 +1,6 @@
 // Uploaded document -> ExtractedSnapshot (Contracts v2.3, POST /api/extract). The file lives in memory for
 // this one request: it is sent to the Anthropic API and never stored or logged, and neither is what we read.
+import { recordAiUsage } from "@/lib/server/aiGuard";
 import { z } from "zod";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { ContentBlockParam } from "@anthropic-ai/sdk/resources/messages/messages";
@@ -131,6 +132,7 @@ export async function extractSnapshot(bytes: ArrayBuffer, mediaType: ExtractMedi
     },
     { timeout: EXTRACT_TIMEOUT_MS, maxRetries: 0, signal: AbortSignal.timeout(EXTRACT_TIMEOUT_MS) },
   );
+  await recordAiUsage(response.model, response.usage);
   if (response.stop_reason !== "end_turn") throw new Error(`stop_reason=${response.stop_reason}`);
   if (!response.parsed_output) throw new Error("no parsed output");
   return sanitize(response.parsed_output);

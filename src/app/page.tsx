@@ -4,6 +4,9 @@ import { TypedPhrase } from "@/components/landing/TypedPhrase";
 import { LinkPendingIcon } from "@/components/layout/LinkPendingIcon";
 import { SproutSays } from "@/components/sprout/SproutSays";
 import { cn } from "@/lib/utils";
+import { getCatalog } from "@/lib/server/catalog";
+import { compareRows, money } from "@/lib/client/compare";
+import { PROVIDER_IDS } from "@/data/providers";
 
 const BENEFITS = [
   {
@@ -80,13 +83,10 @@ function StartButton({ className }: { className?: string }) {
 
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-[90rem] flex-1 px-4 py-12 sm:px-6 sm:py-24 lg:px-10">
+    <main className="mx-auto w-full max-w-[90rem] flex-1 px-4 py-12 sm:px-6 sm:py-20 lg:px-10">
       <section className="grid items-center gap-12 md:grid-cols-[1.15fr_1fr]">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-4">
-            <p className="text-small font-semibold tracking-wide text-brand-700 uppercase">
-              Meet Sprout, your money guide
-            </p>
             <h1 className="text-title font-semibold text-balance sm:text-display">
               {/* Screen readers get the sentence once; what's shown is decorative. Phones (#180) keep
                   the original static sentence; the typing word is sm+ only. */}
@@ -111,6 +111,12 @@ export default function Home() {
             <span className="text-small text-muted-foreground">
               Swipe what you value → Set your goals → Get your plan
             </span>
+            <Link
+              href="/compare"
+              className="self-start rounded text-small font-semibold text-brand-700 underline-offset-2 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              Just comparing? See every bank side by side
+            </Link>
           </div>
         </div>
 
@@ -142,17 +148,80 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-label="Why Sprout" className="mt-24 grid gap-8 sm:mt-32 sm:grid-cols-3">
+      <SavingsSpread />
+
+      <section aria-label="Why Sprout" className="mt-16 grid gap-8 border-t border-border pt-10 sm:grid-cols-3">
         {BENEFITS.map(({ icon: Icon, title, body }) => (
-          <div key={title} className="flex flex-col gap-2 rounded-2xl bg-card p-6 shadow-card">
+          <div key={title} className="flex flex-col gap-2">
             <div className="flex items-start gap-2">
               <Icon className="size-6 shrink-0 text-brand-600" aria-hidden />
               <h2 className="text-body font-semibold">{title}</h2>
             </div>
-            <p className="text-small text-muted-foreground">{body}</p>
+            <p className="max-w-[38ch] text-small text-muted-foreground">{body}</p>
           </div>
         ))}
       </section>
     </main>
+  );
+}
+
+const SPREAD_AMOUNT = 2000;
+
+// The landing's one proof point, computed from the verified catalog at build time: what the same
+// balance earns in a year across savings accounts with a published rate. Bank-neutral: it shows the
+// spread, names only the top earner, and links to the full side-by-side table.
+function SavingsSpread() {
+  const rows = compareRows(getCatalog(), "savings", SPREAD_AMOUNT, { noMonthlyFee: false, zeroToOpen: false, nearCampus: false })
+    .filter((r) => r.yearlyInterest !== null)
+    .sort((a, b) => b.yearlyInterest! - a.yearlyInterest!);
+  if (rows.length < 2) return null;
+  const hi = rows[0];
+  const lo = rows[rows.length - 1];
+  if (hi.yearlyInterest! <= lo.yearlyInterest!) return null;
+  const banks = PROVIDER_IDS.length;
+  const amount = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(SPREAD_AMOUNT);
+  return (
+    <section aria-labelledby="spread" className="mt-14 rounded-3xl bg-brand-700 px-6 py-10 text-white sm:mt-20 sm:px-12 sm:py-14">
+      <div className="grid items-end gap-10 lg:grid-cols-[1.3fr_1fr]">
+        <div className="flex flex-col gap-4">
+          <h2 id="spread" className="text-title font-semibold text-balance">
+            The same {amount} in savings earns {money(lo.yearlyInterest!)} a year at one bank and {money(hi.yearlyInterest!)} at another.
+          </h2>
+          <p className="max-w-prose text-body text-brand-100">
+            Sprout puts every account it tracks from {banks} banks and credit unions in dollars, using each bank&apos;s own
+            published terms and the date it checked them. No bank pays to be listed or ranked.
+          </p>
+          <Link
+            href="/compare"
+            className="mt-2 inline-flex h-11 items-center gap-2 self-start rounded-xl bg-white px-5 text-body font-semibold text-brand-700 outline-none transition-colors hover:bg-brand-50 focus-visible:ring-4 focus-visible:ring-white/50"
+          >
+            Compare savings accounts
+            <ArrowRight className="size-5" aria-hidden />
+          </Link>
+        </div>
+        <figure className="flex flex-col gap-3" aria-label={`Yearly interest on ${amount}, published rates`}>
+          <figcaption className="text-small text-brand-100">Interest in one year on {amount}, published rates</figcaption>
+          <ul className="flex flex-col gap-3">
+            {rows.map((r) => {
+              const pct = Math.max(1.5, (r.yearlyInterest! / hi.yearlyInterest!) * 100);
+              return (
+                <li key={r.product.id} className="flex flex-col gap-1.5 text-small">
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span>{r.product.name}</span>
+                    <span className="font-semibold tabular-nums">{money(r.yearlyInterest!)}</span>
+                  </span>
+                  <span className="h-2 rounded-full bg-white/15" aria-hidden>
+                    <span className="block h-2 rounded-full bg-brand-200" style={{ width: `${pct}%` }} />
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="text-caption text-brand-100">
+            {rows.length} of the savings accounts Sprout tracks publish a rate online. The rest are in the table, marked &quot;check with the bank&quot;.
+          </p>
+        </figure>
+      </div>
+    </section>
   );
 }

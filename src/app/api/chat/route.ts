@@ -5,6 +5,7 @@ import { z } from "zod";
 import type { ApiResponse } from "@/types";
 import { ChatRequestSchema } from "@/types/schemas";
 import { answerQuestion, type ChatAnswer } from "@/lib/ai/chat";
+import { withAiGuard } from "@/lib/server/aiGuard";
 
 const MAX_QUESTION_CHARS = 500;
 
@@ -28,7 +29,7 @@ export async function POST(request: Request) {
 
   const started = Date.now();
   const { question, profile, plan, snapshot, history, intent } = parsed.data;
-  const result = await answerQuestion(question, profile, plan, { snapshot, history, intent });
+  const result = await withAiGuard(request, "chat", () => answerQuestion(question, profile, plan, { snapshot, history, intent }));
   console.log(
     `[api/chat] route=${result.route} intent=${result.intent} history=${history?.length ?? 0} aiUsed=${result.aiUsed} ms=${Date.now() - started}${result.fallbackReason ? ` fallback=${result.fallbackReason}` : ""}`,
   );

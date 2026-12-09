@@ -94,6 +94,14 @@ function Alternatives({ match }: { match: Match }) {
           </li>
         ))}
       </ul>
+      <a
+        href="/compare"
+        target="_blank"
+        rel="noopener"
+        className="self-start text-caption font-semibold text-brand-700 underline-offset-2 hover:underline focus-visible:ring-4 focus-visible:ring-ring/30 focus-visible:outline-none"
+      >
+        See every bank side by side<span className="sr-only"> (opens in a new tab, keeps your plan open)</span>
+      </a>
       <AskChip question={`How does ${productName(match.productId)} compare to other banks?`} />
     </div>
   );

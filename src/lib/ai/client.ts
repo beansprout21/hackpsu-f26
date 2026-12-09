@@ -1,10 +1,12 @@
 // Server-only Anthropic client. Every AI call has a hard 15s budget and no retries;
 // callers fall back to deterministic output on any failure (spec P0: AI fallback).
 import Anthropic from "@anthropic-ai/sdk";
+import { aiGuardDenied } from "@/lib/server/aiGuard";
 
 export const AI_TIMEOUT_MS = 15_000;
 
-let client: Anthropic | null | undefined;
+let client: Anthropic | null = null;
+let clientKey: string | undefined;
 let loggedDisabled = false;
 
 // Emergency demo switch (#39): AI_DISABLED=1 (exactly "1") turns every AI call off.
@@ -19,9 +21,14 @@ export function getClient(): Anthropic | null {
     }
     return null;
   }
-  if (client === undefined) {
-    const apiKey = process.env.ANTHROPIC_API_KEY;
-    client = apiKey ? new Anthropic({ apiKey, maxRetries: 0, timeout: AI_TIMEOUT_MS }) : null;
+  // Rate limit or daily spend guard tripped for this request: use the template fallback.
+  if (aiGuardDenied()) return null;
+  // Cached per key, so a key set after the first call (tests, hot env reload) is still picked up.
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) return null;
+  if (!client || clientKey !== apiKey) {
+    client = new Anthropic({ apiKey, maxRetries: 0, timeout: AI_TIMEOUT_MS });
+    clientKey = apiKey;
   }
   return client;
 }

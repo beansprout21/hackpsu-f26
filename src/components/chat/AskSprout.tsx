@@ -267,7 +267,7 @@ function Thread({ autoFocus = false }: { autoFocus?: boolean }) {
 
   return (
     <>
-      <div ref={scrollRef} className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-4" aria-live="polite">
+      <div ref={scrollRef} className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto overscroll-contain px-4 py-4" aria-live="polite">
         <SproutSays>{intro}</SproutSays>
         <SproutSays>Ask me why something is in your plan, or try a what-if.</SproutSays>
 
@@ -400,7 +400,14 @@ export function AskSproutMobile() {
       if (e.key === "Escape") setSheetOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // While the sheet is open the page behind it must not scroll (wheel, trackpad or touch).
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      root.style.overflow = prev;
+    };
   }, [sheetOpen, setSheetOpen]);
 
   if (isDesktop) return null;
@@ -438,6 +445,9 @@ export function AskSproutMobile() {
         </button>
       )}
 
+      {sheetOpen && (
+        <div aria-hidden className="fixed inset-0 z-40 bg-black/20 motion-safe:animate-in motion-safe:fade-in" onClick={() => setSheetOpen(false)} />
+      )}
       {sheetOpen && (
         <section
           role="dialog"

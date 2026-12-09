@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { ApiResponse, GoalProfile } from "@/types";
 import { ProfileRequestSchema } from "@/types/schemas";
 import { generateProfile } from "@/lib/ai/profile";
+import { withAiGuard } from "@/lib/server/aiGuard";
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -21,7 +22,7 @@ export async function POST(request: Request) {
   }
 
   const started = Date.now();
-  const result = await generateProfile(parsed.data.intake);
+  const result = await withAiGuard(request, "profile", () => generateProfile(parsed.data.intake));
   console.log(
     `[api/profile] aiUsed=${result.aiUsed} ms=${Date.now() - started}${result.fallbackReason ? ` fallback=${result.fallbackReason}` : ""}`,
   );
