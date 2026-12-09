@@ -281,7 +281,7 @@
       "order": 8,
       "stage": "later",
       "kind": "talk_to_banker",
-      "title": "Talk to a FNB banker about FNB Home Ownership Program",
+      "title": "Ask FNB about FNB Home Ownership Program",
       "detail": "When your $4,950 safety cushion is full",
       "startMonth": 14,
       "productId": "fnb-home-ownership-program"

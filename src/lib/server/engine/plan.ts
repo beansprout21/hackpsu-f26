@@ -245,7 +245,7 @@ function buildSteps(stepOne: PlanStep, matches: Candidate[], ctx: EngineContext,
     .map((m): Omit<PlanStep, "order"> => ({
       stage: "later",
       kind: isMortgageLike(m.product) ? "talk_to_banker" : "open",
-      title: isMortgageLike(m.product) ? `Talk to a ${providerName(m.product.provider)} banker about ${m.product.name}` : `Unlock ${m.product.name}`,
+      title: isMortgageLike(m.product) ? `Ask ${providerName(m.product.provider)} about ${m.product.name}` : `Unlock ${m.product.name}`,
       detail: m.staging.unlockCondition ?? "",
       startMonth: laterStartMonth(m, ctx, spending),
       productId: m.product.id,
