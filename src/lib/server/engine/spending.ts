@@ -64,16 +64,16 @@ function futureYouFor(ctx: EngineContext, earmark: number, highFixed: boolean): 
   if (ctx.studentRules) {
     return {
       earmarkMonthly: null,
-      handoff: "An FNB advisor can help you start.",
+      handoff: "A financial advisor at your bank can help you start.",
       unlockCondition: "Unlocks with your first full-time paycheck",
     };
   }
   if (!highFixed && earmark > 0) {
-    return { earmarkMonthly: earmark, handoff: "An FNB advisor can help you choose how." };
+    return { earmarkMonthly: earmark, handoff: "A financial advisor at your bank can help you choose how." };
   }
   return {
     earmarkMonthly: null,
-    handoff: "An FNB advisor can help you start.",
+    handoff: "A financial advisor at your bank can help you start.",
     unlockCondition: "Unlocks when fixed costs drop below 60% of income",
   };
 }

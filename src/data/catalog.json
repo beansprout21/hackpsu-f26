@@ -1,6 +1,7 @@
 [
   {
     "id": "student-checking",
+    "provider": "fnb",
     "name": "FNB Student Checking",
     "category": "checking",
     "forWho": "High school, trade school, college and graduate students. Under-18s must open jointly with a parent or guardian.",
@@ -24,6 +25,8 @@
       "Paper statements cost $3.95 per cycle; free with e-statements"
     ],
     "rateNote": "Non-interest-bearing per FNB checking comparison chart (as of Oct 24, 2026)",
+    "monthlyFee": 0,
+    "apy": 0,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/checking/student-checking",
       "https://www.fnb-online.com/personal/checking-savings/checking/compare",
@@ -33,6 +36,7 @@
   },
   {
     "id": "estyle-checking",
+    "provider": "fnb",
     "name": "eStyle Account (checkless checking)",
     "category": "checking",
     "forWho": "Anyone with a non-expired ID; Bank On certified for people new to banking",
@@ -56,6 +60,8 @@
       "Paper statements $2 per cycle"
     ],
     "rateNote": "Non-interest-bearing per FNB checking comparison chart (as of Oct 24, 2026)",
+    "monthlyFee": 5,
+    "apy": 0,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/checking/estyle-checking",
       "https://www.fnb-online.com/-/media/fnbonline/files/feature/applicationdocuments/consumer-fee-schedule.pdf"
@@ -64,6 +70,7 @@
   },
   {
     "id": "freestyle-checking",
+    "provider": "fnb",
     "name": "Freestyle Checking",
     "category": "checking",
     "forWho": "Anyone with a non-expired ID who wants paper checks and no monthly fee",
@@ -86,6 +93,8 @@
       "Qualifies you for CashPlease small-dollar loans after 120 days"
     ],
     "rateNote": "Non-interest-bearing per FNB checking comparison chart (as of Oct 24, 2026)",
+    "monthlyFee": 0,
+    "apy": 0,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/checking/freestyle-checking",
       "https://www.fnb-online.com/personal/checking-savings/checking/compare",
@@ -95,6 +104,7 @@
   },
   {
     "id": "lifestyle-checking",
+    "provider": "fnb",
     "name": "Lifestyle Checking",
     "category": "checking",
     "forWho": "Customers with higher balances who want interest and perks",
@@ -117,6 +127,8 @@
       "Overdraft fee $35 per item, max $140 per day"
     ],
     "rateNote": "0.00% APY under $2,500; 0.01% APY at $2,500+ (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": 10,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/checking/lifestyle-checking",
       "https://www.fnb-online.com/personal/checking-savings/regional-rates",
@@ -126,6 +138,7 @@
   },
   {
     "id": "premierstyle-checking",
+    "provider": "fnb",
     "name": "Premierstyle Checking",
     "category": "checking",
     "forWho": "Customers with large balances or a deep FNB relationship",
@@ -147,6 +160,8 @@
       "Two free incoming domestic wires per cycle"
     ],
     "rateNote": "0.00% APY under $1,000; 0.01% APY at $1,000+ (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": 25,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/checking/premierstyle-checking",
       "https://www.fnb-online.com/personal/checking-savings/regional-rates",
@@ -156,6 +171,7 @@
   },
   {
     "id": "workplace-first-checking",
+    "provider": "fnb",
     "name": "Workplace First Checking",
     "category": "checking",
     "forWho": "Employees of employers enrolled in FNB Workplace Banking (Penn State has a Workplace Banking page)",
@@ -178,6 +194,8 @@
       "Free 3x5 safe deposit box or $30 credit toward a larger one"
     ],
     "rateNote": "Non-interest-bearing per FNB checking comparison chart (as of Oct 24, 2026)",
+    "monthlyFee": 5,
+    "apy": 0,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/checking/workplace-banking",
       "https://www.fnb-online.com/landing/psu-workplace",
@@ -186,35 +204,8 @@
     "verified": "2026-10-24"
   },
   {
-    "id": "checking-bonus-600-oct26",
-    "name": "Up to $600 Checking Promotion (select branches)",
-    "category": "checking",
-    "forWho": "New customers opening Lifestyle or Premierstyle Checking in person at about 28 listed branches (none in central PA)",
-    "goalTags": [
-      "everyday_banking"
-    ],
-    "eligibility": {
-      "lifeStages": [
-        "new_grad",
-        "young_family"
-      ]
-    },
-    "minOpeningDeposit": null,
-    "keyTerms": [
-      "Four quarterly $150 rewards, $600 maximum over 12 months",
-      "Needs $2,500 in qualifying direct deposits each 90-day period",
-      "Open in branch Oct 5 to Dec 31, 2026 with code Q4MAIL600; not available online",
-      "One per household per 12 months; $50 fee if closed within 180 days",
-      "Reward is reported to the IRS on Form 1099"
-    ],
-    "rateNote": "Check current rate with FNB",
-    "sourceUrls": [
-      "https://www.fnb-online.com/get600oct26"
-    ],
-    "verified": "2026-10-24"
-  },
-  {
     "id": "firstrate-savings",
+    "provider": "fnb",
     "name": "FirstRate Savings",
     "category": "savings",
     "forWho": "Anyone with a non-expired ID; FNB pairs it with Student Checking",
@@ -240,6 +231,8 @@
       "No early-closing fee"
     ],
     "rateNote": "0.01% APY on all balance tiers (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": 5,
+    "apy": 0.01,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/savings/firstrate-savings",
       "https://www.fnb-online.com/personal/checking-savings/regional-rates",
@@ -248,37 +241,8 @@
     "verified": "2026-10-24"
   },
   {
-    "id": "firstrate-savings-promo-2026",
-    "name": "FirstRate Savings 3.00% APY Promotion",
-    "category": "savings",
-    "forWho": "New FirstRate Savings customers who bring $5,000+ in new money and have an FNB checking account with active direct deposit",
-    "goalTags": [
-      "emergency_fund",
-      "first_home",
-      "travel"
-    ],
-    "eligibility": {
-      "lifeStages": [
-        "new_grad",
-        "young_family"
-      ]
-    },
-    "minOpeningDeposit": 5000,
-    "keyTerms": [
-      "3.00% promotional APY for at least 180 days, then the standard rate",
-      "Requires $5,000+ in net-new funds and an active direct deposit to a qualifying checking account (Student Checking qualifies)",
-      "Cash bonus from $50 (for $5,000 to $9,999) up to $4,000, paid quarterly",
-      "Enroll Sep 3 to Oct 31, 2026; in-branch code HYSQ326",
-      "Bonus is taxable interest (Form 1099-INT)"
-    ],
-    "rateNote": "3.00% promotional APY (enrollment Sep 3 to Oct 31, 2026; per FNB promo page as of Oct 24, 2026)",
-    "sourceUrls": [
-      "https://www.fnb-online.com/2026firstratesavingspromo"
-    ],
-    "verified": "2026-10-24"
-  },
-  {
     "id": "firstrate-money-market",
+    "provider": "fnb",
     "name": "FirstRate Money Market",
     "category": "savings",
     "forWho": "Savers with larger balances who want check writing",
@@ -300,6 +264,8 @@
       "6 transfers or withdrawals per cycle; $15 for each extra"
     ],
     "rateNote": "0.05% APY under $10,000; 0.10% at $10,000 to $49,999; up to 0.50% at $1M+ (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": 10,
+    "apy": 0.05,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/savings/firstrate-money-market",
       "https://www.fnb-online.com/personal/checking-savings/regional-rates",
@@ -309,6 +275,7 @@
   },
   {
     "id": "health-savings-account",
+    "provider": "fnb",
     "name": "Health Savings Account (HSA)",
     "category": "savings",
     "forWho": "People saving for medical expenses (HDHP eligibility rules not stated on the page)",
@@ -330,6 +297,8 @@
       "$50 to open online, $0 in a branch"
     ],
     "rateNote": "0.01% APY (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/savings/health-savings",
       "https://www.fnb-online.com/personal/checking-savings/regional-rates",
@@ -339,6 +308,7 @@
   },
   {
     "id": "ira-savings",
+    "provider": "fnb",
     "name": "IRA Savings",
     "category": "savings",
     "forWho": "Anyone saving for retirement in a tax-deferred savings account",
@@ -357,6 +327,8 @@
       "IRS 10% penalty on withdrawals before age 59 1/2"
     ],
     "rateNote": "0.01% APY (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/savings/ira-savings",
       "https://www.fnb-online.com/personal/checking-savings/regional-rates",
@@ -366,6 +338,7 @@
   },
   {
     "id": "certificates-of-deposit",
+    "provider": "fnb",
     "name": "Certificates of Deposit (standard)",
     "category": "cd",
     "forWho": "Anyone with a non-expired ID who can lock away $500+",
@@ -388,6 +361,8 @@
       "Early withdrawal penalty applies; amount not published"
     ],
     "rateNote": "1.00% APY for 3 to 48 months; 1.50% APY for 60 months (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": 0,
+    "apy": 1.0,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/savings/certificates-of-deposit",
       "https://www.fnb-online.com/personal/checking-savings/regional-rates"
@@ -396,6 +371,7 @@
   },
   {
     "id": "cd-special",
+    "provider": "fnb",
     "name": "Certificate of Deposit Specials",
     "category": "cd",
     "forWho": "Consumers and businesses in PA, OH, WV, NC, SC, VA, MD and DC with new money and an FNB checking account",
@@ -419,6 +395,8 @@
       "Early withdrawal penalty may apply"
     ],
     "rateNote": "13-mo 4.15%, 19-mo 4.00%, 7-mo 3.75%, 5-mo 3.00%, 25 to 61-mo 3.00% APY (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": 0,
+    "apy": 4.15,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/savings/certificate-of-deposit-specials",
       "https://www.fnb-online.com/personal/checking-savings/regional-rates"
@@ -427,6 +405,7 @@
   },
   {
     "id": "savers-goal-cd",
+    "provider": "fnb",
     "name": "Savers Goal CD",
     "category": "cd",
     "forWho": "Anyone building a savings habit with automatic monthly deposits",
@@ -453,6 +432,8 @@
       "If transfers stop, FNB may convert it to FirstRate Savings"
     ],
     "rateNote": "0.05% APY, 12 months, $100 minimum (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": 0,
+    "apy": 0.05,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/savings/savers-goal-certificate-of-deposit",
       "https://www.fnb-online.com/personal/checking-savings/regional-rates"
@@ -461,6 +442,7 @@
   },
   {
     "id": "flex-cd",
+    "provider": "fnb",
     "name": "Flex CD",
     "category": "cd",
     "forWho": "Personal savers with $500+ who want a CD rate but still need access to the money",
@@ -485,6 +467,8 @@
       "Interest compounded and paid quarterly"
     ],
     "rateNote": "3.25% APY, 9 months, $500 minimum (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": 0,
+    "apy": 3.25,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/savings/flex-cd",
       "https://www.fnb-online.com/personal/checking-savings/savings/compare-all",
@@ -494,6 +478,7 @@
   },
   {
     "id": "ira-cd",
+    "provider": "fnb",
     "name": "IRA Certificates of Deposit",
     "category": "cd",
     "forWho": "Retirement savers who want a fixed rate",
@@ -511,6 +496,8 @@
       "Early withdrawal penalty applies; amount not published"
     ],
     "rateNote": "1.00% APY for 3 to 48 months; 1.50% APY for 60 months (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/savings/ira-certificates-of-deposit",
       "https://www.fnb-online.com/personal/checking-savings/regional-rates"
@@ -519,6 +506,7 @@
   },
   {
     "id": "smartsecured-card",
+    "provider": "fnb",
     "name": "FNB SmartSecured Credit Card",
     "category": "credit_card",
     "forWho": "People building or rebuilding credit, including those turned down before",
@@ -545,6 +533,8 @@
       "No interest on purchases if you pay the full balance by the due date"
     ],
     "rateNote": "15.00% variable purchase APR; 26.24% cash advance APR (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": 0,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/personal-loans/personal-credit-cards/smart-secured-credit-card",
       "https://www.fnb-online.com/personal/loans-mortgages/regional-rates",
@@ -554,6 +544,7 @@
   },
   {
     "id": "smartcash-card",
+    "provider": "fnb",
     "name": "FNB SmartCash Credit Card",
     "category": "credit_card",
     "forWho": "Approved applicants who want simple cash back",
@@ -582,6 +573,8 @@
       "Redeem into FNB checking or as gift cards"
     ],
     "rateNote": "0% intro 12 months, then 18.24% to 26.24% variable APR (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": 0,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/personal-loans/personal-credit-cards/cash-back",
       "https://www.fnb-online.com/personal/loans-mortgages/regional-rates",
@@ -591,6 +584,7 @@
   },
   {
     "id": "smartrewards-card",
+    "provider": "fnb",
     "name": "FNB SmartRewards Credit Card",
     "category": "credit_card",
     "forWho": "Approved applicants who want points for travel and merchandise",
@@ -617,6 +611,8 @@
       "Foreign transactions 2%; late payment $25"
     ],
     "rateNote": "0% intro 12 months, then 17.24% to 25.24% variable APR (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": 0,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/personal-loans/personal-credit-cards/rewards-cc",
       "https://www.fnb-online.com/personal/loans-mortgages/regional-rates",
@@ -626,6 +622,7 @@
   },
   {
     "id": "smartrate-card",
+    "provider": "fnb",
     "name": "FNB SmartRate Credit Card",
     "category": "credit_card",
     "forWho": "Approved applicants who carry a balance or want to transfer one",
@@ -651,6 +648,8 @@
       "Balance transfer fee: greater of $10 or 4%; late payment $25"
     ],
     "rateNote": "0% intro 12 months, then 15.74% to 23.74% variable APR (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": 0,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/personal-loans/personal-credit-cards/rates-credit-card",
       "https://www.fnb-online.com/personal/loans-mortgages/regional-rates",
@@ -659,41 +658,8 @@
     "verified": "2026-10-24"
   },
   {
-    "id": "penguins-cash-back-card",
-    "name": "Penguins Cash Back Credit Card",
-    "category": "credit_card",
-    "forWho": "Pittsburgh Penguins fans approved for credit",
-    "goalTags": [
-      "everyday_banking"
-    ],
-    "eligibility": {
-      "creditBands": [
-        "fair",
-        "good",
-        "excellent"
-      ],
-      "lifeStages": [
-        "new_grad",
-        "young_family"
-      ]
-    },
-    "minOpeningDeposit": null,
-    "keyTerms": [
-      "2% cash back on qualified purchases",
-      "Discounts on Penguins game tickets and 15% off in-store at PensGear",
-      "No annual fee",
-      "0% intro APR on purchases for 12 months, and on balance transfers made within 60 days"
-    ],
-    "rateNote": "0% intro 12 months, then 18.24% to 26.24% variable APR (FNB regional rates, as of Oct 24, 2026)",
-    "sourceUrls": [
-      "https://www.fnb-online.com/personal/loans-mortgages/personal-loans/personal-credit-cards/penguins-credit",
-      "https://www.fnb-online.com/personal/loans-mortgages/regional-rates",
-      "https://www.fnb-online.com/-/media/fnbonline/files/feature/product/personal/credit-cards/2023/branch-credit-card-disclosure-pens-credit-card.pdf"
-    ],
-    "verified": "2026-10-24"
-  },
-  {
     "id": "fnb-home-ownership-program",
+    "provider": "fnb",
     "name": "FNB Home Ownership Program",
     "category": "mortgage",
     "forWho": "Low- to moderate-income buyers, or buyers in low- to moderate-income communities",
@@ -717,6 +683,8 @@
       "Bring 30 days of pay stubs, 2 months of bank statements, and 2 years of W-2s and tax returns"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/mortgages/buy-a-home/fnb-home-ownership-program",
       "https://www.fnb-online.com/landing/lmi"
@@ -725,6 +693,7 @@
   },
   {
     "id": "home-ownership-plus-program",
+    "provider": "fnb",
     "name": "FNB Home Ownership Plus Program",
     "category": "mortgage",
     "forWho": "First-time and existing homeowners buying in a majority-minority census tract (MMCT)",
@@ -753,6 +722,8 @@
       "First-time buyers need homeownership counseling from a government-approved agency"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/mortgages/buy-a-home/home-ownership-plus-program",
       "https://www.fnb-online.com/landing/homeownership-and-home-equity-plus",
@@ -762,6 +733,7 @@
   },
   {
     "id": "community-uplift-program",
+    "provider": "fnb",
     "name": "Homeownership Plus + Community Uplift Program",
     "category": "mortgage",
     "forWho": "Home Ownership Plus borrowers in select markets who need down payment help",
@@ -785,6 +757,8 @@
       "A specialist responds within 48 hours of the web form"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/landing/community-uplift",
       "https://www.fnb-online.com/personal/knowledge-center/buy-a-home/do-you-qualify-for-downpayment-assistance"
@@ -793,6 +767,7 @@
   },
   {
     "id": "fnb-home-rehabilitation-program",
+    "provider": "fnb",
     "name": "FNB Home Rehabilitation Program",
     "category": "mortgage",
     "forWho": "Buyers of homes that need repairs, especially low- to moderate-income borrowers",
@@ -815,6 +790,8 @@
       "Less-than-perfect credit considered"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/mortgages/buy-a-home/fnb-home-rehabilitation-program",
       "https://www.fnb-online.com/landing/lmi"
@@ -823,6 +800,7 @@
   },
   {
     "id": "homeone-mortgage",
+    "provider": "fnb",
     "name": "HomeOne Mortgage (Freddie Mac)",
     "category": "mortgage",
     "forWho": "First-time homebuyers, with no income or geographic limits",
@@ -849,6 +827,8 @@
       "Single-family homes, townhouses and condos"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/mortgages/buy-a-home/homeone-program"
     ],
@@ -856,6 +836,7 @@
   },
   {
     "id": "homeready-mortgage",
+    "provider": "fnb",
     "name": "HomeReady Mortgage (Fannie Mae)",
     "category": "mortgage",
     "forWho": "Low-income first-time or repeat buyers with limited cash for a down payment",
@@ -883,6 +864,8 @@
       "Fixed or adjustable rate; non-occupant co-borrowers allowed"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/mortgages/buy-a-home/homeready"
     ],
@@ -890,6 +873,7 @@
   },
   {
     "id": "home-possible-mortgage",
+    "provider": "fnb",
     "name": "Home Possible Mortgage (Freddie Mac)",
     "category": "mortgage",
     "forWho": "Low- to moderate-income borrowers; first-time buyer status not required",
@@ -917,6 +901,8 @@
       "Income from non-occupant borrowers, including rental income, can count"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/mortgages/buy-a-home/home-possible"
     ],
@@ -924,6 +910,7 @@
   },
   {
     "id": "fannie-mae-97-mortgage",
+    "provider": "fnb",
     "name": "Fannie Mae 97% Fixed Rate Mortgage",
     "category": "mortgage",
     "forWho": "First-time and experienced buyers who want a low down payment",
@@ -944,6 +931,8 @@
       "Less-than-perfect credit considered"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/mortgages/buy-a-home/fannie-mae",
       "https://www.fnb-online.com/landing/first-time-homebuyer"
@@ -952,6 +941,7 @@
   },
   {
     "id": "fha-mortgage",
+    "provider": "fnb",
     "name": "FHA Fixed Rate Mortgage",
     "category": "mortgage",
     "forWho": "First-time and experienced buyers who need a lower down payment",
@@ -974,6 +964,8 @@
       "Mortgage insurance required on all FHA loans"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/mortgages/buy-a-home/fha-mortgage"
     ],
@@ -981,6 +973,7 @@
   },
   {
     "id": "va-home-loan",
+    "provider": "fnb",
     "name": "VA Home Loan",
     "category": "mortgage",
     "forWho": "Active-duty military, veterans, reservists, National Guard members and some surviving spouses",
@@ -1003,6 +996,8 @@
       "Less-than-perfect credit considered"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/mortgages/buy-a-home/va-home-loan"
     ],
@@ -1010,6 +1005,7 @@
   },
   {
     "id": "usda-home-loan",
+    "provider": "fnb",
     "name": "USDA Home Loan",
     "category": "mortgage",
     "forWho": "Low- to average-income buyers in eligible rural and suburban areas",
@@ -1032,6 +1028,8 @@
       "FNB says about 97% of U.S. land is eligible"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/mortgages/buy-a-home/usda"
     ],
@@ -1039,6 +1037,7 @@
   },
   {
     "id": "fixed-rate-mortgage",
+    "provider": "fnb",
     "name": "Fixed Rate Mortgage (conventional)",
     "category": "mortgage",
     "forWho": "Buyers who want a stable payment",
@@ -1064,6 +1063,8 @@
       "Bring 30 days of pay stubs, 2 months of bank statements, and 2 years of W-2s and tax returns"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/mortgages/buy-a-home/fixed-rate-mortgage"
     ],
@@ -1071,6 +1072,7 @@
   },
   {
     "id": "adjustable-rate-mortgage",
+    "provider": "fnb",
     "name": "Adjustable Rate Mortgage (ARM)",
     "category": "mortgage",
     "forWho": "Buyers who expect to move or see their income rise before the fixed period ends",
@@ -1095,6 +1097,8 @@
       "Adjustment frequency: page says both every six months and annually"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/mortgages/buy-a-home/adjustable-rate-mortgage"
     ],
@@ -1102,6 +1106,7 @@
   },
   {
     "id": "construction-renovation-mortgage",
+    "provider": "fnb",
     "name": "New Construction / Renovation Mortgage",
     "category": "mortgage",
     "forWho": "Buyers of fixer-uppers or owners doing major renovations",
@@ -1128,6 +1133,8 @@
       "Fixed and adjustable options; low down payment options"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/mortgages/buy-a-home/home-improvement"
     ],
@@ -1135,6 +1142,7 @@
   },
   {
     "id": "home-equity-installment-loan",
+    "provider": "fnb",
     "name": "Home Equity Installment Loan",
     "category": "home_equity",
     "forWho": "Homeowners with equity in PA, OH, MD, WV, NC, SC, VA or DC",
@@ -1160,6 +1168,8 @@
       "Rate discount with autopay from an FNB account"
     ],
     "rateNote": "As low as 5.99% to 7.04% APR depending on term and amount (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/home-equity-loans/home-equity-installment-loan",
       "https://www.fnb-online.com/personal/loans-mortgages/regional-rates"
@@ -1168,6 +1178,7 @@
   },
   {
     "id": "heloc",
+    "provider": "fnb",
     "name": "Home Equity Line of Credit (HELOC)",
     "category": "home_equity",
     "forWho": "Homeowners with equity who want a reusable credit line",
@@ -1193,6 +1204,8 @@
       "LockOption to fix part of the balance: $75 per lock"
     ],
     "rateNote": "As low as 6.49% to 6.74% variable APR (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/home-equity-loans/home-equity-line-of-credit",
       "https://www.fnb-online.com/personal/loans-mortgages/regional-rates"
@@ -1201,6 +1214,7 @@
   },
   {
     "id": "home-equity-plus",
+    "provider": "fnb",
     "name": "FNB Home Equity Plus (loan and lines)",
     "category": "home_equity",
     "forWho": "Homeowners in majority-minority census tracts",
@@ -1225,6 +1239,8 @@
       "HELOC Plus: $350 fee if closed within 3 years"
     ],
     "rateNote": "HELOC Plus 5.75% APR; installment loan Plus as low as 5.74% to 6.24% APR (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/home-equity-loans/home-equity-plus-program",
       "https://www.fnb-online.com/landing/homeownership-and-home-equity-plus",
@@ -1234,6 +1250,7 @@
   },
   {
     "id": "auto-loan",
+    "provider": "fnb",
     "name": "Automobile Loan",
     "category": "auto_loan",
     "forWho": "Buyers of new or used vehicles (used back to model year 2017 in the rate table)",
@@ -1260,6 +1277,8 @@
       "Available in PA, OH, MD, VA, WV, NC, SC and DC"
     ],
     "rateNote": "As low as 5.69% APR new / 5.79% used, 12 to 60 months (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/vehicle-loans/automobile-loans",
       "https://www.fnb-online.com/personal/loans-mortgages/regional-rates"
@@ -1268,6 +1287,7 @@
   },
   {
     "id": "cashplease",
+    "provider": "fnb",
     "name": "FNB CashPlease Small Dollar Loan",
     "category": "personal_loan",
     "forWho": "FNB customers 18+ whose eligible checking account has been open at least 120 days (Student Checking and eStyle are not on the eligible list)",
@@ -1290,6 +1310,8 @@
       "Fully online application"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/personal-loans/cash-please"
     ],
@@ -1297,6 +1319,7 @@
   },
   {
     "id": "unsecured-installment-loan",
+    "provider": "fnb",
     "name": "Unsecured Installment Loan",
     "category": "personal_loan",
     "forWho": "Approved borrowers for large purchases or debt consolidation",
@@ -1323,6 +1346,8 @@
       "Published rates include a 0.25% autopay discount"
     ],
     "rateNote": "As low as 8.20% to 12.45% APR depending on amount and term (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/personal-loans/installment-loans/unsecured-installment-loan",
       "https://www.fnb-online.com/personal/loans-mortgages/regional-rates"
@@ -1331,6 +1356,7 @@
   },
   {
     "id": "unsecured-line-of-credit",
+    "provider": "fnb",
     "name": "Unsecured Line of Credit",
     "category": "personal_loan",
     "forWho": "Approved borrowers who want a cushion or overdraft protection",
@@ -1355,6 +1381,8 @@
       "Can serve as overdraft protection; transfers come in $100 increments"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/personal-loans/lines-of-credit/unsecured-line-of-credit",
       "https://www.fnb-online.com/-/media/fnbonline/files/feature/applicationdocuments/consumer-fee-schedule.pdf"
@@ -1363,6 +1391,7 @@
   },
   {
     "id": "secured-installment-loan",
+    "provider": "fnb",
     "name": "Secured Installment Loan",
     "category": "personal_loan",
     "forWho": "Borrowers who pledge an FNB savings account or CD; a credit-builder option",
@@ -1383,6 +1412,8 @@
       "Generally lower rate than unsecured loans"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/personal-loans/installment-loans/secured-installment-loan"
     ],
@@ -1390,6 +1421,7 @@
   },
   {
     "id": "secured-line-of-credit",
+    "provider": "fnb",
     "name": "Secured Line of Credit",
     "category": "personal_loan",
     "forWho": "Borrowers who pledge an FNB savings account or CD",
@@ -1410,6 +1442,8 @@
       "Can serve as overdraft protection"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/personal-loans/lines-of-credit/secured-line-of-credit"
     ],
@@ -1417,6 +1451,7 @@
   },
   {
     "id": "pa-forward-student-loans",
+    "provider": "fnb",
     "name": "PA Forward Student Loans (PHEAA)",
     "category": "student_loan",
     "forWho": "PA residents at approved schools anywhere, and residents of DE, MD, NJ, NY, OH, VA or WV at approved PA schools; parent loans also offered",
@@ -1437,6 +1472,8 @@
       "U.S. citizens or permanent residents only"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/specialty-banking/student-banking-loans/student-loans/pa-forward-student-loans",
       "https://www.fnb-online.com/personal/checking-savings/specialty-banking/student-banking-loans/student-loans/pa-forward-student-loans/undergraduate-loan",
@@ -1446,6 +1483,7 @@
   },
   {
     "id": "keystone-student-loans",
+    "provider": "fnb",
     "name": "Keystone Student Loans (PHEAA)",
     "category": "student_loan",
     "forWho": "Residents of DE, MD, NJ, NY, OH, VA or WV attending approved schools outside PA",
@@ -1465,6 +1503,8 @@
       "Less-than-half-time students capped at $5,000 per loan"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/specialty-banking/student-banking-loans/student-loans/keystone-student-loans",
       "https://www.fnb-online.com/personal/checking-savings/specialty-banking/student-banking-loans/student-loans/keystone-student-loans/undergraduate-loan"
@@ -1473,6 +1513,7 @@
   },
   {
     "id": "sallie-mae-smart-option",
+    "provider": "fnb",
     "name": "Sallie Mae Smart Option Student Loan (partner)",
     "category": "student_loan",
     "forWho": "Undergraduate and graduate students (applied through Sallie Mae)",
@@ -1491,6 +1532,8 @@
       "Rates and terms are set by Sallie Mae and not published on fnb-online.com"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/specialty-banking/student-banking-loans/loans",
       "https://www.fnb-online.com/personal/checking-savings/specialty-banking/student-banking-loans/student-loans"
@@ -1499,6 +1542,7 @@
   },
   {
     "id": "pa-forward-refinance-loan",
+    "provider": "fnb",
     "name": "PA Forward Refinance Loan (PHEAA)",
     "category": "student_loan",
     "forWho": "Borrowers in repayment who live in PA, DE, MD, NJ, NY, OH, VA or WV",
@@ -1518,6 +1562,8 @@
       "No application fees; rate reduction for direct debit"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/specialty-banking/student-banking-loans/student-loans/pa-forward-student-loans/refinance-loan"
     ],
@@ -1525,6 +1571,7 @@
   },
   {
     "id": "physicians-education-refinance-loan",
+    "provider": "fnb",
     "name": "Physicians Education Refinance Loan",
     "category": "student_loan",
     "forWho": "Graduates with MD, DO, DMD, DDS, DVM, DPM or CRNA degrees (not students or interns)",
@@ -1544,6 +1591,8 @@
       "Autopay rate discount from an FNB account"
     ],
     "rateNote": "5.50% to 7.50% fixed APR depending on term (FNB regional rates, as of Oct 24, 2026)",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/personal-loans/physicians-education-refinance-loan---fixed-rate",
       "https://www.fnb-online.com/personal/loans-mortgages/regional-rates"
@@ -1552,6 +1601,7 @@
   },
   {
     "id": "free-small-business-checking",
+    "provider": "fnb",
     "name": "Free Small Business Checking",
     "category": "small_business",
     "forWho": "New and small businesses, including student-run LLCs or sole proprietors with formation documents",
@@ -1574,6 +1624,8 @@
       "$50 to open online, $0 in a branch"
     ],
     "rateNote": "Non-interest-bearing (no rate listed; Business Fee Schedule effective May 1, 2025)",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/business/checking-savings/business-checking/free-small-business-checking",
       "https://www.fnb-online.com/-/media/fnbonline/files/feature/applicationdocuments/business/business-fee-schedule.pdf"
@@ -1582,6 +1634,7 @@
   },
   {
     "id": "small-business-financial-solutions",
+    "provider": "fnb",
     "name": "Small Business Financial Solutions Checking",
     "category": "small_business",
     "forWho": "Growing small businesses that want loan and merchant discounts",
@@ -1603,6 +1656,8 @@
       "$100 Merchant Services fee rebate; 30% off terminal equipment"
     ],
     "rateNote": "Non-interest-bearing (no rate listed; Business Fee Schedule effective May 1, 2025)",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/business/checking-savings/business-checking/small-business-solutions",
       "https://www.fnb-online.com/-/media/fnbonline/files/feature/applicationdocuments/business/business-fee-schedule.pdf"
@@ -1611,6 +1666,7 @@
   },
   {
     "id": "business-first-checking",
+    "provider": "fnb",
     "name": "Business First Checking (bundle)",
     "category": "small_business",
     "forWho": "Established small businesses with $50,000+ in balances",
@@ -1630,6 +1686,8 @@
       "Metal business debit card"
     ],
     "rateNote": "Non-interest-bearing (no rate listed; Business Fee Schedule effective May 1, 2025)",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/business/checking-savings/business-checking/business-first-checking",
       "https://www.fnb-online.com/-/media/fnbonline/files/feature/applicationdocuments/business/business-fee-schedule.pdf"
@@ -1638,6 +1696,7 @@
   },
   {
     "id": "firstrate-business-savings",
+    "provider": "fnb",
     "name": "FirstRate Business Savings",
     "category": "small_business",
     "forWho": "Businesses setting aside reserves",
@@ -1657,6 +1716,8 @@
       "No minimum to open in a branch"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/business/checking-savings/business-savings/firstrate-business-savings"
     ],
@@ -1664,6 +1725,7 @@
   },
   {
     "id": "sba-7a-loan",
+    "provider": "fnb",
     "name": "SBA 7(a) Loan",
     "category": "small_business",
     "forWho": "For-profit businesses under SBA size limits; FNB typically considers $350,000 to $5,000,000 requests",
@@ -1683,6 +1745,8 @@
       "Can be paired with Free Small Business Checking (Better Together)"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/business/loans-leasing/sba-lending/our-products/sba-7a-loan-program",
       "https://www.fnb-online.com/business/loans-leasing/sba-lending"
@@ -1691,6 +1755,7 @@
   },
   {
     "id": "sba-504-loan",
+    "provider": "fnb",
     "name": "SBA 504 Loan",
     "category": "small_business",
     "forWho": "Existing for-profit businesses buying real estate or equipment",
@@ -1710,6 +1775,8 @@
       "FNB first mortgage: typically a 25-year term with rate resets every 5 years"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/business/loans-leasing/sba-lending/our-products/sba-504-loan-program"
     ],
@@ -1717,6 +1784,7 @@
   },
   {
     "id": "sba-express-loan",
+    "provider": "fnb",
     "name": "SBA Express Line of Credit",
     "category": "small_business",
     "forWho": "SBA 7(a) or 504 borrowers who need a working-capital line",
@@ -1735,6 +1803,8 @@
       "Usually a 2-year draw period, then 5-year repayment"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/business/loans-leasing/sba-lending/our-products/sba-express-loan"
     ],
@@ -1742,6 +1812,7 @@
   },
   {
     "id": "business-unsecured-line-of-credit",
+    "provider": "fnb",
     "name": "Business Unsecured Line of Credit",
     "category": "small_business",
     "forWho": "Businesses that need on-demand working capital without collateral",
@@ -1761,6 +1832,8 @@
       "No collateral; amounts and rates not published"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/business/loans-leasing/lending/short-term-financing/unsecured-line-of-credit"
     ],
@@ -1768,6 +1841,7 @@
   },
   {
     "id": "solutions-business-credit-card",
+    "provider": "fnb",
     "name": "Solutions Business Credit Card",
     "category": "small_business",
     "forWho": "Businesses that want employee cards and expense control",
@@ -1788,39 +1862,16 @@
       "Individual employee credit lines with combined billing"
     ],
     "rateNote": "Check current rate with FNB",
+    "monthlyFee": null,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/business/loans-leasing/lending/business-credit-card"
     ],
     "verified": "2026-10-24"
   },
   {
-    "id": "rural-main-street-grant",
-    "name": "FNB Rural Main Street Revitalization Grant (Greenville, PA)",
-    "category": "small_business",
-    "forWho": "Business and property owners in the Greenville, PA Commercial Historic District only",
-    "goalTags": [
-      "small_business"
-    ],
-    "eligibility": {
-      "lifeStages": [
-        "young_family"
-      ]
-    },
-    "minOpeningDeposit": null,
-    "keyTerms": [
-      "Grants up to $50,000 for exterior facade improvements",
-      "Run with Pittsburgh History & Landmarks Foundation",
-      "Two contractor bids required; funds are limited"
-    ],
-    "rateNote": "Check current rate with FNB",
-    "sourceUrls": [
-      "https://www.fnb-online.com/grants-and-loans-for-local-businesses",
-      "https://www.fnb-online.com/grants-and-loans-for-local-businesses/fnb-rural-main-street-revitalization-program"
-    ],
-    "verified": "2026-10-24"
-  },
-  {
     "id": "learning-center",
+    "provider": "fnb",
     "name": "Financial Insights Learning Center",
     "category": "education_tool",
     "forWho": "Anyone; separate tracks for personal, college and high school learners",
@@ -1845,6 +1896,8 @@
       "Teachers can register for lesson plans"
     ],
     "rateNote": "Free (stated on FNB learning pages, as of Oct 24, 2026)",
+    "monthlyFee": 0,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/learning-modules",
       "https://www.fnb-online.com/lessons"
@@ -1853,6 +1906,7 @@
   },
   {
     "id": "knowledge-center",
+    "provider": "fnb",
     "name": "Knowledge Center articles",
     "category": "education_tool",
     "forWho": "Anyone researching a money goal",
@@ -1877,6 +1931,8 @@
       "Budgeting basics, budgeting for couples, teaching kids about money"
     ],
     "rateNote": "Free (FNB website content, as of Oct 24, 2026)",
+    "monthlyFee": 0,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/knowledge-center",
       "https://www.fnb-online.com/personal/knowledge-center/buy-a-home/do-you-qualify-for-downpayment-assistance"
@@ -1884,36 +1940,8 @@
     "verified": "2026-10-24"
   },
   {
-    "id": "fnb-student-scholarship",
-    "name": "FNB $15,000 Student Scholarship Sweepstakes",
-    "category": "education_tool",
-    "forWho": "Full-time undergraduates at accredited U.S. colleges, or their parents/guardians, living in PA, OH, WV, MD, VA, NC, SC or DC",
-    "goalTags": [
-      "education"
-    ],
-    "eligibility": {
-      "lifeStages": [
-        "student",
-        "young_family"
-      ]
-    },
-    "minOpeningDeposit": 0,
-    "keyTerms": [
-      "One $15,000 grand prize and one $5,000 first prize, paid to the school",
-      "Enter May 4 to Nov 30, 2026 (mail-in entries postmarked by Nov 25)",
-      "Drawing about Dec 1, 2026; one entry per person",
-      "No purchase or account needed",
-      "Sponsored by FNB Corporation Foundation"
-    ],
-    "rateNote": "No purchase necessary (Official Rules, entry period May 4 to Nov 30, 2026)",
-    "sourceUrls": [
-      "https://www.fnb-online.com/personal/checking-savings/specialty-banking/student-banking/fnb-student-scholarship",
-      "https://www.fnb-online.com/-/media/FNBOnline/Files/Feature/Product/Personal/Checking-Savings/Student/official-rules-sweepstakes-1"
-    ],
-    "verified": "2026-10-24"
-  },
-  {
     "id": "credit-center",
+    "provider": "fnb",
     "name": "Credit Center (credit score and report)",
     "category": "education_tool",
     "forWho": "FNB online and mobile banking users",
@@ -1935,6 +1963,8 @@
       "FNB underwrites with FICO Auto 08, which can differ from the score shown"
     ],
     "rateNote": "Free (FNB Credit Center FAQ, as of Oct 24, 2026)",
+    "monthlyFee": 0,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/online-mobile-options/credit-center"
     ],
@@ -1942,6 +1972,7 @@
   },
   {
     "id": "cardguard",
+    "provider": "fnb",
     "name": "CardGuard debit card controls and Spend Insights",
     "category": "education_tool",
     "forWho": "FNB debit card holders using online or mobile banking",
@@ -1964,6 +1995,8 @@
       "Travel plans: up to two per card, covering up to 15 days"
     ],
     "rateNote": "No cost (FNB Consumer Fee Schedule effective May 4, 2026)",
+    "monthlyFee": 0,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/checking-savings/online-mobile-options/mobile-banking/cardguard",
       "https://www.fnb-online.com/personal/checking-savings/online-mobile-options/mobile-banking/travel-plans",
@@ -1972,124 +2005,8 @@
     "verified": "2026-10-24"
   },
   {
-    "id": "fnb-direct-mobile-app",
-    "name": "FNB Direct Mobile and Online Banking",
-    "category": "education_tool",
-    "forWho": "All FNB deposit customers",
-    "goalTags": [
-      "everyday_banking"
-    ],
-    "eligibility": {
-      "lifeStages": [
-        "student",
-        "new_grad",
-        "young_family"
-      ]
-    },
-    "minOpeningDeposit": 0,
-    "keyTerms": [
-      "Free mobile check deposit, balance alerts and internal transfers",
-      "Bill pay (same-day $4.95, overnight $14.95); external transfers $0.50, free on Student Checking",
-      "Online banking mentions 'FNB budgeting tools' (not described); secure chat in about 75 languages",
-      "Biometric login; text banking via short code 91489",
-      "eStore inside the app to open accounts or book appointments"
-    ],
-    "rateNote": "No cost (FNB Consumer Fee Schedule effective May 4, 2026)",
-    "sourceUrls": [
-      "https://www.fnb-online.com/personal/checking-savings/online-mobile-options/mobile-banking",
-      "https://www.fnb-online.com/personal/checking-savings/online-mobile-options/online-banking",
-      "https://www.fnb-online.com/-/media/fnbonline/files/feature/applicationdocuments/consumer-fee-schedule.pdf"
-    ],
-    "verified": "2026-10-24"
-  },
-  {
-    "id": "zelle",
-    "name": "Zelle person-to-person payments",
-    "category": "education_tool",
-    "forWho": "FNB checking or savings customers",
-    "goalTags": [
-      "everyday_banking"
-    ],
-    "eligibility": {
-      "lifeStages": [
-        "student",
-        "new_grad",
-        "young_family"
-      ]
-    },
-    "minOpeningDeposit": 0,
-    "keyTerms": [
-      "Send and request money for free",
-      "Typically arrives in minutes between enrolled users",
-      "Both people need an eligible account"
-    ],
-    "rateNote": "No cost (FNB Consumer Fee Schedule effective May 4, 2026)",
-    "sourceUrls": [
-      "https://www.fnb-online.com/personal/checking-savings/online-mobile-options/mobile-banking/zelle",
-      "https://www.fnb-online.com/-/media/fnbonline/files/feature/applicationdocuments/consumer-fee-schedule.pdf"
-    ],
-    "verified": "2026-10-24"
-  },
-  {
-    "id": "direct-deposit-switch",
-    "name": "Direct Deposit Switch",
-    "category": "education_tool",
-    "forWho": "New or existing customers moving their paycheck to FNB",
-    "goalTags": [
-      "everyday_banking",
-      "emergency_fund"
-    ],
-    "eligibility": {
-      "lifeStages": [
-        "student",
-        "new_grad",
-        "young_family"
-      ]
-    },
-    "minOpeningDeposit": 0,
-    "keyTerms": [
-      "Move direct deposit to FNB checking, savings or money market in minutes",
-      "Connect to an employer or payroll provider, copy the account details, or use a prefilled form",
-      "Takes effect the same or next pay cycle",
-      "Direct deposit unlocks the FirstRate Savings promo and the $600 checking promo"
-    ],
-    "rateNote": "Free (FNB online banking feature, as of Oct 24, 2026)",
-    "sourceUrls": [
-      "https://www.fnb-online.com/personal/checking-savings/online-mobile-options/switch",
-      "https://www.fnb-online.com/about-us/newsroom/press-releases/2025/250414-fnb-introduces-direct-deposit-switch"
-    ],
-    "verified": "2026-10-24"
-  },
-  {
-    "id": "payment-switch",
-    "name": "Payment Switch",
-    "category": "education_tool",
-    "forWho": "FNB Direct mobile users moving subscriptions and bills to FNB",
-    "goalTags": [
-      "everyday_banking"
-    ],
-    "eligibility": {
-      "lifeStages": [
-        "student",
-        "new_grad",
-        "young_family"
-      ]
-    },
-    "minOpeningDeposit": 0,
-    "keyTerms": [
-      "Move recurring card or ACH payments (streaming, ride share, utilities) to your FNB card or checking",
-      "Updates in near real time inside the app",
-      "FNB says supported merchants cover about 80% to 90% of U.S. recurring payment volume"
-    ],
-    "rateNote": "Free (FNB mobile feature, as of Oct 24, 2026)",
-    "sourceUrls": [
-      "https://www.fnb-online.com/personal/checking-savings/online-mobile-options/payment-switch",
-      "https://www.fnb-online.com/about-us/newsroom/press-releases/2025/251216-fnb-launches-automated-payment-switch-technology-251216"
-    ],
-    "verified": "2026-10-24"
-  },
-  {
     "id": "mortgage-calculators",
+    "provider": "fnb",
     "name": "Mortgage calculators",
     "category": "education_tool",
     "forWho": "Future homebuyers planning a budget",
@@ -2109,6 +2026,8 @@
       "Principal and interest, refinance, and rent vs buy"
     ],
     "rateNote": "Free (FNB website tool, as of Oct 24, 2026)",
+    "monthlyFee": 0,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/personal/loans-mortgages/mortgages/calculators"
     ],
@@ -2116,6 +2035,7 @@
   },
   {
     "id": "homebuyer-education-seminars",
+    "provider": "fnb",
     "name": "FNB Homebuyer Education Seminars",
     "category": "education_tool",
     "forWho": "Prospective buyers near Charlotte NC, Winston-Salem NC and Baltimore MD",
@@ -2138,16 +2058,53 @@
       "Spanish interpretation provided"
     ],
     "rateNote": "Free (FNB homebuyer education page, as of Oct 24, 2026)",
+    "monthlyFee": 0,
+    "apy": null,
     "sourceUrls": [
       "https://www.fnb-online.com/landing/homebuyereducation"
     ],
     "verified": "2026-10-24"
   },
   {
-    "id": "estore-common-app",
-    "name": "eStore and Common App (online opening and appointments)",
-    "category": "education_tool",
-    "forWho": "Anyone opening accounts or applying for loans",
+    "id": "pnc-virtual-wallet-student",
+    "provider": "pnc",
+    "name": "PNC Virtual Wallet Student",
+    "category": "checking",
+    "forWho": "Students; proof of enrollment may be requested. Penn State's id+ card partner bank.",
+    "goalTags": [
+      "everyday_banking",
+      "emergency_fund",
+      "education"
+    ],
+    "eligibility": {
+      "studentOnly": true,
+      "lifeStages": [
+        "student"
+      ]
+    },
+    "minOpeningDeposit": 0,
+    "keyTerms": [
+      "No monthly service fee for the first 6 years after opening",
+      "Spend (checking) plus Reserve and Growth (savings) in one account; $0 to open online",
+      "$36 overdraft fee per item, max 1 a day; refunded if overdrawn by $5 or less",
+      "PNC ATMs free; first 2 non-PNC ATM transactions per statement reimbursed",
+      "Branches in the HUB-Robeson Center (lower level) and at 122 E. College Ave"
+    ],
+    "rateNote": "Check current rate with PNC",
+    "monthlyFee": 0,
+    "apy": null,
+    "sourceUrls": [
+      "https://pnc.com/vwstudentsummary",
+      "https://idcard.psu.edu/pnc-bank"
+    ],
+    "verified": "2026-12-08"
+  },
+  {
+    "id": "chase-secure-banking",
+    "provider": "chase",
+    "name": "Chase Secure Banking",
+    "category": "checking",
+    "forWho": "Anyone; the monthly fee is waived for account owners aged 17 to 24. Chase's current college offer (College Checking is closed to new accounts).",
     "goalTags": [
       "everyday_banking"
     ],
@@ -2160,82 +2117,262 @@
     },
     "minOpeningDeposit": 0,
     "keyTerms": [
-      "Add products to a cart and apply for several in one application",
-      "At checkout, apply online or book an in-person appointment",
-      "Works on the website, in the FNB Direct app and in branches",
-      "Covers checking, savings, CDs, personal loans, cards, home equity and business products"
+      "$4.95 monthly service fee, $0 if you're 17 to 24 or get $250+ in electronic deposits",
+      "No minimum deposit to open",
+      "Zelle, cash, and checks don't count toward the $250 deposit waiver",
+      "Opening bonus: $175 after 10 qualifying transactions in 60 days (offer ends Jan 27, 2027)"
     ],
-    "rateNote": "Free (FNB website, as of Oct 24, 2026)",
+    "rateNote": "Non-interest-bearing checking (Chase college offer page, as of Dec 8, 2026)",
+    "monthlyFee": 4.95,
+    "apy": 0,
     "sourceUrls": [
-      "https://www.fnb-online.com/estore",
-      "https://www.fnb-online.com/estore-common-app",
-      "https://www.fnb-online.com/schedule-an-appointment"
+      "https://account.chase.com/consumer/banking/secure/college-offer"
     ],
-    "verified": "2026-10-24"
+    "verified": "2026-12-08"
   },
   {
-    "id": "penn-state-student-banking",
-    "name": "FNB at Penn State (University Park)",
-    "category": "education_tool",
-    "forWho": "Penn State students and employees",
+    "id": "chase-freedom-rise",
+    "provider": "chase",
+    "name": "Chase Freedom Rise",
+    "category": "credit_card",
+    "forWho": "People new to credit; Chase calls it a first credit card",
     "goalTags": [
-      "everyday_banking",
-      "education"
+      "credit_building"
     ],
     "eligibility": {
       "lifeStages": [
-        "student"
+        "student",
+        "new_grad",
+        "young_family"
+      ],
+      "creditBands": [
+        "building",
+        "unsure",
+        "fair"
+      ]
+    },
+    "minOpeningDeposit": null,
+    "keyTerms": [
+      "No annual fee",
+      "1.5% cash back on every purchase",
+      "$25 statement credit for turning on autopay in the first 3 months",
+      "Annual review for an upgrade to Freedom Unlimited after a year of on-time payments"
+    ],
+    "rateNote": "Check current rate with Chase",
+    "monthlyFee": 0,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.chase.com/personal/credit-cards/freedom/rise"
+    ],
+    "verified": "2026-12-07"
+  },
+  {
+    "id": "capital-one-360-checking",
+    "provider": "capital-one",
+    "name": "Capital One 360 Checking",
+    "category": "checking",
+    "forWho": "Anyone comfortable banking online and in an app",
+    "goalTags": [
+      "everyday_banking"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
       ]
     },
     "minOpeningDeposit": 0,
     "keyTerms": [
-      "Penn State HUB branch at 288 Pollock Road, plus College Ave and Allen St branches",
-      "10 ATMs on or near campus, including the HUB and the dining commons",
-      "PSU-branded debit card for Student Checking (request at a branch)",
-      "Bundles Student Checking + FirstRate Savings, Credit Center and renters insurance"
+      "No monthly fee and no minimum balance",
+      "Fee-free Allpoint, MoneyPass, and Capital One ATMs",
+      "No-fee overdraft option if you deposit $250+ in 2 of the last 3 months",
+      "Online and app first; no State College branch"
     ],
-    "rateNote": "Free (FNB Penn State landing page, as of Oct 24, 2026)",
+    "rateNote": "Check current rate with Capital One",
+    "monthlyFee": 0,
+    "apy": null,
     "sourceUrls": [
-      "https://www.fnb-online.com/landing/penn-state",
-      "https://www.fnb-online.com/landing/psu-workplace"
+      "https://www.capitalone.com/bank/checking-accounts/online-checking-account/"
     ],
-    "verified": "2026-10-24"
+    "verified": "2026-12-08"
   },
   {
-    "id": "international-student-banking",
-    "name": "International Student Banking",
-    "category": "education_tool",
-    "forWho": "International students opening Student Checking",
+    "id": "capital-one-360-performance-savings",
+    "provider": "capital-one",
+    "name": "Capital One 360 Performance Savings",
+    "category": "savings",
+    "forWho": "Anyone who wants an online savings account with no fees",
     "goalTags": [
-      "everyday_banking",
+      "emergency_fund",
+      "travel",
+      "first_home",
+      "family",
       "education"
     ],
     "eligibility": {
-      "studentOnly": true,
       "lifeStages": [
-        "student"
+        "student",
+        "new_grad",
+        "young_family"
       ]
     },
     "minOpeningDeposit": 0,
     "keyTerms": [
-      "Without an SSN or ITIN you must open in a branch with two IDs (passport plus visa or student ID) and a W-8BEN",
-      "Needs a U.S. phone number and U.S. address",
-      "One free incoming wire per cycle on Student Checking (SWIFT FNBPUS33)",
-      "Translation services in branches and the contact center"
+      "No monthly fee and no minimum balance to open or keep",
+      "Variable rate on every balance; interest compounds monthly",
+      "No ATM withdrawals; move money online or at a branch"
     ],
-    "rateNote": "Free (FNB international students page, as of Oct 24, 2026)",
+    "rateNote": "Check current rate with Capital One",
+    "monthlyFee": 0,
+    "apy": null,
     "sourceUrls": [
-      "https://www.fnb-online.com/landing/international-students"
+      "https://www.capitalone.com/bank/savings-accounts/online-performance-savings-account/"
     ],
-    "verified": "2026-10-24"
+    "verified": "2026-12-08"
   },
   {
-    "id": "fnb-internships",
-    "name": "FNB Internships and Development Programs",
-    "category": "education_tool",
-    "forWho": "Current college students (internships) and recent graduates (development programs of 12+ months)",
+    "id": "capital-one-platinum-secured",
+    "provider": "capital-one",
+    "name": "Capital One Platinum Secured",
+    "category": "credit_card",
+    "forWho": "People building or rebuilding credit",
     "goalTags": [
+      "credit_building"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ],
+      "creditBands": [
+        "building",
+        "unsure"
+      ]
+    },
+    "minOpeningDeposit": 49,
+    "keyTerms": [
+      "$0 annual fee",
+      "Refundable deposit of $49, $99, or $200 (based on credit) opens a line of at least $200",
+      "Reports to all 3 credit bureaus",
+      "Can earn back the deposit and upgrade to an unsecured card"
+    ],
+    "rateNote": "29.24% variable purchase APR (Capital One product page, as of Dec 8, 2026)",
+    "monthlyFee": 0,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.capitalone.com/credit-cards/secured-platinum/"
+    ],
+    "verified": "2026-12-08"
+  },
+  {
+    "id": "ally-online-savings",
+    "provider": "ally",
+    "name": "Ally Online Savings",
+    "category": "savings",
+    "forWho": "Anyone who wants a high-yield online savings account",
+    "goalTags": [
+      "emergency_fund",
+      "travel",
+      "first_home",
+      "family",
       "education"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": 0,
+    "keyTerms": [
+      "No monthly fee and no minimum balance",
+      "Savings buckets: split one account into separate goals",
+      "Up to 10 withdrawals or transfers per statement cycle",
+      "Online only; no branches"
+    ],
+    "rateNote": "3.20% APY, variable (Ally, as of Dec 8, 2026)",
+    "monthlyFee": 0,
+    "apy": 3.2,
+    "sourceUrls": [
+      "https://www.ally.com/bank/online-savings-account/"
+    ],
+    "verified": "2026-12-08"
+  },
+  {
+    "id": "ally-spending-account",
+    "provider": "ally",
+    "name": "Ally Spending Account",
+    "category": "checking",
+    "forWho": "Anyone comfortable with an online-only checking account",
+    "goalTags": [
+      "everyday_banking"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": 0,
+    "keyTerms": [
+      "No monthly maintenance fee and no minimum opening deposit",
+      "Free Allpoint and MoneyPass ATMs in the U.S.",
+      "Online only; no branches"
+    ],
+    "rateNote": "Check current rate with Ally",
+    "monthlyFee": 0,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.ally.com/bank/"
+    ],
+    "verified": "2026-12-08"
+  },
+  {
+    "id": "ally-no-penalty-cd",
+    "provider": "ally",
+    "name": "Ally No Penalty CD",
+    "category": "cd",
+    "forWho": "Savers with a goal date who want a fixed rate but might need the money early",
+    "goalTags": [
+      "travel",
+      "emergency_fund",
+      "first_home",
+      "education",
+      "family"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": 0,
+    "keyTerms": [
+      "No minimum deposit",
+      "Withdraw all of it with no penalty any time after the first 6 days",
+      "Rate is fixed when you open it"
+    ],
+    "rateNote": "2.90% APY (Ally, as of Dec 8, 2026)",
+    "monthlyFee": 0,
+    "apy": 2.9,
+    "sourceUrls": [
+      "https://www.ally.com/bank/"
+    ],
+    "verified": "2026-12-08"
+  },
+  {
+    "id": "citizens-student-checking",
+    "provider": "citizens",
+    "name": "Citizens Student Checking",
+    "category": "checking",
+    "forWho": "Ages 14 to 25 (18+ to open online); available in Pennsylvania",
+    "goalTags": [
+      "everyday_banking"
     ],
     "eligibility": {
       "lifeStages": [
@@ -2245,13 +2382,118 @@
     },
     "minOpeningDeposit": null,
     "keyTerms": [
-      "Internships across banking, operations, IT, finance, marketing, risk and more",
-      "Graduate development programs, including Digital Channels, Data & AI"
+      "No monthly maintenance fee under age 25; becomes One Deposit Checking at 25",
+      "No overdraft fees: transactions are declined instead",
+      "No fee at Citizens ATMs; other ATM owners may charge"
     ],
-    "rateNote": "Not a financial product (FNB careers page, as of Oct 24, 2026)",
+    "rateNote": "Check current rate with Citizens",
+    "monthlyFee": 0,
+    "apy": null,
     "sourceUrls": [
-      "https://www.fnb-online.com/about-us/careers/students-and-graduates"
+      "https://www.citizensbank.com/checking/student-checking.aspx"
     ],
-    "verified": "2026-10-24"
+    "verified": "2026-12-08"
+  },
+  {
+    "id": "psecu-checking",
+    "provider": "psecu",
+    "name": "PSECU Checking",
+    "category": "checking",
+    "forWho": "PSECU members (a Pennsylvania credit union); joining requires a qualifying school, employer, family member, or a $20 PRPS membership",
+    "goalTags": [
+      "everyday_banking"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": null,
+    "keyTerms": [
+      "$0 monthly fee and no minimum balance",
+      "Out-of-network ATM fees rebated up to $8 a month ($20 with direct deposit)",
+      "Your student account stays your account after graduation",
+      "Membership required: check eligibility before applying"
+    ],
+    "rateNote": "0.10% APY, variable (PSECU rates, as of Dec 9, 2026)",
+    "monthlyFee": 0,
+    "apy": 0.1,
+    "sourceUrls": [
+      "https://psecu.com/checking",
+      "https://www.psecu.com/students",
+      "https://www.psecu.com/learn/financial-tips-for-every-stage-in-life/2019/07/09/how-to-join-psecu"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "psecu-savings",
+    "provider": "psecu",
+    "name": "PSECU Savings",
+    "category": "savings",
+    "forWho": "PSECU members; every membership starts with this account",
+    "goalTags": [
+      "emergency_fund",
+      "travel",
+      "family"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": 5,
+    "keyTerms": [
+      "$5 to open and keep the account",
+      "No monthly or annual fees",
+      "Earns dividends (a credit union's interest)",
+      "Membership required: check eligibility before applying"
+    ],
+    "rateNote": "Check current rate with PSECU",
+    "monthlyFee": 0,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.psecu.com/students",
+      "https://psecu.com/banking/our-banking-services"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "psecu-secured-visa",
+    "provider": "psecu",
+    "name": "PSECU Secured Visa",
+    "category": "credit_card",
+    "forWho": "PSECU members building or rebuilding credit",
+    "goalTags": [
+      "credit_building"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "student",
+        "new_grad",
+        "young_family"
+      ],
+      "creditBands": [
+        "building",
+        "unsure"
+      ]
+    },
+    "minOpeningDeposit": null,
+    "keyTerms": [
+      "Secured card for building or rebuilding credit",
+      "PSECU lists no monthly or annual fees for students",
+      "Deposit amount and APR are not on the student page",
+      "Membership required: check eligibility before applying"
+    ],
+    "rateNote": "Check current rate with PSECU",
+    "monthlyFee": 0,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.psecu.com/students"
+    ],
+    "verified": "2026-12-09"
   }
 ]

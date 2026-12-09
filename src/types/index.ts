@@ -1,3 +1,5 @@
+import type { ProviderId } from "@/data/providers";
+export type { ProviderId } from "@/data/providers";
 // Copied verbatim from docs/CONTRACTS.md (Contracts v2.1). Change only via a contract-change PR.
 
 // ---------- enums ----------
@@ -110,6 +112,7 @@ export interface GoalProfile {
 // ---------- catalog ----------
 export interface Product {
   id: string;                   // kebab-case, unique, e.g. "student-checking"
+  provider: ProviderId;         // which bank or credit union offers it (src/data/providers.ts)
   name: string;
   category:
     | "checking" | "savings" | "cd" | "credit_card" | "mortgage"
@@ -124,8 +127,10 @@ export interface Product {
   };
   minOpeningDeposit: number | null; // null = not published
   keyTerms: string[];           // plain-language bullets, max 5, only published facts
-  rateNote: string;             // e.g. "3.75% APY (7-month special, as of Oct 1, 2026)" or "Check current rate with FNB"
-  sourceUrls: string[];         // fnb-online.com pages
+  rateNote: string;             // e.g. "3.75% APY (7-month special, as of Oct 1, 2026)" or "Check current rate with <provider>"
+  monthlyFee: number | null;    // base monthly fee before waivers (0 = none; cards: 0 = no annual fee); null = not published
+  apy: number | null;           // headline published APY in percent (3.2 = 3.20%); null = not published or not interest-bearing
+  sourceUrls: string[];         // the provider's own pages
   verified: string;             // ISO date
 }
 
@@ -149,6 +154,13 @@ export interface Match {
   termsToKnow: string[];        // from catalog keyTerms, max 3
   confidence: Confidence;
   sourceUrl: string;
+  alternatives?: Alternative[]; // same job at other banks, ranked by the engine (max 2); omitted when none fit
+}
+
+// A cross-bank option for the same goal and product type. `reason` is engine-written, never AI.
+export interface Alternative {
+  productId: string;            // must exist in catalog, different provider from the match
+  reason: string;               // e.g. "3.20% APY vs 0.01%" or "No monthly fee"
 }
 
 export type LifeEvent = "first_paycheck" | "internship" | "graduation" | "full_time_job" | "turn_21";

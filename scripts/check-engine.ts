@@ -204,26 +204,40 @@ check(
     m.stepOne.detail === "You'll put $80 a month toward it. This starts it.",
   `Step one (rule D5): "${m.stepOne.title}" / "${m.stepOne.detail}"`,
 );
-check(m.matches.find((x) => x.stage === "now")?.productId === "student-checking", "FNB fit: Student Checking is the top now match");
-check(/No monthly fee on Student Checking/.test(m.matches.find((x) => x.productId === "student-checking")?.termsToKnow[0] ?? ""), "FNB fit: fee line first");
-const scholarshipInCatalog = isCatalogId("fnb-student-scholarship");
+// v4 (Nittany, bank-neutral): Maya's best-fit checking is the student account with no fee and a campus branch.
+check(stageOf(m, "pnc-virtual-wallet-student") === "now", "Best fit: PNC Virtual Wallet Student (student account, $0 fee, campus branch) is a now match");
+check(/No monthly service fee/.test(m.matches.find((x) => x.productId === "pnc-virtual-wallet-student")?.termsToKnow[0] ?? ""), "Best fit: fee line first");
 check(
-  stageOf(m, "student-checking") === "now" &&
-    stageOf(m, "learning-center") === "now" &&
-    (!scholarshipInCatalog || stageOf(m, "fnb-student-scholarship") === "now"),
-  `Now includes Student Checking + Learning Center${scholarshipInCatalog ? " + FNB scholarship entry" : ""}`,
+  stageOf(m, "pnc-virtual-wallet-student") === "now" && stageOf(m, "learning-center") === "now",
+  "Now includes the best-fit checking account + Learning Center",
+);
+// v4: the plan spans several banks, and every comparable account shows options from OTHER banks.
+const banks = new Set(m.matches.map((x) => getProduct(x.productId)?.provider));
+check(banks.size >= 3, `Maya's plan spans at least 3 banks (${[...banks].join(", ")})`);
+const altProblems = [maya, jordan].flatMap((per, i) => {
+  const plan = i === 0 ? m : buildPlanSkeleton(jordanProfile, jordan.snapshot, jordan.intake);
+  return plan.matches.flatMap((x) =>
+    (x.alternatives ?? [])
+      .filter((a) => !isCatalogId(a.productId) || getProduct(a.productId)?.provider === getProduct(x.productId)?.provider || getProduct(a.productId)?.category !== getProduct(x.productId)?.category)
+      .map((a) => `${x.productId} -> ${a.productId}`),
+  );
+});
+check(altProblems.length === 0, `alternatives are real catalog products of the same type from another bank${altProblems.length ? `: ${altProblems.join("; ")}` : ""}`);
+check(
+  m.matches.filter((x) => ["checking", "savings"].includes(getProduct(x.productId)?.category ?? "")).every((x) => (x.alternatives?.length ?? 0) >= 1),
+  "every checking and savings match shows at least 1 alternative from another bank",
 );
 check(m.matches.some((x) => x.productId === "savers-goal-cd" && x.stage === "next" && x.goalId === "travel"), "Next: Savers Goal CD for the Japan fund");
 check(
   m.matches.some(
     (x) =>
-      x.productId === "smartsecured-card" &&
+      x.productId === "capital-one-platinum-secured" &&
       x.stage === "later" &&
       x.unlockTrigger?.kind === "savings_threshold" &&
-      x.unlockTrigger.amount === 1150 &&
+      x.unlockTrigger.amount === 699 &&
       /first paycheck/.test(x.unlockCondition ?? ""),
   ),
-  "Later: SmartSecured (savings >= $1,150 = 1 month of costs + $500 deposit, or first paycheck)",
+  "Later: secured card with the lowest deposit (Capital One, savings >= $699 = 1 month of costs + $49 deposit, or first paycheck)",
 );
 check(
   m.matches.some(
@@ -501,8 +515,8 @@ check(overCap.length === 0, "3,000 users: max 2 matches per goal" + (overCap.len
 check(businessLeak.length === 0, "3,000 users: small-business products only with a small_business goal" + (businessLeak.length ? " (" + businessLeak.length + ", e.g. " + businessLeak.slice(0, 2).join("; ") + ")" : ""));
 const cushionUser = lendingRuns.find((r) => r.name === "grid emergency_fund/good/steady/200");
 check(
-  !!cushionUser && cushionUser.plan.matches.some((m) => m.productId === "firstrate-savings") && cushionUser.plan.matches.filter((m) => m.goalId === "emergency_fund").length <= 2,
-  "Safety cushion goal keeps its savings home (FirstRate Savings) within 2 matches",
+  !!cushionUser && cushionUser.plan.matches.some((m) => getProduct(m.productId)?.category === "savings") && cushionUser.plan.matches.filter((m) => m.goalId === "emergency_fund").length <= 2,
+  "Safety cushion goal keeps a savings home (best-ranked savings at any bank) within 2 matches",
 );
 
 // #130: no retirement account (IRA) for any goal; no credit card for the safety cushion. Reuses the #126 sample.

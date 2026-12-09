@@ -12,19 +12,21 @@ import type {
   Plan,
   PlanStep,
 } from "@/types";
-import { getProduct } from "@/lib/server/catalog";
+import { getCatalog, getProduct } from "@/lib/server/catalog";
 import { buildContext, usd, type EngineContext } from "./context";
+import { providerName } from "@/data/providers";
 import { timeSpan } from "@/lib/client/time";
 import { GOAL_LABELS } from "./defaults";
 import { feeNote, termsWithFee } from "./fees";
 import { monthsToTarget } from "./math";
 import { buildNotYet } from "./notYet";
-import { candidateFor, selectMatches, type Candidate } from "./select";
+import { alternativesFor, byRank, candidateFor, selectMatches, type Candidate } from "./select";
 import { buildSpending, type SpendingResult } from "./spending";
 import { isMortgageLike } from "./stage";
 import { chooseStepOne, fitCheckingId, HABIT_STEPS } from "./stepOne";
 
-export const DISCLAIMER = "Educational prototype. Not financial advice. Nothing is stored unless you choose to share it with FNB.";
+export const DISCLAIMER =
+  "Educational prototype. Not financial advice. Sprout is independent: no bank pays for placement. Rates change, so confirm with the bank. Nothing is stored unless you choose to share it.";
 const MAX_STEPS = 8;
 const ACCOUNT_CATEGORIES = ["checking", "savings", "cd", "credit_card", "small_business"];
 
@@ -55,7 +57,7 @@ function explain(c: Candidate, ctx: EngineContext): string {
   const fee = ACCOUNT_CATEGORIES.includes(c.product.category) ? feeNote(c.product, ctx) : null;
   const tail = fee ? ` ${fee}.` : c.product.keyTerms[0] ? ` ${c.product.keyTerms[0]}.` : "";
   if (!goal && c.staging.stage === "now") {
-    // Foundation items (the FNB-fit checking account, free student tools) aren't tied to a goal the user picked.
+    // Foundation items (the best-fit checking account, free tools) aren't tied to a goal the user picked.
     if (c.product.category === "education_tool") return `${c.product.name} is a free head start you can use right away.${tail}`;
     if (c.product.category === "savings") return `${c.product.name} is where your safety cushion grows, and you can start right away.${tail}`;
     return `${c.product.name} is your everyday home base, and you can start right away.${tail}`;
@@ -71,7 +73,8 @@ function explain(c: Candidate, ctx: EngineContext): string {
   }
 }
 
-function toMatch(c: Candidate, ctx: EngineContext): Match {
+function toMatch(c: Candidate, ctx: EngineContext, inPlan: ReadonlySet<string>): Match {
+  const alternatives = alternativesFor(c, ctx, inPlan);
   return {
     productId: c.product.id,
     goalId: c.goalId,
@@ -84,14 +87,17 @@ function toMatch(c: Candidate, ctx: EngineContext): Match {
     termsToKnow: termsWithFee(c.product, ctx),
     confidence: confidenceFor(c.score),
     sourceUrl: c.product.sourceUrls[0] ?? "",
+    ...(alternatives.length ? { alternatives } : {}),
   };
 }
 
-// Rule set D (v3) "FNB fit": a non-customer's best-fit everyday checking account is always a `now`
+// Rule set D (v4) "best fit": someone without a checking account they like gets the best-ranked
+// checking account from any bank as a `now`
 // match (under everyday banking), shown directly under Step one.
 function withEverydayChecking(matches: Candidate[], ctx: EngineContext): Candidate[] {
   if (ctx.snapshot.isFnbCustomer) return matches;
   const id = fitCheckingId(ctx);
+  if (!id) return matches;
   if (matches.some((m) => m.product.id === id)) return matches;
   const product = getProduct(id);
   const c = product ? candidateFor(product, { id: "everyday_banking", priority: 1 }, ctx) : null;
@@ -107,7 +113,7 @@ function withEverydayChecking(matches: Candidate[], ctx: EngineContext): Candida
 
 // Rule set E: students always get the free education foundation (Learning Center, scholarship
 // entry) as `now` items when they're in the catalog and not already matched.
-const STUDENT_FOUNDATION = ["learning-center", "fnb-student-scholarship"];
+const STUDENT_FOUNDATION = ["learning-center"];
 
 function withStudentFoundation(matches: Candidate[], ctx: EngineContext): Candidate[] {
   if (!ctx.isStudent) return matches;
@@ -123,15 +129,17 @@ function withStudentFoundation(matches: Candidate[], ctx: EngineContext): Candid
 }
 
 // Rule set E: the safety cushion is foundational, so while it isn't met the plan always shows
-// the account it grows in (FirstRate Savings, FNB's companion to Student Checking).
-const CUSHION_ACCOUNT = "firstrate-savings";
-
+// the account it grows in: the best-ranked `now` savings account from any bank (v4, bank-neutral).
 function withCushionAccount(matches: Candidate[], ctx: EngineContext): Candidate[] {
   if (ctx.snapshot.savingsBalance >= ctx.cushionTarget) return matches;
   if (matches.some((m) => m.product.category === "savings")) return matches;
-  const product = getProduct(CUSHION_ACCOUNT);
-  const c = product ? candidateFor(product, { id: "emergency_fund", priority: 2 }, ctx) : null;
-  if (!c || c.staging.stage !== "now") return matches;
+  const used = new Set(matches.map((m) => m.product.id));
+  const c = getCatalog()
+    .filter((p) => p.category === "savings" && !used.has(p.id))
+    .map((p) => candidateFor(p, { id: "emergency_fund", priority: 2 }, ctx))
+    .filter((x): x is Candidate => x !== null && x.staging.stage === "now")
+    .sort(byRank(ctx))[0];
+  if (!c) return matches;
   // #126: max 2 matches per goal (Contracts): the savings home replaces the weakest safety-cushion match.
   const sameGoal = matches.filter((m) => m.goalId === "emergency_fund");
   if (sameGoal.length >= MAX_PER_GOAL) {
@@ -237,7 +245,7 @@ function buildSteps(stepOne: PlanStep, matches: Candidate[], ctx: EngineContext,
     .map((m): Omit<PlanStep, "order"> => ({
       stage: "later",
       kind: isMortgageLike(m.product) ? "talk_to_banker" : "open",
-      title: isMortgageLike(m.product) ? `Talk to an FNB banker about ${m.product.name}` : `Unlock ${m.product.name}`,
+      title: isMortgageLike(m.product) ? `Talk to a ${providerName(m.product.provider)} banker about ${m.product.name}` : `Unlock ${m.product.name}`,
       detail: m.staging.unlockCondition ?? "",
       startMonth: laterStartMonth(m, ctx, spending),
       productId: m.product.id,
@@ -271,7 +279,7 @@ function bankerSummary(ctx: EngineContext, matches: Candidate[], spending: Spend
   const names = (stage: string) =>
     matches.filter((m) => m.staging.stage === stage).map((m) => m.product.name).join(", ") || "none";
   return [
-    `${LIFE_STAGE_LABEL[intake.lifeStage]}, ${snapshot.isFnbCustomer ? "existing FNB customer" : "not yet an FNB customer"}, ${snapshot.hasSteadyIncome ? "steady income" : "no steady income"}.`,
+    `${LIFE_STAGE_LABEL[intake.lifeStage]}, ${snapshot.isFnbCustomer ? "already has a checking account" : "looking for a checking account"}, ${snapshot.hasSteadyIncome ? "steady income" : "no steady income"}.`,
     `Income: ${income} = about ${usd(math.effectiveMonthlyIncome)}/mo effective. Fixed costs ${usd(math.monthlyFixedCosts)}, debt payments ${usd(math.monthlyDebtPayments)} (${Math.round(math.fixedShare * 100)}% of income), surplus ${usd(math.monthlySurplus)}/mo, savings ${usd(snapshot.savingsBalance)}, credit range: ${snapshot.creditBand}.`,
     `Spending plan: ${usd(spending.savingsMonthly)}/mo savings, ${usd(spending.guiltFreeMonthly)}/mo guilt-free${spending.futureYou.earmarkMonthly ? `, ${usd(spending.futureYou.earmarkMonthly)}/mo Future You (advisor handoff)` : ""}.`,
     `Goals: ${goals}.`,
@@ -313,7 +321,7 @@ export function buildPlanSkeleton(profile: GoalProfile, snapshot: FinancialSnaps
   const ctx = buildContext(profile, snapshot, intake);
   const spending = buildSpending(ctx);
   const stepOne = chooseStepOne(ctx, spending);
-  // Score order; on a tie an account outranks a tool, so the FNB fit (top `now` match) is an account to open.
+  // Score order; on a tie an account outranks a tool, so the best fit (top `now` match) is an account to open.
   const isAccount = (c: Candidate) => (ACCOUNT_CATEGORIES.includes(c.product.category) ? 0 : 1);
   const matches = capPerGoal(
     withCushionAccount(withStudentFoundation(withEverydayChecking(selectMatches(ctx), ctx), ctx), ctx).sort(
@@ -349,7 +357,7 @@ export function buildPlanSkeleton(profile: GoalProfile, snapshot: FinancialSnaps
     futureYou: spending.futureYou,
     emergencyFundTarget: ctx.cushionTarget,
     allocation: spending.allocation,
-    matches: matches.map((c) => toMatch(c, ctx)),
+    matches: matches.map((c) => toMatch(c, ctx, new Set(matches.map((m) => m.product.id)))),
     steps: buildSteps(stepOne, matches, ctx, spending),
     notYet: buildNotYet(ctx, matches),
     bankerSummary: bankerSummary(ctx, matches, spending),

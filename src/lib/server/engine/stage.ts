@@ -1,6 +1,7 @@
 // Rule set D (docs/SPROUT.md): now / next / later with machine-readable unlock triggers.
 import type { CreditBand, Product, Stage, UnlockTrigger } from "@/types";
 import { usd, type EngineContext } from "./context";
+import { providerName } from "@/data/providers";
 
 export interface StageResult {
   stage: Stage;
@@ -129,7 +130,7 @@ function stageByRules(p: Product, ctx: EngineContext): StageResult | null {
         return {
           stage: "later",
           unlockTrigger: { kind: "savings_threshold", amount: ctx.cushionTarget },
-          unlockCondition: `When your safety cushion reaches ${usd(ctx.cushionTarget)} (check the minimum with FNB)`,
+          unlockCondition: `When your safety cushion reaches ${usd(ctx.cushionTarget)} (check the minimum with ${providerName(p.provider)})`,
         };
       }
     } else if (deposit !== null && isSecuredCard(p) && snapshot.savingsBalance < math.monthlyCosts + deposit) {

@@ -4,6 +4,8 @@
 import type { GoalId, PlanStep } from "@/types";
 import { usd, type EngineContext } from "./context";
 import type { SpendingResult } from "./spending";
+import { getCatalog } from "@/lib/server/catalog";
+import { byRank, candidateFor } from "./select";
 
 // Fund names for rule D rows 4 and 5. credit_building and everyday_banking have their own rows.
 const FUND_NAMES: Partial<Record<GoalId, string>> = {
@@ -29,9 +31,14 @@ export const HABIT_STEPS = {
   },
 };
 
-// The best-fit everyday checking account for a non-customer (the "FNB fit" shown under Step one).
-export function fitCheckingId(ctx: EngineContext): string {
-  return ctx.isStudent ? "student-checking" : "freestyle-checking";
+// The best-fit everyday checking account for someone without one they like (the "best fit" shown under
+// Step one). Bank-neutral: the highest-ranked checking account across every bank in the catalog.
+export function fitCheckingId(ctx: EngineContext): string | undefined {
+  return getCatalog()
+    .filter((p) => p.category === "checking")
+    .map((p) => candidateFor(p, { id: "everyday_banking", priority: 1 }, ctx))
+    .filter((c): c is NonNullable<typeof c> => c !== null && c.staging.stage === "now")
+    .sort(byRank(ctx))[0]?.product.id;
 }
 
 export function chooseStepOne(ctx: EngineContext, spending: SpendingResult): PlanStep {
