@@ -14,6 +14,8 @@ import { PrintPlan } from "./PrintPlan";
 import { Roadmap, stepKey } from "./Roadmap";
 import { SummaryHeader } from "./sections";
 import { SpendingPlan } from "./SpendingPlan";
+import { DebtSimulator } from "./DebtSimulator";
+import { useFlag } from "@/lib/client/flags";
 
 // /plan?mock= demo plans arrive without a snapshot; rebuild the fields the Overview reads from the plan.
 function snapshotFromPlan(plan: Plan): FinancialSnapshot {
@@ -67,6 +69,7 @@ export function PlanView({ plan, profile }: { plan: Plan; profile: GoalProfile }
 
   // Save as PDF is the browser's print dialog over PrintPlan. No sign-in: the plan is the user's own.
   const savePdf = () => window.print();
+  const [debtSim] = useFlag("debtSimulator");
 
   useEffect(() => {
     const onPop = () => setTabState(readHash());
@@ -154,7 +157,10 @@ export function PlanView({ plan, profile }: { plan: Plan; profile: GoalProfile }
               />
             </Tabs.Panel>
             <Tabs.Panel value="money" className="outline-none">
-              <SpendingPlan plan={plan} snapshot={snapshot} />
+              <div className="flex flex-col gap-6">
+                <SpendingPlan plan={plan} snapshot={snapshot} />
+                {debtSim && <DebtSimulator monthlyDebtPayments={snapshot.monthlyDebtPayments} />}
+              </div>
             </Tabs.Panel>
             <Tabs.Panel value="goals" className="outline-none">
               <GoalsProgress allocation={plan.allocation} />
