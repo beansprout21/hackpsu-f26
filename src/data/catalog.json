@@ -2167,6 +2167,68 @@
     "verified": "2026-12-09"
   },
   {
+    "id": "pnc-community-loan",
+    "provider": "pnc",
+    "name": "PNC Community Loan",
+    "category": "mortgage",
+    "forWho": "Low- to moderate-income buyers; income and area rules apply",
+    "goalTags": [
+      "first_home",
+      "family"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": null,
+    "keyTerms": [
+      "3% down, with as little as $500 of your own money",
+      "No private mortgage insurance (PMI)",
+      "Can pair with a PNC grant in eligible areas",
+      "Confirm details with a PNC mortgage loan officer"
+    ],
+    "rateNote": "Check current rate with PNC",
+    "monthlyFee": null,
+    "apy": null,
+    "sourceUrls": [
+      "https://pnc.com/en/personal-banking/borrowing/home-lending/mortgage-loans/down-payment-assistance.html"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "pnc-homebuyer-grants",
+    "provider": "pnc",
+    "name": "PNC Homebuyer Grants",
+    "category": "mortgage",
+    "forWho": "Buyers of a primary home in an eligible low- or moderate-income area, or with qualifying income",
+    "goalTags": [
+      "first_home",
+      "family"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": null,
+    "keyTerms": [
+      "PNC Grant: up to $5,000 in targeted low- or moderate-income census tracts",
+      "Up to $3,000 with income at or below 80% of area median income",
+      "Up to $2,500 for first-time buyers at or below 50% of area median income",
+      "Grant money may count as taxable income"
+    ],
+    "rateNote": "Grant amounts vary by property location (PNC page, as of Dec 9, 2026)",
+    "monthlyFee": null,
+    "apy": null,
+    "sourceUrls": [
+      "https://pnc.com/en/personal-banking/borrowing/home-lending/mortgage-loans/down-payment-assistance.html"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
     "id": "chase-secure-banking",
     "provider": "chase",
     "name": "Chase Secure Banking",
@@ -2827,6 +2889,67 @@
     "apy": null,
     "sourceUrls": [
       "https://www.citizensbank.com/student-loans/private-student-loans"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "citizens-destination-home-mortgage",
+    "provider": "citizens",
+    "name": "Citizens Destination Home Mortgage",
+    "category": "mortgage",
+    "forWho": "Eligible buyers, first-time or not; income or area limits may apply",
+    "goalTags": [
+      "first_home",
+      "family"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": null,
+    "keyTerms": [
+      "3% down for eligible borrowers",
+      "No traditional private mortgage insurance",
+      "May include down payment and closing cost help",
+      "Citizens Closing Cost Assistance Program also available; ask a loan officer"
+    ],
+    "rateNote": "Check current rate with Citizens",
+    "monthlyFee": null,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.citizensbank.com/loans/mortgage-affordability.aspx"
+    ],
+    "verified": "2026-12-09"
+  },
+  {
+    "id": "citizens-homeready-mortgage",
+    "provider": "citizens",
+    "name": "Citizens HomeReady Mortgage",
+    "category": "mortgage",
+    "forWho": "Low- to moderate-income buyers; you don't have to be a first-time buyer",
+    "goalTags": [
+      "first_home",
+      "family"
+    ],
+    "eligibility": {
+      "lifeStages": [
+        "new_grad",
+        "young_family"
+      ]
+    },
+    "minOpeningDeposit": null,
+    "keyTerms": [
+      "3% down",
+      "Reduced private mortgage insurance options",
+      "Income limits apply"
+    ],
+    "rateNote": "Check current rate with Citizens",
+    "monthlyFee": null,
+    "apy": null,
+    "sourceUrls": [
+      "https://www.citizensbank.com/loans/mortgage-affordability.aspx"
     ],
     "verified": "2026-12-09"
   },

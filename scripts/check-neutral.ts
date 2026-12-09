@@ -27,7 +27,7 @@ for (const goal of ["emergency_fund", "travel", "first_home", "education", "fami
 }
 for (const cat of ["credit_card", "education_tool", "mortgage"] as const) {
   const banks = new Set(catalog.filter((p) => p.category === cat).map((p) => p.provider));
-  check(banks.size >= 3, `${cat}: offered by ${banks.size} banks`);
+  check(banks.size >= (cat === "mortgage" ? 5 : 3), `${cat}: offered by ${banks.size} banks`);
 }
 
 console.log("=== Plans");
