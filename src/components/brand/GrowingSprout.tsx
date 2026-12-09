@@ -2,7 +2,7 @@
 
 // Money-tree loader (#96): a seed sprouts, grows a trunk and branches, then fills with coin leaves.
 // `growth` (0..1) comes from the real progress of the plan build, so the tree only grows as calls finish.
-// Pure SVG + CSS transitions on transform, opacity and stroke-dashoffset only. With reduced motion it shows the
+// Pure SVG + CSS transitions on transform and opacity only. With reduced motion it shows the
 // finished tree, still.
 //
 // Smooth motion (#164): `growth` arrives in small steps (about every 250 ms). Each part eases in and out over its
@@ -39,45 +39,44 @@ const CANOPY = "#c6e3cd";
 const COIN = "#e3b341";
 const COIN_EDGE = "#b7862b";
 
-// Coin leaves: where they hang and when each one pops in.
-// Timed so most coins are out during a typical plan call (growth ~0.65 when it lands); "done" adds the rest.
+// Coin leaves: where they hang (in full-size tree coordinates) and when each one pops in. They appear only once
+// the tree is nearly full height, so nothing ever floats above a short trunk. A typical plan call lands around
+// growth 0.65-0.75; "done" (1.0) adds the last ones.
 const COINS = [
-  { x: 66, y: 74, at: 0.52 },
-  { x: 134, y: 70, at: 0.57 },
-  { x: 100, y: 46, at: 0.63 },
-  { x: 82, y: 98, at: 0.72 },
-  { x: 120, y: 96, at: 0.82 },
+  { x: 66, y: 74, at: 0.62 },
+  { x: 134, y: 70, at: 0.67 },
+  { x: 100, y: 46, at: 0.72 },
+  { x: 82, y: 98, at: 0.84 },
+  { x: 120, y: 96, at: 0.95 },
 ];
+
+// Where the tree stands; every part of the grown tree scales from this point, so canopy, branches and
+// coins always sit on top of the trunk at whatever height it has reached.
+const BASE_X = 100;
+const BASE_Y = 176;
 
 export function GrowingSprout({ growth, className }: { growth: number; className?: string }) {
   const reduced = useReducedMotion();
   const g = reduced ? 1 : Math.min(1, Math.max(0, growth));
   const timing = g >= 1 ? FINISH : BRIDGE;
-  const ease = reduced ? "none" : `transform ${timing}, opacity ${timing}, stroke-dashoffset ${timing}`;
+  const ease = reduced ? "none" : `transform ${timing}, opacity ${timing}`;
 
   // Scale a part in from a fixed point (SVG user units).
-  const grow = (p: number, ox: number, oy: number): CSSProperties => ({
+  const grow = (p: number, ox: number, oy: number, fade = true): CSSProperties => ({
     transform: `scale(${p})`,
     transformOrigin: `${ox}px ${oy}px`,
     transformBox: "view-box",
-    // Fade in with the first part of the growth instead of popping to full opacity.
-    opacity: Math.min(1, p * 4),
+    opacity: fade ? Math.min(1, p * 4) : undefined,
     transition: ease,
     willChange: reduced ? undefined : "transform, opacity",
   });
-  // Draw a stroke along its length (paths use pathLength=1).
-  const draw = (p: number): CSSProperties => ({
-    strokeDasharray: 1,
-    strokeDashoffset: 1 - p,
-    transition: ease,
-  });
 
-  const seed = 1 - phase(g, 0.05, 0.2);
-  const sprout = phase(g, 0.05, 0.3);
-  const trunk = phase(g, 0.3, 0.42);
-  const branches = phase(g, 0.36, 0.48);
-  const canopy = phase(g, 0.4, 0.52);
-  const sproutLeaves = 1 - phase(g, 0.4, 0.5); // the first two leaves give way to the canopy
+  // Stage 1 (profile call): the seed splits and a two-leaf sapling comes up.
+  const seed = 1 - phase(g, 0.05, 0.15);
+  const sapling = phase(g, 0.05, 0.3);
+  // Stage 2 (plan call): the sapling hands over to a small whole tree, which grows taller as one piece.
+  const handover = phase(g, 0.3, 0.38);
+  const height = 0.22 + 0.78 * phase(g, 0.3, 0.7);
 
   return (
     <svg viewBox="0 0 200 200" className={className} aria-hidden focusable="false">
@@ -88,42 +87,38 @@ export function GrowingSprout({ growth, className }: { growth: number; className
       {/* seed */}
       <ellipse cx="100" cy="172" rx="7" ry="5" fill={TRUNK} style={grow(seed, 100, 172)} />
 
-      {/* canopy behind the trunk */}
-      <g style={grow(canopy, 100, 120)}>
+      {/* sapling: stem and two leaves, grown from the soil */}
+      <g style={{ ...grow(sapling, BASE_X, BASE_Y, false), opacity: (1 - handover) * Math.min(1, sapling * 4) }}>
+        <path d="M100 176 L100 146" stroke={LEAF_DARK} strokeWidth="4" strokeLinecap="round" fill="none" />
+        <ellipse cx="90" cy="144" rx="10" ry="5" fill={LEAF} transform="rotate(-25 90 144)" />
+        <ellipse cx="110" cy="140" rx="10" ry="5" fill={LEAF} transform="rotate(25 110 140)" />
+      </g>
+
+      {/* the tree: one group, scaled from its base, so every part stays attached as it grows */}
+      <g style={{ ...grow(height, BASE_X, BASE_Y, false), opacity: handover }}>
         <circle cx="100" cy="78" r="44" fill={CANOPY} />
         <circle cx="70" cy="92" r="28" fill={CANOPY} />
         <circle cx="130" cy="92" r="28" fill={CANOPY} />
-      </g>
 
-      {/* trunk: a short sprout stem first, then the full trunk */}
-      <path d="M100 172 L100 146" pathLength={1} stroke={LEAF_DARK} strokeWidth="4" strokeLinecap="round" fill="none" style={draw(sprout)} />
-      <path d="M100 172 C100 150 98 130 100 100" pathLength={1} stroke={TRUNK} strokeWidth="9" strokeLinecap="round" fill="none" style={draw(trunk)} />
-      <path d="M100 124 C90 112 80 104 70 92" pathLength={1} stroke={TRUNK} strokeWidth="5" strokeLinecap="round" fill="none" style={draw(branches)} />
-      <path d="M100 116 C112 104 122 96 130 88" pathLength={1} stroke={TRUNK} strokeWidth="5" strokeLinecap="round" fill="none" style={draw(branches)} />
+        <path d="M100 176 C100 150 98 130 100 100" stroke={TRUNK} strokeWidth="9" strokeLinecap="round" fill="none" />
+        <path d="M100 124 C90 112 80 104 70 92" stroke={TRUNK} strokeWidth="5" strokeLinecap="round" fill="none" />
+        <path d="M100 116 C112 104 122 96 130 88" stroke={TRUNK} strokeWidth="5" strokeLinecap="round" fill="none" />
 
-      {/* sprout leaves */}
-      <g style={{ opacity: sproutLeaves, transition: ease }}>
-        <ellipse cx="90" cy="144" rx="10" ry="5" fill={LEAF} transform="rotate(-25 90 144)" style={grow(sprout, 100, 146)} />
-        <ellipse cx="110" cy="140" rx="10" ry="5" fill={LEAF} transform="rotate(25 110 140)" style={grow(sprout, 100, 146)} />
-      </g>
-
-      {/* green leaves on the branches */}
-      <g style={grow(canopy, 100, 110)}>
         <ellipse cx="78" cy="68" rx="9" ry="5" fill={LEAF} transform="rotate(-30 78 68)" />
         <ellipse cx="120" cy="58" rx="9" ry="5" fill={LEAF} transform="rotate(30 120 58)" />
         <ellipse cx="146" cy="88" rx="9" ry="5" fill={LEAF_DARK} transform="rotate(20 146 88)" />
         <ellipse cx="56" cy="96" rx="9" ry="5" fill={LEAF_DARK} transform="rotate(-20 56 96)" />
-      </g>
 
-      {/* coin leaves */}
-      {COINS.map((c) => (
-        <g key={`${c.x}-${c.y}`} style={grow(phase(g, c.at - 0.06, c.at), c.x, c.y)}>
-          <circle cx={c.x} cy={c.y} r="9" fill={COIN} stroke={COIN_EDGE} strokeWidth="2" />
-          <text x={c.x} y={c.y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill={COIN_EDGE}>
-            $
-          </text>
-        </g>
-      ))}
+        {/* coin leaves, hung in the grown canopy */}
+        {COINS.map((c) => (
+          <g key={`${c.x}-${c.y}`} style={grow(phase(g, c.at - 0.06, c.at), c.x, c.y)}>
+            <circle cx={c.x} cy={c.y} r="9" fill={COIN} stroke={COIN_EDGE} strokeWidth="2" />
+            <text x={c.x} y={c.y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill={COIN_EDGE}>
+              $
+            </text>
+          </g>
+        ))}
+      </g>
     </svg>
   );
 }

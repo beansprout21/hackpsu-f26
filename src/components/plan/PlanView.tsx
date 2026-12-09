@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Tabs } from "@base-ui/react/tabs";
 import { LayoutDashboard, Map, Printer, Target, Wallet } from "lucide-react";
 import { AskSproutMobile, AskSproutProvider, SproutCopilot } from "@/components/chat/AskSprout";
@@ -16,6 +16,7 @@ import { SummaryHeader } from "./sections";
 import { SpendingPlan } from "./SpendingPlan";
 import { DebtSimulator } from "./DebtSimulator";
 import { useFlag } from "@/lib/client/flags";
+import { afterLayout, HEADER_PX, revealTop } from "@/lib/client/scroll";
 
 // /plan?mock= demo plans arrive without a snapshot; rebuild the fields the Overview reads from the plan.
 function snapshotFromPlan(plan: Plan): FinancialSnapshot {
@@ -77,9 +78,13 @@ export function PlanView({ plan, profile }: { plan: Plan; profile: GoalProfile }
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const panelsRef = useRef<HTMLDivElement>(null);
   const setTab = useCallback((next: TabId) => {
     setTabState(next);
     if (window.location.hash !== `#${next}`) window.history.pushState(null, "", `#${next}`);
+    // Switching tabs from deep in the old one: start the new tab at its top, just under the sticky tab bar.
+    afterLayout(() => revealTop(panelsRef.current, HEADER_PX + (tabsRef.current?.offsetHeight ?? 48) + 16));
   }, []);
 
   // A product cited in Ask Sprout (or tapped in the guide): open Roadmap and its trust layer, then scroll to it.
@@ -119,6 +124,7 @@ export function PlanView({ plan, profile }: { plan: Plan; profile: GoalProfile }
 
           <Tabs.Root value={tab} onValueChange={(v) => setTab(v as TabId)} className="flex flex-col gap-6">
             <Tabs.List
+              ref={tabsRef}
               aria-label="Plan sections"
               className="sticky top-[4.5rem] z-30 flex gap-1 rounded-2xl bg-card p-1 shadow-card"
             >
@@ -134,6 +140,7 @@ export function PlanView({ plan, profile }: { plan: Plan; profile: GoalProfile }
               ))}
             </Tabs.List>
 
+            <div ref={panelsRef}>
             <Tabs.Panel value="overview" className="outline-none">
               <Overview
                 model={overview}
@@ -176,6 +183,7 @@ export function PlanView({ plan, profile }: { plan: Plan; profile: GoalProfile }
                 onProduct={cite}
               />
             </Tabs.Panel>
+            </div>
           </Tabs.Root>
 
           <p className="text-caption text-muted-foreground">{plan.disclaimer}</p>

@@ -1,6 +1,7 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useMemo, useRef, useState } from "react";
+import { afterLayout, HEADER_PX, revealTop } from "@/lib/client/scroll";
 import { BadgeCheck, Building2, Link2, MapPin, Scale, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types";
@@ -123,18 +124,25 @@ export function CompareView({ catalog }: { catalog: Product[] }) {
   const banks = new Set(rows.map((r) => r.bank)).size;
   // Deposit tabs: a quiet divider where published rates end, so "no rate" cards don't read as ranked last on merit.
   const firstUnknown = deposit ? rows.findIndex((r) => r.yearlyInterest === null) : -1;
+  // Switching account type from far down the list: bring the tabs back into view instead of leaving
+  // the reader past the end of a shorter list.
+  const topRef = useRef<HTMLDivElement>(null);
+  const pick = (k: CompareKind) => {
+    setKind(k);
+    afterLayout(() => revealTop(topRef.current, HEADER_PX + 16));
+  };
   const flip = (k: keyof CompareFilters) => setFilters((f) => ({ ...f, [k]: !f[k] }));
 
   return (
     <div className="flex flex-col gap-6">
-      <div role="tablist" aria-label="Account type" className="flex gap-2 overflow-x-auto pb-1">
+      <div ref={topRef} role="tablist" aria-label="Account type" className="flex gap-2 overflow-x-auto pb-1">
         {COMPARE_TABS.map((t) => (
           <button
             key={t.id}
             role="tab"
             type="button"
             aria-selected={t.id === kind}
-            onClick={() => setKind(t.id)}
+            onClick={() => pick(t.id)}
             className={cn(
               "h-10 shrink-0 rounded-xl px-4 text-small font-semibold outline-none transition-colors focus-visible:ring-4 focus-visible:ring-ring/40",
               t.id === kind ? "bg-primary text-primary-foreground shadow-card" : "bg-card text-foreground ring-1 ring-border ring-inset hover:bg-brand-50",
