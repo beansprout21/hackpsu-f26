@@ -24,7 +24,8 @@ export function SiteHeader() {
             href="/compare"
             className="rounded-lg px-3 py-2 text-small font-semibold text-foreground outline-none transition-colors hover:bg-brand-50 focus-visible:ring-3 focus-visible:ring-ring/50"
           >
-            Compare accounts
+            <span className="sm:hidden">Compare</span>
+            <span className="hidden sm:inline">Compare accounts</span>
           </Link>
         </nav>
       </div>

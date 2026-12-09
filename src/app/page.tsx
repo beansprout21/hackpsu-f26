@@ -111,6 +111,12 @@ export default function Home() {
             <span className="text-small text-muted-foreground">
               Swipe what you value → Set your goals → Get your plan
             </span>
+            <Link
+              href="/compare"
+              className="self-start rounded text-small font-semibold text-brand-700 underline-offset-2 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
+              Just comparing? See every bank side by side
+            </Link>
           </div>
         </div>
 

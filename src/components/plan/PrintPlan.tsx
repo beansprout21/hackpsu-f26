@@ -3,7 +3,6 @@
 // "Save for my banker" (#52): a print-only version of the plan. Hidden on screen; window.print()
 // shows it instead of the page (browser "Save as PDF"). Nothing is stored.
 import type { ReactNode } from "react";
-import { useUser } from "@auth0/nextjs-auth0/client";
 import { goalMeta } from "@/components/intake/copy";
 import type { Allocation, GapLever, GoalProfile, Plan, Stage } from "@/types";
 import { BUCKETS, formatMonths, productById, productName, usd, whenLabel } from "./format";
@@ -43,7 +42,6 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function PrintPlan({ plan, profile }: { plan: Plan; profile: GoalProfile }) {
-  const { user } = useUser();
   const today = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
   const costs = plan.effectiveMonthlyIncome - plan.monthlySurplus;
   const steps = plan.steps.filter((s) => !(s.order === plan.stepOne.order && s.title === plan.stepOne.title));
@@ -56,7 +54,7 @@ export function PrintPlan({ plan, profile }: { plan: Plan; profile: GoalProfile 
     >
       <header className="flex items-end justify-between gap-4 border-b-2 border-black pb-2">
         <div>
-          <h1 className="text-[16pt] font-bold">{user?.name ? `Sprout plan for ${user.name}` : "Sprout plan"}</h1>
+          <h1 className="text-[16pt] font-bold">Your Sprout plan</h1>
           <p>{plan.headline}</p>
         </div>
         <div className="shrink-0 text-right">
